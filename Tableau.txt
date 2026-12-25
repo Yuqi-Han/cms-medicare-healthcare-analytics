@@ -1,0 +1,11 @@
+US benchmark
+{ FIXED [year] : MAX(IF [area] = 'US' THEN [standard_pc] END) }
+
+Payment gap
+AVG([standard_pc]) - MIN([US benchmark])
+
+Medicare per discharge
+SUM([medicare]) / SUM([discharges])
+
+Rated share
+COUNT([stars]) / COUNT([ccn])

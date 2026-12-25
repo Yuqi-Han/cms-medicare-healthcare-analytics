@@ -1,0 +1,5 @@
+Standard PC = IF(HASONEVALUE(Geo[year]) && HASONEVALUE(Geo[area]), SELECTEDVALUE(Geo[standard_pc]))
+National PC = CALCULATE([Standard PC], REMOVEFILTERS(Geo[area]), Geo[area] = "US")
+Gap USD = IF(NOT ISBLANK([Standard PC]), [Standard PC] - [National PC])
+Medicare Per Discharge = DIVIDE(SUM(Hospitals[medicare]), SUM(Hospitals[discharges]))
+Rating Coverage = DIVIDE(COUNT(Hospitals[stars]), COUNTROWS(Hospitals))

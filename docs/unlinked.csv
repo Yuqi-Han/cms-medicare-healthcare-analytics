@@ -1,0 +1,401 @@
+ccn,state,reason
+010008,AL,No match
+010018,AL,No match
+010021,AL,Unavailable
+010022,AL,Unavailable
+010034,AL,Unavailable
+010051,AL,Unavailable
+010052,AL,Unavailable
+010058,AL,Unavailable
+010059,AL,No match
+010062,AL,Unavailable
+010069,AL,No match
+010073,AL,No match
+010091,AL,Unavailable
+010095,AL,Unavailable
+010097,AL,Unavailable
+010120,AL,No match
+010125,AL,No match
+010128,AL,Unavailable
+010150,AL,Unavailable
+010157,AL,Unavailable
+010173,AL,Unavailable
+010174,AL,No match
+010175,AL,No match
+030037,AZ,Unavailable
+030071,AZ,Unavailable
+030073,AZ,Unavailable
+030074,AZ,Unavailable
+030078,AZ,Unavailable
+030084,AZ,Unavailable
+030107,AZ,Unavailable
+030108,AZ,Unavailable
+030112,AZ,Unavailable
+030113,AZ,Unavailable
+030131,AZ,No match
+030136,AZ,Unavailable
+030152,AZ,Unavailable
+030153,AZ,Unavailable
+030154,AZ,Unavailable
+030155,AZ,Unavailable
+040015,AR,No match
+040019,AR,Unavailable
+040067,AR,No match
+040072,AR,No match
+040076,AR,Unavailable
+040147,AR,Unavailable
+040153,AR,No match
+040156,AR,Unavailable
+040164,AR,Unavailable
+050113,CA,Unavailable
+050125,CA,No match
+050192,CA,Unavailable
+050257,CA,Unavailable
+050378,CA,Unavailable
+050423,CA,No match
+050438,CA,Unavailable
+050543,CA,Unavailable
+050589,CA,No match
+050668,CA,Unavailable
+050684,CA,Unavailable
+050697,CA,Unavailable
+050708,CA,Unavailable
+050714,CA,Unavailable
+050726,CA,Unavailable
+050766,CA,Unavailable
+050769,CA,Unavailable
+050782,CA,Unavailable
+050785,CA,No match
+050854,CA,Unavailable
+060049,CO,Unavailable
+060107,CO,Unavailable
+060117,CO,Unavailable
+060118,CO,Unavailable
+060124,CO,Unavailable
+060126,CO,Unavailable
+060129,CO,Unavailable
+060130,CO,Unavailable
+060133,CO,Unavailable
+100047,FL,No match
+100048,FL,No match
+100092,FL,No match
+100126,FL,Unavailable
+100130,FL,Unavailable
+100277,FL,Unavailable
+100330,FL,Unavailable
+100362,FL,Unavailable
+100364,FL,Unavailable
+110071,GA,Unavailable
+110073,GA,Unavailable
+110086,GA,Unavailable
+110092,GA,Unavailable
+110100,GA,Unavailable
+110101,GA,Unavailable
+110111,GA,Unavailable
+110113,GA,Unavailable
+110121,GA,Unavailable
+110135,GA,No match
+110142,GA,Unavailable
+110194,GA,Unavailable
+110209,GA,Unavailable
+110234,GA,Unavailable
+120004,HI,No match
+130025,ID,Unavailable
+130063,ID,Unavailable
+130066,ID,Unavailable
+140001,IL,No match
+140077,IL,Unavailable
+140083,IL,Unavailable
+140115,IL,Unavailable
+140147,IL,No match
+140181,IL,Unavailable
+140197,IL,Unavailable
+140294,IL,Unavailable
+140300,IL,Unavailable
+140308,IL,Unavailable
+140310,IL,No match
+150158,IN,No match
+150160,IN,Unavailable
+150161,IN,No match
+150166,IN,Unavailable
+150167,IN,Unavailable
+150168,IN,Unavailable
+150172,IN,Unavailable
+150177,IN,Unavailable
+150179,IN,Unavailable
+150193,IN,No match
+150195,IN,Unavailable
+160005,IA,No match
+160040,IA,Unavailable
+170017,KS,Unavailable
+170109,KS,Unavailable
+170110,KS,No match
+170145,KS,No match
+170183,KS,Unavailable
+170187,KS,Unavailable
+170188,KS,Unavailable
+170190,KS,Unavailable
+170194,KS,Unavailable
+170196,KS,Unavailable
+170198,KS,Unavailable
+170199,KS,Unavailable
+170203,KS,Unavailable
+170204,KS,No match
+180095,KY,No match
+180139,KY,No match
+180149,KY,Unavailable
+190079,LA,Unavailable
+190090,LA,Unavailable
+190133,LA,Unavailable
+190140,LA,Unavailable
+190151,LA,Unavailable
+190190,LA,Unavailable
+190201,LA,Unavailable
+190208,LA,Unavailable
+190218,LA,Unavailable
+190241,LA,Unavailable
+190245,LA,Unavailable
+190251,LA,Unavailable
+190255,LA,Unavailable
+190256,LA,Unavailable
+190259,LA,Unavailable
+190266,LA,Unavailable
+190267,LA,Unavailable
+190270,LA,Unavailable
+190278,LA,Unavailable
+190298,LA,Unavailable
+190300,LA,Unavailable
+190302,LA,Unavailable
+190303,LA,Unavailable
+190313,LA,Unavailable
+190316,LA,Unavailable
+200019,ME,No match
+200037,ME,No match
+200041,ME,No match
+200052,ME,No match
+210006,MD,No match
+210058,MD,Unavailable
+210064,MD,Unavailable
+220017,MA,Unavailable
+220062,MA,Unavailable
+220075,MA,Unavailable
+220098,MA,Unavailable
+230055,MI,No match
+230071,MI,Unavailable
+230085,MI,Unavailable
+230144,MI,Unavailable
+230264,MI,Unavailable
+230275,MI,Unavailable
+230279,MI,Unavailable
+230301,MI,Unavailable
+240019,MN,Unavailable
+240052,MN,No match
+250027,MS,Unavailable
+250049,MS,Unavailable
+250061,MS,Unavailable
+250127,MS,Unavailable
+250134,MS,Unavailable
+250136,MS,Unavailable
+250151,MS,Unavailable
+250172,MS,Unavailable
+260047,MO,No match
+260050,MO,No match
+260061,MO,Unavailable
+260070,MO,No match
+260176,MO,No match
+270074,MT,Unavailable
+280127,NE,Unavailable
+280129,NE,Unavailable
+280131,NE,Unavailable
+280133,NE,Unavailable
+290012,NV,Unavailable
+290058,NV,Unavailable
+290061,NV,No match
+290062,NV,Unavailable
+310058,NJ,Unavailable
+320011,NM,Unavailable
+320030,NM,Unavailable
+320033,NM,Unavailable
+320060,NM,Unavailable
+320062,NM,Unavailable
+320084,NM,Unavailable
+330008,NY,No match
+330111,NY,Unavailable
+330144,NY,No match
+330166,NY,No match
+330211,NY,No match
+330406,NY,Unavailable
+340049,NC,Unavailable
+340073,NC,No match
+340084,NC,Unavailable
+340156,NC,Unavailable
+340168,NC,Unavailable
+340187,NC,No match
+340195,NC,Unavailable
+360044,OH,No match
+360080,OH,No match
+360245,OH,Unavailable
+360263,OH,Unavailable
+360266,OH,Unavailable
+360355,OH,Unavailable
+360358,OH,Unavailable
+360361,OH,Unavailable
+360367,OH,Unavailable
+360374,OH,Unavailable
+370057,OK,Unavailable
+370153,OK,No match
+370170,OK,Unavailable
+370172,OK,Unavailable
+370173,OK,Unavailable
+370183,OK,Unavailable
+370192,OK,Unavailable
+370201,OK,Unavailable
+370206,OK,Unavailable
+370212,OK,Unavailable
+370216,OK,Unavailable
+370220,OK,Unavailable
+370222,OK,Unavailable
+370225,OK,Unavailable
+370240,OK,Unavailable
+370243,OK,Unavailable
+370244,OK,Unavailable
+370245,OK,No match
+380005,OR,Unavailable
+380029,OR,Unavailable
+380056,OR,Unavailable
+390104,PA,No match
+390146,PA,No match
+390150,PA,Unavailable
+390184,PA,Unavailable
+390272,PA,Unavailable
+390278,PA,Unavailable
+390307,PA,Unavailable
+390316,PA,Unavailable
+390322,PA,Unavailable
+390323,PA,Unavailable
+390324,PA,Unavailable
+390325,PA,Unavailable
+390326,PA,No match
+390327,PA,Unavailable
+390331,PA,Unavailable
+390333,PA,Unavailable
+390337,PA,No match
+390430,PA,Unavailable
+420011,SC,Unavailable
+420019,SC,Unavailable
+420072,SC,Unavailable
+420108,SC,Unavailable
+430084,SD,Unavailable
+430089,SD,Unavailable
+430090,SD,Unavailable
+430091,SD,Unavailable
+430098,SD,Unavailable
+430099,SD,No match
+440001,TN,No match
+440008,TN,Unavailable
+440010,TN,No match
+440032,TN,Unavailable
+440057,TN,Unavailable
+440060,TN,Unavailable
+440148,TN,Unavailable
+440176,TN,Unavailable
+440192,TN,Unavailable
+440200,TN,Unavailable
+440218,TN,Unavailable
+440238,TN,Unavailable
+450055,TX,Unavailable
+450143,TX,No match
+450144,TX,Unavailable
+450155,TX,Unavailable
+450162,TX,Unavailable
+450194,TX,Unavailable
+450200,TX,Unavailable
+450235,TX,Unavailable
+450241,TX,Unavailable
+450253,TX,Unavailable
+450271,TX,No match
+450292,TX,Unavailable
+450369,TX,Unavailable
+450399,TX,Unavailable
+450400,TX,Unavailable
+450411,TX,No match
+450422,TX,Unavailable
+450451,TX,Unavailable
+450460,TX,Unavailable
+450489,TX,Unavailable
+450498,TX,No match
+450584,TX,Unavailable
+450653,TX,Unavailable
+450658,TX,Unavailable
+450698,TX,Unavailable
+450755,TX,Unavailable
+450774,TX,Unavailable
+450804,TX,Unavailable
+450808,TX,Unavailable
+450825,TX,Unavailable
+450827,TX,No match
+450833,TX,Unavailable
+450834,TX,Unavailable
+450856,TX,Unavailable
+450860,TX,Unavailable
+450865,TX,Unavailable
+450872,TX,Unavailable
+450874,TX,Unavailable
+450875,TX,Unavailable
+450880,TX,Unavailable
+450883,TX,Unavailable
+450888,TX,Unavailable
+450889,TX,Unavailable
+450891,TX,Unavailable
+460017,UT,Unavailable
+460039,UT,Unavailable
+460054,UT,Unavailable
+460062,UT,Unavailable
+490094,VA,Unavailable
+490117,VA,Unavailable
+490147,VA,No match
+500037,WA,Unavailable
+500052,WA,Unavailable
+510031,WV,No match
+510086,WV,Unavailable
+510091,WV,Unavailable
+510093,WV,Unavailable
+520013,WI,No match
+520017,WI,No match
+520194,WI,Unavailable
+520196,WI,Unavailable
+520205,WI,Unavailable
+520213,WI,Unavailable
+520214,WI,Unavailable
+520215,WI,No match
+530011,WY,No match
+530032,WY,No match
+530034,WY,Unavailable
+670005,TX,Unavailable
+670006,TX,Unavailable
+670008,TX,Unavailable
+670049,TX,Unavailable
+670054,TX,Unavailable
+670059,TX,Unavailable
+670062,TX,Unavailable
+670067,TX,Unavailable
+670069,TX,Unavailable
+670102,TX,Unavailable
+670107,TX,Unavailable
+670109,TX,Unavailable
+670112,TX,Unavailable
+670124,TX,Unavailable
+670131,TX,Unavailable
+670132,TX,Unavailable
+670134,TX,Unavailable
+670136,TX,Unavailable
+670259,TX,No match
+670265,TX,Unavailable
+670266,TX,Unavailable
+670267,TX,Unavailable
+670280,TX,No match
+670285,TX,Unavailable
+670320,TX,Unavailable
+670321,TX,Unavailable
+670322,TX,Unavailable
+670333,TX,Unavailable

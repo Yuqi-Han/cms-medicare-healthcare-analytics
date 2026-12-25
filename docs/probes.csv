@@ -1,0 +1,10 @@
+control,injected,detected,after_restore,result
+Duplicate provider,1,1,0,Pass
+CCN length,1,1,0,Pass
+Invalid denominator,1,1,0,Pass
+Missing label,1,1,0,Pass
+Rating domain,1,1,0,Pass
+Negative payment,1,1,0,Pass
+Rating consistency,1,1,0,Pass
+Unapproved field,1,1,0,Pass
+Spreadsheet safety,1,1,0,Pass

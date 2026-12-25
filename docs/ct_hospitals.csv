@@ -1,0 +1,26 @@
+ccn,hospital,state,discharges,covered_days,charges,all_payments,medicare,usd_per_discharge,link,stars,rating_status,kind,ownership,emergency
+070002,Saint Francis Hospital & Medical Center,CT,3683,21134,294647429,86186931,70903616,19251.59,Matched,2,Rated,Acute Care Hospitals,Voluntary non-profit - Church,Yes
+070003,Day Kimball Hospital,CT,798,3959,25809285,10369775,9261257,11605.59,Matched,2,Rated,Acute Care Hospitals,Voluntary non-profit - Private,Yes
+070004,Sharon Hospital,CT,458,1699,14576864,8975527,8232915,17975.8,Matched,5,Rated,Acute Care Hospitals,Proprietary,Yes
+070005,Waterbury Hospital,CT,2068,11762,179075307,38163130,33049498,15981.38,Matched,2,Rated,Acute Care Hospitals,Proprietary,Yes
+070006,Stamford Hospital,CT,3875,21288,331865347,74079192,63997273,16515.43,Matched,5,Rated,Acute Care Hospitals,Voluntary non-profit - Private,Yes
+070007,Lawrence & Memorial Hospital,CT,3024,17484,168496764,47994727,41045157,13573.13,Matched,3,Rated,Acute Care Hospitals,Voluntary non-profit - Private,Yes
+070008,Johnson Memorial Hospital,CT,285,879,6125445,3409600,2905655,10195.28,Matched,3,Rated,Acute Care Hospitals,Voluntary non-profit - Private,Yes
+070010,Bridgeport Hospital,CT,4926,27864,279814348,95807229,80923311,16427.79,Matched,4,Rated,Acute Care Hospitals,Voluntary non-profit - Private,Yes
+070011,Charlotte Hungerford Hospital,CT,1756,8103,81530834,22580120,19494320,11101.55,Matched,3,Rated,Acute Care Hospitals,Voluntary non-profit - Private,Yes
+070016,Saint Mary's Hospital,CT,1776,7795,99146450,32396857,27745260,15622.33,Matched,3,Rated,Acute Care Hospitals,Voluntary non-profit - Church,Yes
+070017,Midstate Medical Center,CT,2486,10854,143668674,41649758,34787737,13993.46,Matched,4,Rated,Acute Care Hospitals,Voluntary non-profit - Private,Yes
+070018,Greenwich Hospital Association -,CT,3149,16464,176419600,51540807,43514174,13818.41,Matched,5,Rated,Acute Care Hospitals,Voluntary non-profit - Private,Yes
+070020,Middlesex Hospital,CT,2764,13699,147936330,39403487,33579590,12148.91,Matched,3,Rated,Acute Care Hospitals,Voluntary non-profit - Private,Yes
+070021,Windham Comm Mem Hosp & Hatch Hosp,CT,627,2335,24040440,10034428,8911269,14212.55,Matched,3,Rated,Acute Care Hospitals,Voluntary non-profit - Private,Yes
+070022,Yale-New Haven Hospital,CT,11262,81556,1087487154,350281576,268361846,23828.97,Matched,5,Rated,Acute Care Hospitals,Voluntary non-profit - Private,Yes
+070024,William W Backus Hospital,CT,2781,13830,163342394,45986873,36474669,13115.67,Matched,4,Rated,Acute Care Hospitals,Voluntary non-profit - Other,Yes
+070025,Hartford Hospital,CT,8673,50076,816980362,230336314,178809375,20616.78,Matched,4,Rated,Acute Care Hospitals,Voluntary non-profit - Private,Yes
+070027,Manchester Memorial Hospital,CT,1268,5382,70406192,19603551,17279105,13627.05,Matched,4,Rated,Acute Care Hospitals,Proprietary,Yes
+070028,St Vincent's Medical Center,CT,2883,14742,266946797,69437753,59187957,20529.99,Matched,4,Rated,Acute Care Hospitals,Voluntary non-profit - Private,Yes
+070029,Bristol Hospital,CT,917,4243,43702034,12628110,11297143,12319.68,Matched,2,Rated,Acute Care Hospitals,Voluntary non-profit - Private,Yes
+070031,Griffin Hospital,CT,1383,6439,90061683,21103426,17997783,13013.58,Matched,4,Rated,Acute Care Hospitals,Voluntary non-profit - Other,Yes
+070033,Danbury Hospital,CT,5540,27939,366235089,112981253,97965971,17683.39,Matched,4,Rated,Acute Care Hospitals,Voluntary non-profit - Private,Yes
+070034,Norwalk Hospital,CT,3055,15384,195757071,56989371,47736332,15625.64,Matched,3,Rated,Acute Care Hospitals,Voluntary non-profit - Private,Yes
+070035,"Hospital Of Central Connecticut, The",CT,2692,14161,179053036,49760127,40529247,15055.44,Matched,2,Rated,Acute Care Hospitals,Voluntary non-profit - Other,Yes
+070036,John Dempsey Hospital Of The University Of Connect,CT,2446,12744,170838010,69211335,57985623,23706.31,Matched,3,Rated,Acute Care Hospitals,Government - Local,Yes

@@ -1,0 +1,14 @@
+metric,meaning,aggregation
+original,Original Medicare population in this file,Use CMS published geography
+ma_pct,"MA participation among Part A and B enrollees, percent",Use published rate
+paid_pc,"Actual payment per Original Medicare beneficiary, USD",Use published value
+standard_pc,"Standardized payment per beneficiary, USD",Keep distinct from actual payments
+readmit_pct,Reported acute hospital readmission percentage,Never average across areas
+stays_1k,"Covered inpatient stays per 1,000 beneficiaries",Use published rate
+er_1k,"Emergency room visits per 1,000 beneficiaries",Visits can repeat
+dual_pct,Dual eligibility percentage,Use published rate
+usd_per_discharge,Medicare inpatient payments per discharge,Sum payments divided by sum discharges
+stars,Hospital overall rating in later directory,Counts by category with unavailable shown
+rank_shift,Standardized rank minus actual rank,Positive moves down descending order
+volume_usd,Change in enrollment times prior standardized per capita,Accounting identity only
+per_person_usd,Per capita change times current enrollment,Accounting identity only

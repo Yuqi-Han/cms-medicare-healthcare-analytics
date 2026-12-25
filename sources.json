@@ -1,0 +1,79 @@
+{
+  "geo": {
+    "url": "https://data.cms.gov/sites/default/files/2026-04/cc600d1e-d475-4b0e-80dc-1f64c01ca68c/2014-2024%20Original%20Medicare%20Geographic%20Variation%20Public%20Use%20File.csv",
+    "source": "https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-geographic-comparisons/medicare-geographic-variation-by-national-state-county",
+    "modified": "2026-05-15",
+    "sha256": "10c8304012da34da3ecfe4caf4548927095f693383814d0e79ce6711b6806fad",
+    "fields": [
+      "YEAR",
+      "BENE_GEO_LVL",
+      "BENE_GEO_DESC",
+      "BENE_GEO_CD",
+      "BENE_AGE_LVL",
+      "BENES_TOTAL_CNT",
+      "BENES_WTH_PTAPTB_CNT",
+      "BENES_OM_CNT",
+      "BENES_MA_CNT",
+      "MA_PRTCPTN_RATE",
+      "BENE_AVG_AGE",
+      "BENE_DUAL_PCT",
+      "TOT_MDCR_PYMT_AMT",
+      "TOT_MDCR_STDZD_PYMT_AMT",
+      "TOT_MDCR_PYMT_PC",
+      "TOT_MDCR_STDZD_PYMT_PC",
+      "IP_CVRD_STAYS_PER_1000_BENES",
+      "IP_CVRD_DAYS_PER_1000_BENES",
+      "ACUTE_HOSP_READMSN_PCT",
+      "ER_VISITS_PER_1000_BENES",
+      "IP_MDCR_STDZD_PYMT_PC",
+      "OP_MDCR_STDZD_PYMT_PC",
+      "ASC_MDCR_STDZD_PYMT_PC",
+      "SNF_MDCR_STDZD_PYMT_PC",
+      "IRF_MDCR_STDZD_PYMT_PC",
+      "LTCH_MDCR_STDZD_PYMT_PC",
+      "HH_MDCR_STDZD_PYMT_PC",
+      "HOSPC_MDCR_STDZD_PYMT_PC",
+      "EM_MDCR_STDZD_PYMT_PC",
+      "PRCDRS_MDCR_STDZD_PYMT_PC",
+      "TESTS_MDCR_STDZD_PYMT_PC",
+      "IMGNG_MDCR_STDZD_PYMT_PC",
+      "DME_MDCR_STDZD_PYMT_PC",
+      "OP_DLYS_MDCR_STDZD_PYMT_PC",
+      "FQHC_RHC_MDCR_STDZD_PYMT_PC",
+      "AMBLNC_MDCR_STDZD_PYMT_PC",
+      "TRTMNTS_MDCR_STDZD_PYMT_PC"
+    ]
+  },
+  "inpatient": {
+    "url": "https://data.cms.gov/sites/default/files/2026-04/d9525c59-002b-45b3-af22-c81061a62dcd/mup_inp_ry26_p04_v10_dy24_prv.csv",
+    "source": "https://data.cms.gov/provider-summary-by-type-of-service/medicare-inpatient-hospitals/medicare-inpatient-hospitals-by-provider",
+    "modified": "2026-04-23",
+    "sha256": "c8c556451429e3517efa4dd2c7cc9b707b2344af42ff96c284221ad1062dc705",
+    "fields": [
+      "Rndrng_Prvdr_CCN",
+      "Rndrng_Prvdr_Org_Name",
+      "Rndrng_Prvdr_State_Abrvtn",
+      "Tot_Benes",
+      "Tot_Submtd_Cvrd_Chrg",
+      "Tot_Pymt_Amt",
+      "Tot_Mdcr_Pymt_Amt",
+      "Tot_Dschrgs",
+      "Tot_Cvrd_Days"
+    ]
+  },
+  "quality": {
+    "url": "https://data.cms.gov/provider-data/sites/default/files/resources/d3bf87c5505155f549d603688414f3c6_1793059553/Hospital_General_Information_2.csv",
+    "source": "https://data.cms.gov/provider-data/dataset/xubh-q36u",
+    "modified": "2026-10-26",
+    "sha256": "ff2a82a7149975fb86348e7f901aa3bcd9f3701e8b0ecd0ab34702df193ff559",
+    "fields": [
+      "Facility ID",
+      "State",
+      "Hospital Type",
+      "Hospital Ownership",
+      "Emergency Services",
+      "Hospital overall rating",
+      "Hospital overall rating footnote"
+    ]
+  }
+}

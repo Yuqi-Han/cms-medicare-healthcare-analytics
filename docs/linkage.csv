@@ -1,0 +1,4 @@
+outcome,facilities,discharges,medicare,usd_per_discharge,rated,rated_pct
+No match,78,27722,343613425,12394.97,0,0.0
+Rated,2644,6813972,105706440902,15513.19,2644,100.0
+Unavailable,322,62810,969932185,15442.32,0,0.0

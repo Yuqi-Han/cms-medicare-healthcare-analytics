@@ -1,0 +1,54 @@
+dataset,field,ordinal,role,destination
+geo,YEAR,1,Public aggregate,Residence analytics
+geo,BENE_GEO_LVL,2,Public aggregate,Residence analytics
+geo,BENE_GEO_DESC,3,Public aggregate,Residence analytics
+geo,BENE_GEO_CD,4,Public aggregate,Residence analytics
+geo,BENE_AGE_LVL,5,Public aggregate,Residence analytics
+geo,BENES_TOTAL_CNT,6,Public aggregate,Residence analytics
+geo,BENES_WTH_PTAPTB_CNT,7,Public aggregate,Residence analytics
+geo,BENES_OM_CNT,8,Public aggregate,Residence analytics
+geo,BENES_MA_CNT,9,Public aggregate,Residence analytics
+geo,MA_PRTCPTN_RATE,10,Public aggregate,Residence analytics
+geo,BENE_AVG_AGE,11,Public aggregate,Residence analytics
+geo,BENE_DUAL_PCT,12,Public aggregate,Residence analytics
+geo,TOT_MDCR_PYMT_AMT,13,Public aggregate,Residence analytics
+geo,TOT_MDCR_STDZD_PYMT_AMT,14,Public aggregate,Residence analytics
+geo,TOT_MDCR_PYMT_PC,15,Public aggregate,Residence analytics
+geo,TOT_MDCR_STDZD_PYMT_PC,16,Public aggregate,Residence analytics
+geo,IP_CVRD_STAYS_PER_1000_BENES,17,Public aggregate,Residence analytics
+geo,IP_CVRD_DAYS_PER_1000_BENES,18,Public aggregate,Residence analytics
+geo,ACUTE_HOSP_READMSN_PCT,19,Public aggregate,Residence analytics
+geo,ER_VISITS_PER_1000_BENES,20,Public aggregate,Residence analytics
+geo,IP_MDCR_STDZD_PYMT_PC,21,Public aggregate,Residence analytics
+geo,OP_MDCR_STDZD_PYMT_PC,22,Public aggregate,Residence analytics
+geo,ASC_MDCR_STDZD_PYMT_PC,23,Public aggregate,Residence analytics
+geo,SNF_MDCR_STDZD_PYMT_PC,24,Public aggregate,Residence analytics
+geo,IRF_MDCR_STDZD_PYMT_PC,25,Public aggregate,Residence analytics
+geo,LTCH_MDCR_STDZD_PYMT_PC,26,Public aggregate,Residence analytics
+geo,HH_MDCR_STDZD_PYMT_PC,27,Public aggregate,Residence analytics
+geo,HOSPC_MDCR_STDZD_PYMT_PC,28,Public aggregate,Residence analytics
+geo,EM_MDCR_STDZD_PYMT_PC,29,Public aggregate,Residence analytics
+geo,PRCDRS_MDCR_STDZD_PYMT_PC,30,Public aggregate,Residence analytics
+geo,TESTS_MDCR_STDZD_PYMT_PC,31,Public aggregate,Residence analytics
+geo,IMGNG_MDCR_STDZD_PYMT_PC,32,Public aggregate,Residence analytics
+geo,DME_MDCR_STDZD_PYMT_PC,33,Public aggregate,Residence analytics
+geo,OP_DLYS_MDCR_STDZD_PYMT_PC,34,Public aggregate,Residence analytics
+geo,FQHC_RHC_MDCR_STDZD_PYMT_PC,35,Public aggregate,Residence analytics
+geo,AMBLNC_MDCR_STDZD_PYMT_PC,36,Public aggregate,Residence analytics
+geo,TRTMNTS_MDCR_STDZD_PYMT_PC,37,Public aggregate,Residence analytics
+inpatient,Rndrng_Prvdr_CCN,1,Public facility,Hospital economics
+inpatient,Rndrng_Prvdr_Org_Name,2,Public facility,Hospital economics
+inpatient,Rndrng_Prvdr_State_Abrvtn,3,Public facility,Hospital economics
+inpatient,Tot_Benes,4,Public facility,Hospital economics
+inpatient,Tot_Submtd_Cvrd_Chrg,5,Public facility,Hospital economics
+inpatient,Tot_Pymt_Amt,6,Public facility,Hospital economics
+inpatient,Tot_Mdcr_Pymt_Amt,7,Public facility,Hospital economics
+inpatient,Tot_Dschrgs,8,Public facility,Hospital economics
+inpatient,Tot_Cvrd_Days,9,Public facility,Hospital economics
+quality,Facility ID,1,Public facility,Coverage and ratings
+quality,State,2,Public facility,Coverage and ratings
+quality,Hospital Type,3,Public facility,Coverage and ratings
+quality,Hospital Ownership,4,Public facility,Coverage and ratings
+quality,Emergency Services,5,Public facility,Coverage and ratings
+quality,Hospital overall rating,6,Public facility,Coverage and ratings
+quality,Hospital overall rating footnote,7,Public facility,Coverage and ratings

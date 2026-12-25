@@ -1,0 +1,1038 @@
+year,area,service,standard_pc,national_pc,gap_usd
+2014,CT,Inpatient,2677.65,2620.39,57.26
+2014,CT,Outpatient,1337.63,1298.42,39.21
+2014,CT,Surgery centers,60.94,88.45,-27.51
+2014,CT,Skilled nursing,1056.2,828.24,227.96
+2014,CT,Inpatient rehab,72.2,197.85,-125.65
+2014,CT,Long-term hospitals,65.65,148.81,-83.16
+2014,CT,Home health,522.85,516.33,6.52
+2014,CT,Hospice,237.49,311.04,-73.55
+2014,CT,Evaluation and management,1115.35,954.89,160.46
+2014,CT,Procedures,469.86,474.33,-4.47
+2014,CT,Tests,231.08,245.23,-14.15
+2014,CT,Imaging,224.41,226.41,-2.0
+2014,CT,Equipment,186.68,217.6,-30.92
+2014,CT,Outpatient dialysis,208.85,258.31,-49.46
+2014,CT,FQHC and rural clinics,22.95,41.88,-18.93
+2014,CT,Ambulance,179.45,143.64,35.81
+2014,CT,Treatments,493.11,478.7,14.41
+2015,CT,Inpatient,2715.97,2643.63,72.34
+2015,CT,Outpatient,1457.02,1385.38,71.64
+2015,CT,Surgery centers,63.51,93.08,-29.57
+2015,CT,Skilled nursing,1074.32,835.25,239.07
+2015,CT,Inpatient rehab,72.28,205.61,-133.33
+2015,CT,Long-term hospitals,70.91,145.32,-74.41
+2015,CT,Home health,576.13,526.81,49.32
+2015,CT,Hospice,245.43,317.31,-71.88
+2015,CT,Evaluation and management,1136.07,980.99,155.08
+2015,CT,Procedures,477.81,482.86,-5.05
+2015,CT,Tests,245.78,261.9,-16.12
+2015,CT,Imaging,225.43,222.98,2.45
+2015,CT,Equipment,203.57,232.03,-28.46
+2015,CT,Outpatient dialysis,210.41,256.61,-46.2
+2015,CT,FQHC and rural clinics,27.84,47.65,-19.81
+2015,CT,Ambulance,183.82,141.32,42.5
+2015,CT,Treatments,547.15,545.13,2.02
+2016,CT,Inpatient,2723.35,2689.24,34.11
+2016,CT,Outpatient,1534.57,1455.38,79.19
+2016,CT,Surgery centers,67.43,100.31,-32.88
+2016,CT,Skilled nursing,991.5,802.69,188.81
+2016,CT,Inpatient rehab,75.45,210.14,-134.69
+2016,CT,Long-term hospitals,61.36,131.24,-69.88
+2016,CT,Home health,609.43,519.9,89.53
+2016,CT,Hospice,255.32,328.79,-73.47
+2016,CT,Evaluation and management,1118.69,971.49,147.2
+2016,CT,Procedures,480.61,488.44,-7.83
+2016,CT,Tests,249.72,253.79,-4.07
+2016,CT,Imaging,224.85,225.01,-0.16
+2016,CT,Equipment,175.16,196.46,-21.3
+2016,CT,Outpatient dialysis,215.04,257.76,-42.72
+2016,CT,FQHC and rural clinics,33.02,50.81,-17.79
+2016,CT,Ambulance,181.58,134.59,46.99
+2016,CT,Treatments,577.13,582.08,-4.95
+2017,CT,Inpatient,2789.89,2739.49,50.4
+2017,CT,Outpatient,1625.94,1562.92,63.02
+2017,CT,Surgery centers,75.89,108.34,-32.45
+2017,CT,Skilled nursing,958.76,794.46,164.3
+2017,CT,Inpatient rehab,83.87,219.22,-135.35
+2017,CT,Long-term hospitals,58.21,116.58,-58.37
+2017,CT,Home health,637.54,513.19,124.35
+2017,CT,Hospice,270.5,340.46,-69.96
+2017,CT,Evaluation and management,1146.06,986.75,159.31
+2017,CT,Procedures,489.86,491.91,-2.05
+2017,CT,Tests,259.44,265.17,-5.73
+2017,CT,Imaging,229.2,227.48,1.72
+2017,CT,Equipment,161.45,187.37,-25.92
+2017,CT,Outpatient dialysis,217.05,261.5,-44.45
+2017,CT,FQHC and rural clinics,34.53,55.88,-21.35
+2017,CT,Ambulance,180.52,135.74,44.78
+2017,CT,Treatments,589.35,609.39,-20.04
+2018,CT,Inpatient,2974.57,2744.82,229.75
+2018,CT,Outpatient,1892.29,1720.61,171.68
+2018,CT,Surgery centers,80.78,116.02,-35.24
+2018,CT,Skilled nursing,976.56,782.41,194.15
+2018,CT,Inpatient rehab,99.13,228.36,-129.23
+2018,CT,Long-term hospitals,66.48,107.85,-41.37
+2018,CT,Home health,652.08,514.46,137.62
+2018,CT,Hospice,287.19,354.49,-67.3
+2018,CT,Evaluation and management,1192.84,1003.18,189.66
+2018,CT,Procedures,503.51,502.53,0.98
+2018,CT,Tests,267.53,279.24,-11.71
+2018,CT,Imaging,236.07,231.24,4.83
+2018,CT,Equipment,177.66,208.31,-30.65
+2018,CT,Outpatient dialysis,261.6,291.26,-29.66
+2018,CT,FQHC and rural clinics,41.51,60.57,-19.06
+2018,CT,Ambulance,193.8,133.91,59.89
+2018,CT,Treatments,636.83,665.3,-28.47
+2019,CT,Inpatient,3094.12,2788.68,305.44
+2019,CT,Outpatient,2028.88,1806.31,222.57
+2019,CT,Surgery centers,85.08,126.37,-41.29
+2019,CT,Skilled nursing,986.4,777.7,208.7
+2019,CT,Inpatient rehab,105.64,236.31,-130.67
+2019,CT,Long-term hospitals,62.87,100.06,-37.19
+2019,CT,Home health,648.32,514.27,134.05
+2019,CT,Hospice,320.73,376.77,-56.04
+2019,CT,Evaluation and management,1234.54,1025.29,209.25
+2019,CT,Procedures,526.91,521.21,5.7
+2019,CT,Tests,274.77,288.09,-13.32
+2019,CT,Imaging,246.35,239.35,7.0
+2019,CT,Equipment,188.47,216.12,-27.65
+2019,CT,Outpatient dialysis,267.21,299.76,-32.55
+2019,CT,FQHC and rural clinics,43.62,66.08,-22.46
+2019,CT,Ambulance,189.65,133,56.65
+2019,CT,Treatments,679.57,730.11,-50.54
+2020,CT,Inpatient,2934.05,2600.05,334.0
+2020,CT,Outpatient,1895.71,1697.15,198.56
+2020,CT,Surgery centers,72.44,116.1,-43.66
+2020,CT,Skilled nursing,1155.3,818.88,336.42
+2020,CT,Inpatient rehab,100.57,235.4,-134.83
+2020,CT,Long-term hospitals,64.16,97.89,-33.73
+2020,CT,Home health,610.67,495.24,115.43
+2020,CT,Hospice,329.18,391.85,-62.67
+2020,CT,Evaluation and management,1117.94,931.26,186.68
+2020,CT,Procedures,442.45,452.75,-10.3
+2020,CT,Tests,253.35,282.17,-28.82
+2020,CT,Imaging,209.47,211.8,-2.33
+2020,CT,Equipment,196.84,235.39,-38.55
+2020,CT,Outpatient dialysis,258.13,292.88,-34.75
+2020,CT,FQHC and rural clinics,34.65,58.32,-23.67
+2020,CT,Ambulance,173.66,123.57,50.09
+2020,CT,Treatments,651.02,738.84,-87.82
+2021,CT,Inpatient,3058.34,2693.95,364.39
+2021,CT,Outpatient,2250.16,1966.35,283.81
+2021,CT,Surgery centers,98.94,143.27,-44.33
+2021,CT,Skilled nursing,1114.38,793.42,320.96
+2021,CT,Inpatient rehab,102.51,256.36,-153.85
+2021,CT,Long-term hospitals,62.69,90.69,-28.0
+2021,CT,Home health,623.51,505.9,117.61
+2021,CT,Hospice,331.94,394.79,-62.85
+2021,CT,Evaluation and management,1338.11,1100.41,237.7
+2021,CT,Procedures,500.44,498.34,2.1
+2021,CT,Tests,310.17,332.63,-22.46
+2021,CT,Imaging,238.31,236.91,1.4
+2021,CT,Equipment,211.02,260.69,-49.67
+2021,CT,Outpatient dialysis,211.34,235.19,-23.85
+2021,CT,FQHC and rural clinics,37.08,67.82,-30.74
+2021,CT,Ambulance,180.33,124.66,55.67
+2021,CT,Treatments,737.2,839.93,-102.73
+2022,CT,Inpatient,3137.51,2724.92,412.59
+2022,CT,Outpatient,2457.24,2088.9,368.34
+2022,CT,Surgery centers,111.4,157.77,-46.37
+2022,CT,Skilled nursing,1228.08,875.51,352.57
+2022,CT,Inpatient rehab,94.78,278,-183.22
+2022,CT,Long-term hospitals,56.5,87.45,-30.95
+2022,CT,Home health,613.92,506.99,106.93
+2022,CT,Hospice,333.19,410.18,-76.99
+2022,CT,Evaluation and management,1331.98,1115.29,216.69
+2022,CT,Procedures,504.85,505.09,-0.24
+2022,CT,Tests,296.56,329.88,-33.32
+2022,CT,Imaging,240.86,241.87,-1.01
+2022,CT,Equipment,242.98,303.21,-60.23
+2022,CT,Outpatient dialysis,195.96,215.39,-19.43
+2022,CT,FQHC and rural clinics,33.73,74.58,-40.85
+2022,CT,Ambulance,178.38,122.47,55.91
+2022,CT,Treatments,780.56,884.24,-103.68
+2023,CT,Inpatient,3119.75,2794.43,325.32
+2023,CT,Outpatient,2662.48,2274.95,387.53
+2023,CT,Surgery centers,125.31,183.8,-58.49
+2023,CT,Skilled nursing,1116.3,848.99,267.31
+2023,CT,Inpatient rehab,97.78,322.84,-225.06
+2023,CT,Long-term hospitals,56.7,82.65,-25.95
+2023,CT,Home health,619.01,516.4,102.61
+2023,CT,Hospice,341.21,444.5,-103.29
+2023,CT,Evaluation and management,1363.86,1164.99,198.87
+2023,CT,Procedures,518.68,518.13,0.55
+2023,CT,Tests,357.26,386.24,-28.98
+2023,CT,Imaging,252.22,254.83,-2.61
+2023,CT,Equipment,382.08,520.76,-138.68
+2023,CT,Outpatient dialysis,186,203.06,-17.06
+2023,CT,FQHC and rural clinics,30.95,80.52,-49.57
+2023,CT,Ambulance,186.87,129.19,57.68
+2023,CT,Treatments,874.45,991.07,-116.62
+2024,AK,Inpatient,2371.81,2878.8,-506.99
+2024,AK,Outpatient,2357.08,2449.68,-92.6
+2024,AK,Surgery centers,239.57,212.51,27.06
+2024,AK,Skilled nursing,423.87,874.14,-450.27
+2024,AK,Inpatient rehab,161.97,366.68,-204.71
+2024,AK,Long-term hospitals,21.57,73.12,-51.55
+2024,AK,Home health,187.62,529.16,-341.54
+2024,AK,Hospice,167.65,476.18,-308.53
+2024,AK,Evaluation and management,731.99,1212.13,-480.14
+2024,AK,Procedures,370.49,521.87,-151.38
+2024,AK,Tests,212.36,378.14,-165.78
+2024,AK,Imaging,227.44,271.29,-43.85
+2024,AK,Equipment,260.09,608.95,-348.86
+2024,AK,Outpatient dialysis,149.58,191.17,-41.59
+2024,AK,FQHC and rural clinics,72.9,82.87,-9.97
+2024,AK,Ambulance,224.86,141.42,83.44
+2024,AK,Treatments,960.74,1114.81,-154.07
+2024,AL,Inpatient,3061.61,2878.8,182.81
+2024,AL,Outpatient,2179.15,2449.68,-270.53
+2024,AL,Surgery centers,184.01,212.51,-28.5
+2024,AL,Skilled nursing,681.44,874.14,-192.7
+2024,AL,Inpatient rehab,465.78,366.68,99.1
+2024,AL,Long-term hospitals,89.43,73.12,16.31
+2024,AL,Home health,715.71,529.16,186.55
+2024,AL,Hospice,829.14,476.18,352.96
+2024,AL,Evaluation and management,1205.61,1212.13,-6.52
+2024,AL,Procedures,541.66,521.87,19.79
+2024,AL,Tests,403.59,378.14,25.45
+2024,AL,Imaging,297.6,271.29,26.31
+2024,AL,Equipment,600.38,608.95,-8.57
+2024,AL,Outpatient dialysis,215.67,191.17,24.5
+2024,AL,FQHC and rural clinics,130.95,82.87,48.08
+2024,AL,Ambulance,166.06,141.42,24.64
+2024,AL,Treatments,1413.06,1114.81,298.25
+2024,AR,Inpatient,2843.55,2878.8,-35.25
+2024,AR,Outpatient,2435.6,2449.68,-14.08
+2024,AR,Surgery centers,233.2,212.51,20.69
+2024,AR,Skilled nursing,765.82,874.14,-108.32
+2024,AR,Inpatient rehab,792.06,366.68,425.38
+2024,AR,Long-term hospitals,132.04,73.12,58.92
+2024,AR,Home health,480,529.16,-49.16
+2024,AR,Hospice,575.45,476.18,99.27
+2024,AR,Evaluation and management,1033.01,1212.13,-179.12
+2024,AR,Procedures,484.9,521.87,-36.97
+2024,AR,Tests,400.31,378.14,22.17
+2024,AR,Imaging,247.24,271.29,-24.05
+2024,AR,Equipment,612.7,608.95,3.75
+2024,AR,Outpatient dialysis,160.62,191.17,-30.55
+2024,AR,FQHC and rural clinics,148.34,82.87,65.47
+2024,AR,Ambulance,148.79,141.42,7.37
+2024,AR,Treatments,1289.2,1114.81,174.39
+2024,AZ,Inpatient,2524.37,2878.8,-354.43
+2024,AZ,Outpatient,1891.66,2449.68,-558.02
+2024,AZ,Surgery centers,398.9,212.51,186.39
+2024,AZ,Skilled nursing,478.31,874.14,-395.83
+2024,AZ,Inpatient rehab,431.34,366.68,64.66
+2024,AZ,Long-term hospitals,41.06,73.12,-32.06
+2024,AZ,Home health,331.92,529.16,-197.24
+2024,AZ,Hospice,488.05,476.18,11.87
+2024,AZ,Evaluation and management,1277.47,1212.13,65.34
+2024,AZ,Procedures,683.79,521.87,161.92
+2024,AZ,Tests,511.27,378.14,133.13
+2024,AZ,Imaging,384.92,271.29,113.63
+2024,AZ,Equipment,894.01,608.95,285.06
+2024,AZ,Outpatient dialysis,155.22,191.17,-35.95
+2024,AZ,FQHC and rural clinics,36.66,82.87,-46.21
+2024,AZ,Ambulance,122.75,141.42,-18.67
+2024,AZ,Treatments,1520.58,1114.81,405.77
+2024,CA,Inpatient,2915.21,2878.8,36.41
+2024,CA,Outpatient,2003.99,2449.68,-445.69
+2024,CA,Surgery centers,215.95,212.51,3.44
+2024,CA,Skilled nursing,1123.14,874.14,249.0
+2024,CA,Inpatient rehab,216.45,366.68,-150.23
+2024,CA,Long-term hospitals,91.49,73.12,18.37
+2024,CA,Home health,855.8,529.16,326.64
+2024,CA,Hospice,505.44,476.18,29.26
+2024,CA,Evaluation and management,1359.58,1212.13,147.45
+2024,CA,Procedures,550.73,521.87,28.86
+2024,CA,Tests,476.59,378.14,98.45
+2024,CA,Imaging,340.05,271.29,68.76
+2024,CA,Equipment,797.56,608.95,188.61
+2024,CA,Outpatient dialysis,282.16,191.17,90.99
+2024,CA,FQHC and rural clinics,98.47,82.87,15.6
+2024,CA,Ambulance,134.2,141.42,-7.22
+2024,CA,Treatments,1105.56,1114.81,-9.25
+2024,CO,Inpatient,2261.6,2878.8,-617.2
+2024,CO,Outpatient,2637.7,2449.68,188.02
+2024,CO,Surgery centers,263.78,212.51,51.27
+2024,CO,Skilled nursing,598.26,874.14,-275.88
+2024,CO,Inpatient rehab,403.03,366.68,36.35
+2024,CO,Long-term hospitals,21.74,73.12,-51.38
+2024,CO,Home health,296.39,529.16,-232.77
+2024,CO,Hospice,427.48,476.18,-48.7
+2024,CO,Evaluation and management,1012.79,1212.13,-199.34
+2024,CO,Procedures,544.21,521.87,22.34
+2024,CO,Tests,297.71,378.14,-80.43
+2024,CO,Imaging,230.29,271.29,-41.0
+2024,CO,Equipment,602.8,608.95,-6.15
+2024,CO,Outpatient dialysis,113.55,191.17,-77.62
+2024,CO,FQHC and rural clinics,86.89,82.87,4.02
+2024,CO,Ambulance,96.26,141.42,-45.16
+2024,CO,Treatments,1216.36,1114.81,101.55
+2024,CT,Inpatient,3207.7,2878.8,328.9
+2024,CT,Outpatient,2903.42,2449.68,453.74
+2024,CT,Surgery centers,145.07,212.51,-67.44
+2024,CT,Skilled nursing,1113.29,874.14,239.15
+2024,CT,Inpatient rehab,107.7,366.68,-258.98
+2024,CT,Long-term hospitals,53.35,73.12,-19.77
+2024,CT,Home health,626.24,529.16,97.08
+2024,CT,Hospice,365.97,476.18,-110.21
+2024,CT,Evaluation and management,1404.13,1212.13,192.0
+2024,CT,Procedures,518.84,521.87,-3.03
+2024,CT,Tests,323.47,378.14,-54.67
+2024,CT,Imaging,256.11,271.29,-15.18
+2024,CT,Equipment,387.55,608.95,-221.4
+2024,CT,Outpatient dialysis,181.38,191.17,-9.79
+2024,CT,FQHC and rural clinics,32.1,82.87,-50.77
+2024,CT,Ambulance,203.26,141.42,61.84
+2024,CT,Treatments,991.86,1114.81,-122.95
+2024,DC,Inpatient,3188.75,2878.8,309.95
+2024,DC,Outpatient,1865.66,2449.68,-584.02
+2024,DC,Surgery centers,149.88,212.51,-62.63
+2024,DC,Skilled nursing,1102.27,874.14,228.13
+2024,DC,Inpatient rehab,185.74,366.68,-180.94
+2024,DC,Long-term hospitals,156.62,73.12,83.5
+2024,DC,Home health,373.04,529.16,-156.12
+2024,DC,Hospice,353.52,476.18,-122.66
+2024,DC,Evaluation and management,1410.26,1212.13,198.13
+2024,DC,Procedures,471.84,521.87,-50.03
+2024,DC,Tests,389.88,378.14,11.74
+2024,DC,Imaging,256.33,271.29,-14.96
+2024,DC,Equipment,445.41,608.95,-163.54
+2024,DC,Outpatient dialysis,417.86,191.17,226.69
+2024,DC,FQHC and rural clinics,58.41,82.87,-24.46
+2024,DC,Ambulance,138.42,141.42,-3.0
+2024,DC,Treatments,951.84,1114.81,-162.97
+2024,DE,Inpatient,2725.13,2878.8,-153.67
+2024,DE,Outpatient,2380.86,2449.68,-68.82
+2024,DE,Surgery centers,283.42,212.51,70.91
+2024,DE,Skilled nursing,692.45,874.14,-181.69
+2024,DE,Inpatient rehab,532.55,366.68,165.87
+2024,DE,Long-term hospitals,44.17,73.12,-28.95
+2024,DE,Home health,398.49,529.16,-130.67
+2024,DE,Hospice,428.09,476.18,-48.09
+2024,DE,Evaluation and management,1322.97,1212.13,110.84
+2024,DE,Procedures,533.36,521.87,11.49
+2024,DE,Tests,382.11,378.14,3.97
+2024,DE,Imaging,289.34,271.29,18.05
+2024,DE,Equipment,638.01,608.95,29.06
+2024,DE,Outpatient dialysis,183.32,191.17,-7.85
+2024,DE,FQHC and rural clinics,6.39,82.87,-76.48
+2024,DE,Ambulance,133.68,141.42,-7.74
+2024,DE,Treatments,1304.54,1114.81,189.73
+2024,FL,Inpatient,3168.73,2878.8,289.93
+2024,FL,Outpatient,1940.65,2449.68,-509.03
+2024,FL,Surgery centers,300.7,212.51,88.19
+2024,FL,Skilled nursing,891.66,874.14,17.52
+2024,FL,Inpatient rehab,558.63,366.68,191.95
+2024,FL,Long-term hospitals,105.84,73.12,32.72
+2024,FL,Home health,754.75,529.16,225.59
+2024,FL,Hospice,627.83,476.18,151.65
+2024,FL,Evaluation and management,1610.2,1212.13,398.07
+2024,FL,Procedures,729.04,521.87,207.17
+2024,FL,Tests,551.63,378.14,173.49
+2024,FL,Imaging,422.42,271.29,151.13
+2024,FL,Equipment,883.69,608.95,274.74
+2024,FL,Outpatient dialysis,163.77,191.17,-27.4
+2024,FL,FQHC and rural clinics,34.75,82.87,-48.12
+2024,FL,Ambulance,130.55,141.42,-10.87
+2024,FL,Treatments,1587.06,1114.81,472.25
+2024,GA,Inpatient,2889.61,2878.8,10.81
+2024,GA,Outpatient,2337.85,2449.68,-111.83
+2024,GA,Surgery centers,299.55,212.51,87.04
+2024,GA,Skilled nursing,654.35,874.14,-219.79
+2024,GA,Inpatient rehab,372.14,366.68,5.46
+2024,GA,Long-term hospitals,77.11,73.12,3.99
+2024,GA,Home health,457.03,529.16,-72.13
+2024,GA,Hospice,653.3,476.18,177.12
+2024,GA,Evaluation and management,1242.69,1212.13,30.56
+2024,GA,Procedures,525.09,521.87,3.22
+2024,GA,Tests,417.84,378.14,39.7
+2024,GA,Imaging,231.25,271.29,-40.04
+2024,GA,Equipment,559.24,608.95,-49.71
+2024,GA,Outpatient dialysis,243.63,191.17,52.46
+2024,GA,FQHC and rural clinics,35.98,82.87,-46.89
+2024,GA,Ambulance,183.91,141.42,42.49
+2024,GA,Treatments,1065.26,1114.81,-49.55
+2024,HI,Inpatient,2025.91,2878.8,-852.89
+2024,HI,Outpatient,1856.31,2449.68,-593.37
+2024,HI,Surgery centers,137.75,212.51,-74.76
+2024,HI,Skilled nursing,657.65,874.14,-216.49
+2024,HI,Inpatient rehab,84.43,366.68,-282.25
+2024,HI,Long-term hospitals,,73.12,
+2024,HI,Home health,182.56,529.16,-346.6
+2024,HI,Hospice,432.68,476.18,-43.5
+2024,HI,Evaluation and management,965.47,1212.13,-246.66
+2024,HI,Procedures,373.88,521.87,-147.99
+2024,HI,Tests,275,378.14,-103.14
+2024,HI,Imaging,203.15,271.29,-68.14
+2024,HI,Equipment,160.55,608.95,-448.4
+2024,HI,Outpatient dialysis,370.7,191.17,179.53
+2024,HI,FQHC and rural clinics,98.38,82.87,15.51
+2024,HI,Ambulance,96.5,141.42,-44.92
+2024,HI,Treatments,633.9,1114.81,-480.91
+2024,IA,Inpatient,2360.3,2878.8,-518.5
+2024,IA,Outpatient,3374.59,2449.68,924.91
+2024,IA,Surgery centers,138.07,212.51,-74.44
+2024,IA,Skilled nursing,824.35,874.14,-49.79
+2024,IA,Inpatient rehab,231.82,366.68,-134.86
+2024,IA,Long-term hospitals,40.86,73.12,-32.26
+2024,IA,Home health,206.83,529.16,-322.33
+2024,IA,Hospice,412.22,476.18,-63.96
+2024,IA,Evaluation and management,782.1,1212.13,-430.03
+2024,IA,Procedures,429.2,521.87,-92.67
+2024,IA,Tests,208.65,378.14,-169.49
+2024,IA,Imaging,187.12,271.29,-84.17
+2024,IA,Equipment,365.4,608.95,-243.55
+2024,IA,Outpatient dialysis,116.64,191.17,-74.53
+2024,IA,FQHC and rural clinics,252.61,82.87,169.74
+2024,IA,Ambulance,91.25,141.42,-50.17
+2024,IA,Treatments,1061.72,1114.81,-53.09
+2024,ID,Inpatient,2096.22,2878.8,-782.58
+2024,ID,Outpatient,3318.29,2449.68,868.61
+2024,ID,Surgery centers,199.33,212.51,-13.18
+2024,ID,Skilled nursing,642.92,874.14,-231.22
+2024,ID,Inpatient rehab,195.05,366.68,-171.63
+2024,ID,Long-term hospitals,28.82,73.12,-44.3
+2024,ID,Home health,363.9,529.16,-165.26
+2024,ID,Hospice,443.78,476.18,-32.4
+2024,ID,Evaluation and management,729.59,1212.13,-482.54
+2024,ID,Procedures,439.16,521.87,-82.71
+2024,ID,Tests,224.39,378.14,-153.75
+2024,ID,Imaging,144.37,271.29,-126.92
+2024,ID,Equipment,460.71,608.95,-148.24
+2024,ID,Outpatient dialysis,124.56,191.17,-66.61
+2024,ID,FQHC and rural clinics,145.18,82.87,62.31
+2024,ID,Ambulance,106.04,141.42,-35.38
+2024,ID,Treatments,831.14,1114.81,-283.67
+2024,IL,Inpatient,3140.93,2878.8,262.13
+2024,IL,Outpatient,2638.81,2449.68,189.13
+2024,IL,Surgery centers,158.15,212.51,-54.36
+2024,IL,Skilled nursing,965.74,874.14,91.6
+2024,IL,Inpatient rehab,307.37,366.68,-59.31
+2024,IL,Long-term hospitals,58.17,73.12,-14.95
+2024,IL,Home health,532.41,529.16,3.25
+2024,IL,Hospice,381.29,476.18,-94.89
+2024,IL,Evaluation and management,1233.4,1212.13,21.27
+2024,IL,Procedures,492.31,521.87,-29.56
+2024,IL,Tests,323.03,378.14,-55.11
+2024,IL,Imaging,229.14,271.29,-42.15
+2024,IL,Equipment,761.97,608.95,153.02
+2024,IL,Outpatient dialysis,213.59,191.17,22.42
+2024,IL,FQHC and rural clinics,99.31,82.87,16.44
+2024,IL,Ambulance,164.57,141.42,23.15
+2024,IL,Treatments,1206.02,1114.81,91.21
+2024,IN,Inpatient,2961.25,2878.8,82.45
+2024,IN,Outpatient,2924.77,2449.68,475.09
+2024,IN,Surgery centers,227.83,212.51,15.32
+2024,IN,Skilled nursing,953.46,874.14,79.32
+2024,IN,Inpatient rehab,408.33,366.68,41.65
+2024,IN,Long-term hospitals,65.14,73.12,-7.98
+2024,IN,Home health,354.52,529.16,-174.64
+2024,IN,Hospice,477.58,476.18,1.4
+2024,IN,Evaluation and management,1099.25,1212.13,-112.88
+2024,IN,Procedures,474.17,521.87,-47.7
+2024,IN,Tests,286.81,378.14,-91.33
+2024,IN,Imaging,182.17,271.29,-89.12
+2024,IN,Equipment,519.7,608.95,-89.25
+2024,IN,Outpatient dialysis,171.38,191.17,-19.79
+2024,IN,FQHC and rural clinics,76.96,82.87,-5.91
+2024,IN,Ambulance,106.39,141.42,-35.03
+2024,IN,Treatments,966.48,1114.81,-148.33
+2024,KS,Inpatient,2730.34,2878.8,-148.46
+2024,KS,Outpatient,3016.78,2449.68,567.1
+2024,KS,Surgery centers,218.77,212.51,6.26
+2024,KS,Skilled nursing,1197.46,874.14,323.32
+2024,KS,Inpatient rehab,332.9,366.68,-33.78
+2024,KS,Long-term hospitals,50.43,73.12,-22.69
+2024,KS,Home health,397.98,529.16,-131.18
+2024,KS,Hospice,484.48,476.18,8.3
+2024,KS,Evaluation and management,922.3,1212.13,-289.83
+2024,KS,Procedures,474.13,521.87,-47.74
+2024,KS,Tests,288.14,378.14,-90.0
+2024,KS,Imaging,225.68,271.29,-45.61
+2024,KS,Equipment,510.75,608.95,-98.2
+2024,KS,Outpatient dialysis,134.25,191.17,-56.92
+2024,KS,FQHC and rural clinics,211.07,82.87,128.2
+2024,KS,Ambulance,120.14,141.42,-21.28
+2024,KS,Treatments,1123.13,1114.81,8.32
+2024,KY,Inpatient,3009.94,2878.8,131.14
+2024,KY,Outpatient,2880.84,2449.68,431.16
+2024,KY,Surgery centers,174.44,212.51,-38.07
+2024,KY,Skilled nursing,968.41,874.14,94.27
+2024,KY,Inpatient rehab,451.51,366.68,84.83
+2024,KY,Long-term hospitals,79.52,73.12,6.4
+2024,KY,Home health,445.28,529.16,-83.88
+2024,KY,Hospice,311.76,476.18,-164.42
+2024,KY,Evaluation and management,1085.21,1212.13,-126.92
+2024,KY,Procedures,484.16,521.87,-37.71
+2024,KY,Tests,368.19,378.14,-9.95
+2024,KY,Imaging,176.68,271.29,-94.61
+2024,KY,Equipment,630.52,608.95,21.57
+2024,KY,Outpatient dialysis,148.56,191.17,-42.61
+2024,KY,FQHC and rural clinics,207.24,82.87,124.37
+2024,KY,Ambulance,178.41,141.42,36.99
+2024,KY,Treatments,721.92,1114.81,-392.89
+2024,LA,Inpatient,3061.48,2878.8,182.68
+2024,LA,Outpatient,2895.4,2449.68,445.72
+2024,LA,Surgery centers,213.94,212.51,1.43
+2024,LA,Skilled nursing,988.11,874.14,113.97
+2024,LA,Inpatient rehab,667.36,366.68,300.68
+2024,LA,Long-term hospitals,316.72,73.12,243.6
+2024,LA,Home health,778.61,529.16,249.45
+2024,LA,Hospice,669.45,476.18,193.27
+2024,LA,Evaluation and management,1196.12,1212.13,-16.01
+2024,LA,Procedures,496.14,521.87,-25.73
+2024,LA,Tests,355.45,378.14,-22.69
+2024,LA,Imaging,295.05,271.29,23.76
+2024,LA,Equipment,618.24,608.95,9.29
+2024,LA,Outpatient dialysis,249.86,191.17,58.69
+2024,LA,FQHC and rural clinics,130.92,82.87,48.05
+2024,LA,Ambulance,163.82,141.42,22.4
+2024,LA,Treatments,867.71,1114.81,-247.1
+2024,MA,Inpatient,3209.62,2878.8,330.82
+2024,MA,Outpatient,2945.92,2449.68,496.24
+2024,MA,Surgery centers,105.75,212.51,-106.76
+2024,MA,Skilled nursing,887.05,874.14,12.91
+2024,MA,Inpatient rehab,304.33,366.68,-62.35
+2024,MA,Long-term hospitals,42.76,73.12,-30.36
+2024,MA,Home health,598.62,529.16,69.46
+2024,MA,Hospice,425.63,476.18,-50.55
+2024,MA,Evaluation and management,1304.45,1212.13,92.32
+2024,MA,Procedures,465.23,521.87,-56.64
+2024,MA,Tests,271.24,378.14,-106.9
+2024,MA,Imaging,239.68,271.29,-31.61
+2024,MA,Equipment,329.61,608.95,-279.34
+2024,MA,Outpatient dialysis,127.58,191.17,-63.59
+2024,MA,FQHC and rural clinics,37.04,82.87,-45.83
+2024,MA,Ambulance,199.24,141.42,57.82
+2024,MA,Treatments,680.87,1114.81,-433.94
+2024,MD,Inpatient,2790.34,2878.8,-88.46
+2024,MD,Outpatient,2103.18,2449.68,-346.5
+2024,MD,Surgery centers,288.92,212.51,76.41
+2024,MD,Skilled nursing,913.8,874.14,39.66
+2024,MD,Inpatient rehab,183.34,366.68,-183.34
+2024,MD,Long-term hospitals,27.62,73.12,-45.5
+2024,MD,Home health,404.87,529.16,-124.29
+2024,MD,Hospice,316.44,476.18,-159.74
+2024,MD,Evaluation and management,1388.33,1212.13,176.2
+2024,MD,Procedures,519.17,521.87,-2.7
+2024,MD,Tests,445.35,378.14,67.21
+2024,MD,Imaging,378.88,271.29,107.59
+2024,MD,Equipment,613.33,608.95,4.38
+2024,MD,Outpatient dialysis,236.12,191.17,44.95
+2024,MD,FQHC and rural clinics,17.28,82.87,-65.59
+2024,MD,Ambulance,136.62,141.42,-4.8
+2024,MD,Treatments,1434.15,1114.81,319.34
+2024,ME,Inpatient,2390.7,2878.8,-488.1
+2024,ME,Outpatient,3102.83,2449.68,653.15
+2024,ME,Surgery centers,87.88,212.51,-124.63
+2024,ME,Skilled nursing,653.31,874.14,-220.83
+2024,ME,Inpatient rehab,246.08,366.68,-120.6
+2024,ME,Long-term hospitals,6.82,73.12,-66.3
+2024,ME,Home health,373.97,529.16,-155.19
+2024,ME,Hospice,531.21,476.18,55.03
+2024,ME,Evaluation and management,768.8,1212.13,-443.33
+2024,ME,Procedures,337.86,521.87,-184.01
+2024,ME,Tests,183.66,378.14,-194.48
+2024,ME,Imaging,134.84,271.29,-136.45
+2024,ME,Equipment,288.26,608.95,-320.69
+2024,ME,Outpatient dialysis,127.59,191.17,-63.58
+2024,ME,FQHC and rural clinics,229.3,82.87,146.43
+2024,ME,Ambulance,142.38,141.42,0.96
+2024,ME,Treatments,841.48,1114.81,-273.33
+2024,MI,Inpatient,3041.91,2878.8,163.11
+2024,MI,Outpatient,2570.54,2449.68,120.86
+2024,MI,Surgery centers,166.83,212.51,-45.68
+2024,MI,Skilled nursing,712.21,874.14,-161.93
+2024,MI,Inpatient rehab,268.75,366.68,-97.93
+2024,MI,Long-term hospitals,93.97,73.12,20.85
+2024,MI,Home health,471.01,529.16,-58.15
+2024,MI,Hospice,525.76,476.18,49.58
+2024,MI,Evaluation and management,1146.27,1212.13,-65.86
+2024,MI,Procedures,479.25,521.87,-42.62
+2024,MI,Tests,277.56,378.14,-100.58
+2024,MI,Imaging,187.02,271.29,-84.27
+2024,MI,Equipment,654.36,608.95,45.41
+2024,MI,Outpatient dialysis,218.73,191.17,27.56
+2024,MI,FQHC and rural clinics,96.48,82.87,13.61
+2024,MI,Ambulance,132.33,141.42,-9.09
+2024,MI,Treatments,885.17,1114.81,-229.64
+2024,MN,Inpatient,2971.5,2878.8,92.7
+2024,MN,Outpatient,3082.3,2449.68,632.62
+2024,MN,Surgery centers,202.09,212.51,-10.42
+2024,MN,Skilled nursing,797.26,874.14,-76.88
+2024,MN,Inpatient rehab,113.09,366.68,-253.59
+2024,MN,Long-term hospitals,32.41,73.12,-40.71
+2024,MN,Home health,336.96,529.16,-192.2
+2024,MN,Hospice,446.35,476.18,-29.83
+2024,MN,Evaluation and management,934.83,1212.13,-277.3
+2024,MN,Procedures,424.5,521.87,-97.37
+2024,MN,Tests,240.31,378.14,-137.83
+2024,MN,Imaging,209.55,271.29,-61.74
+2024,MN,Equipment,434.16,608.95,-174.79
+2024,MN,Outpatient dialysis,168.1,191.17,-23.07
+2024,MN,FQHC and rural clinics,96.73,82.87,13.86
+2024,MN,Ambulance,96.57,141.42,-44.85
+2024,MN,Treatments,1079.07,1114.81,-35.74
+2024,MO,Inpatient,3050.24,2878.8,171.44
+2024,MO,Outpatient,3146.27,2449.68,696.59
+2024,MO,Surgery centers,196.04,212.51,-16.47
+2024,MO,Skilled nursing,839.48,874.14,-34.66
+2024,MO,Inpatient rehab,499.89,366.68,133.21
+2024,MO,Long-term hospitals,56.2,73.12,-16.92
+2024,MO,Home health,338.4,529.16,-190.76
+2024,MO,Hospice,500.84,476.18,24.66
+2024,MO,Evaluation and management,957.61,1212.13,-254.52
+2024,MO,Procedures,474.48,521.87,-47.39
+2024,MO,Tests,326.51,378.14,-51.63
+2024,MO,Imaging,178.57,271.29,-92.72
+2024,MO,Equipment,454.44,608.95,-154.51
+2024,MO,Outpatient dialysis,185.88,191.17,-5.29
+2024,MO,FQHC and rural clinics,181.41,82.87,98.54
+2024,MO,Ambulance,120.86,141.42,-20.56
+2024,MO,Treatments,897.04,1114.81,-217.77
+2024,MS,Inpatient,2981.6,2878.8,102.8
+2024,MS,Outpatient,2584.41,2449.68,134.73
+2024,MS,Surgery centers,422.05,212.51,209.54
+2024,MS,Skilled nursing,1185.92,874.14,311.78
+2024,MS,Inpatient rehab,294.08,366.68,-72.6
+2024,MS,Long-term hospitals,175.47,73.12,102.35
+2024,MS,Home health,872.31,529.16,343.15
+2024,MS,Hospice,700.92,476.18,224.74
+2024,MS,Evaluation and management,1101.07,1212.13,-111.06
+2024,MS,Procedures,505.61,521.87,-16.26
+2024,MS,Tests,410.56,378.14,32.42
+2024,MS,Imaging,262.06,271.29,-9.23
+2024,MS,Equipment,812,608.95,203.05
+2024,MS,Outpatient dialysis,280.19,191.17,89.02
+2024,MS,FQHC and rural clinics,232.83,82.87,149.96
+2024,MS,Ambulance,155.35,141.42,13.93
+2024,MS,Treatments,1087.18,1114.81,-27.63
+2024,MT,Inpatient,2110.35,2878.8,-768.45
+2024,MT,Outpatient,3414.15,2449.68,964.47
+2024,MT,Surgery centers,181.52,212.51,-30.99
+2024,MT,Skilled nursing,823.7,874.14,-50.44
+2024,MT,Inpatient rehab,133.57,366.68,-233.11
+2024,MT,Long-term hospitals,39.77,73.12,-33.35
+2024,MT,Home health,145.22,529.16,-383.94
+2024,MT,Hospice,249.37,476.18,-226.81
+2024,MT,Evaluation and management,662.24,1212.13,-549.89
+2024,MT,Procedures,404.38,521.87,-117.49
+2024,MT,Tests,153.97,378.14,-224.17
+2024,MT,Imaging,123.97,271.29,-147.32
+2024,MT,Equipment,458.37,608.95,-150.58
+2024,MT,Outpatient dialysis,97,191.17,-94.17
+2024,MT,FQHC and rural clinics,211.41,82.87,128.54
+2024,MT,Ambulance,99.66,141.42,-41.76
+2024,MT,Treatments,566.99,1114.81,-547.82
+2024,NC,Inpatient,2614.59,2878.8,-264.21
+2024,NC,Outpatient,2385.72,2449.68,-63.96
+2024,NC,Surgery centers,174.07,212.51,-38.44
+2024,NC,Skilled nursing,710.92,874.14,-163.22
+2024,NC,Inpatient rehab,202.07,366.68,-164.61
+2024,NC,Long-term hospitals,49.63,73.12,-23.49
+2024,NC,Home health,432.05,529.16,-97.11
+2024,NC,Hospice,495.94,476.18,19.76
+2024,NC,Evaluation and management,1134.1,1212.13,-78.03
+2024,NC,Procedures,513.22,521.87,-8.65
+2024,NC,Tests,344.94,378.14,-33.2
+2024,NC,Imaging,228.19,271.29,-43.1
+2024,NC,Equipment,496.17,608.95,-112.78
+2024,NC,Outpatient dialysis,193.35,191.17,2.18
+2024,NC,FQHC and rural clinics,52.56,82.87,-30.31
+2024,NC,Ambulance,143.32,141.42,1.9
+2024,NC,Treatments,1005.68,1114.81,-109.13
+2024,ND,Inpatient,2589.33,2878.8,-289.47
+2024,ND,Outpatient,3755.28,2449.68,1305.6
+2024,ND,Surgery centers,154.43,212.51,-58.08
+2024,ND,Skilled nursing,1115.39,874.14,241.25
+2024,ND,Inpatient rehab,358.47,366.68,-8.21
+2024,ND,Long-term hospitals,37.66,73.12,-35.46
+2024,ND,Home health,155.27,529.16,-373.89
+2024,ND,Hospice,252.5,476.18,-223.68
+2024,ND,Evaluation and management,725.46,1212.13,-486.67
+2024,ND,Procedures,375.81,521.87,-146.06
+2024,ND,Tests,185.09,378.14,-193.05
+2024,ND,Imaging,151.37,271.29,-119.92
+2024,ND,Equipment,288.9,608.95,-320.05
+2024,ND,Outpatient dialysis,141.24,191.17,-49.93
+2024,ND,FQHC and rural clinics,175.4,82.87,92.53
+2024,ND,Ambulance,90.88,141.42,-50.54
+2024,ND,Treatments,706.06,1114.81,-408.75
+2024,NE,Inpatient,2673.31,2878.8,-205.49
+2024,NE,Outpatient,3147.8,2449.68,698.12
+2024,NE,Surgery centers,234.98,212.51,22.47
+2024,NE,Skilled nursing,1104.87,874.14,230.73
+2024,NE,Inpatient rehab,162.19,366.68,-204.49
+2024,NE,Long-term hospitals,64.41,73.12,-8.71
+2024,NE,Home health,286.14,529.16,-243.02
+2024,NE,Hospice,349.36,476.18,-126.82
+2024,NE,Evaluation and management,868.98,1212.13,-343.15
+2024,NE,Procedures,464.94,521.87,-56.93
+2024,NE,Tests,226.66,378.14,-151.48
+2024,NE,Imaging,187.57,271.29,-83.72
+2024,NE,Equipment,422.92,608.95,-186.03
+2024,NE,Outpatient dialysis,110.39,191.17,-80.78
+2024,NE,FQHC and rural clinics,206.1,82.87,123.23
+2024,NE,Ambulance,102.71,141.42,-38.71
+2024,NE,Treatments,1270.4,1114.81,155.59
+2024,NH,Inpatient,2448.72,2878.8,-430.08
+2024,NH,Outpatient,3054.85,2449.68,605.17
+2024,NH,Surgery centers,149.09,212.51,-63.42
+2024,NH,Skilled nursing,692.12,874.14,-182.02
+2024,NH,Inpatient rehab,330.52,366.68,-36.16
+2024,NH,Long-term hospitals,19.12,73.12,-54.0
+2024,NH,Home health,386.78,529.16,-142.38
+2024,NH,Hospice,400.58,476.18,-75.6
+2024,NH,Evaluation and management,934.04,1212.13,-278.09
+2024,NH,Procedures,379.84,521.87,-142.03
+2024,NH,Tests,192.29,378.14,-185.85
+2024,NH,Imaging,167.84,271.29,-103.45
+2024,NH,Equipment,328.61,608.95,-280.34
+2024,NH,Outpatient dialysis,100.45,191.17,-90.72
+2024,NH,FQHC and rural clinics,70.28,82.87,-12.59
+2024,NH,Ambulance,123.97,141.42,-17.45
+2024,NH,Treatments,616.47,1114.81,-498.34
+2024,NJ,Inpatient,3143.22,2878.8,264.42
+2024,NJ,Outpatient,2228.3,2449.68,-221.38
+2024,NJ,Surgery centers,219.05,212.51,6.54
+2024,NJ,Skilled nursing,1216.03,874.14,341.89
+2024,NJ,Inpatient rehab,324.81,366.68,-41.87
+2024,NJ,Long-term hospitals,61.72,73.12,-11.4
+2024,NJ,Home health,363.78,529.16,-165.38
+2024,NJ,Hospice,356.39,476.18,-119.79
+2024,NJ,Evaluation and management,1656.53,1212.13,444.4
+2024,NJ,Procedures,596.89,521.87,75.02
+2024,NJ,Tests,494.43,378.14,116.29
+2024,NJ,Imaging,371.57,271.29,100.28
+2024,NJ,Equipment,549.38,608.95,-59.57
+2024,NJ,Outpatient dialysis,197.21,191.17,6.04
+2024,NJ,FQHC and rural clinics,4.91,82.87,-77.96
+2024,NJ,Ambulance,143.92,141.42,2.5
+2024,NJ,Treatments,1376.24,1114.81,261.43
+2024,NM,Inpatient,2280.09,2878.8,-598.71
+2024,NM,Outpatient,2197.16,2449.68,-252.52
+2024,NM,Surgery centers,169.99,212.51,-42.52
+2024,NM,Skilled nursing,518.97,874.14,-355.17
+2024,NM,Inpatient rehab,383.5,366.68,16.82
+2024,NM,Long-term hospitals,60.52,73.12,-12.6
+2024,NM,Home health,394.25,529.16,-134.91
+2024,NM,Hospice,465.06,476.18,-11.12
+2024,NM,Evaluation and management,888.64,1212.13,-323.49
+2024,NM,Procedures,412.16,521.87,-109.71
+2024,NM,Tests,257.39,378.14,-120.75
+2024,NM,Imaging,193.87,271.29,-77.42
+2024,NM,Equipment,548.37,608.95,-60.58
+2024,NM,Outpatient dialysis,220.43,191.17,29.26
+2024,NM,FQHC and rural clinics,101.08,82.87,18.21
+2024,NM,Ambulance,184.19,141.42,42.77
+2024,NM,Treatments,962.56,1114.81,-152.25
+2024,NV,Inpatient,2763.02,2878.8,-115.78
+2024,NV,Outpatient,1489.6,2449.68,-960.08
+2024,NV,Surgery centers,292.66,212.51,80.15
+2024,NV,Skilled nursing,683.37,874.14,-190.77
+2024,NV,Inpatient rehab,742.31,366.68,375.63
+2024,NV,Long-term hospitals,129,73.12,55.88
+2024,NV,Home health,740.74,529.16,211.58
+2024,NV,Hospice,491.82,476.18,15.64
+2024,NV,Evaluation and management,1355.9,1212.13,143.77
+2024,NV,Procedures,529.67,521.87,7.8
+2024,NV,Tests,518.22,378.14,140.08
+2024,NV,Imaging,366.58,271.29,95.29
+2024,NV,Equipment,1264.93,608.95,655.98
+2024,NV,Outpatient dialysis,198.97,191.17,7.8
+2024,NV,FQHC and rural clinics,50.41,82.87,-32.46
+2024,NV,Ambulance,141.79,141.42,0.37
+2024,NV,Treatments,1352.69,1114.81,237.88
+2024,NY,Inpatient,3391.35,2878.8,512.55
+2024,NY,Outpatient,2362.95,2449.68,-86.73
+2024,NY,Surgery centers,120.81,212.51,-91.7
+2024,NY,Skilled nursing,1394.17,874.14,520.03
+2024,NY,Inpatient rehab,165.02,366.68,-201.66
+2024,NY,Long-term hospitals,39.88,73.12,-33.24
+2024,NY,Home health,428.38,529.16,-100.78
+2024,NY,Hospice,198.82,476.18,-277.36
+2024,NY,Evaluation and management,1554.67,1212.13,342.54
+2024,NY,Procedures,550.66,521.87,28.79
+2024,NY,Tests,503.78,378.14,125.64
+2024,NY,Imaging,405.71,271.29,134.42
+2024,NY,Equipment,464.39,608.95,-144.56
+2024,NY,Outpatient dialysis,203.78,191.17,12.61
+2024,NY,FQHC and rural clinics,33.25,82.87,-49.62
+2024,NY,Ambulance,141.62,141.42,0.2
+2024,NY,Treatments,1081.9,1114.81,-32.91
+2024,OH,Inpatient,3016.57,2878.8,137.77
+2024,OH,Outpatient,2899.32,2449.68,449.64
+2024,OH,Surgery centers,176.55,212.51,-35.96
+2024,OH,Skilled nursing,849.15,874.14,-24.99
+2024,OH,Inpatient rehab,360.12,366.68,-6.56
+2024,OH,Long-term hospitals,95.56,73.12,22.44
+2024,OH,Home health,437.58,529.16,-91.58
+2024,OH,Hospice,529,476.18,52.82
+2024,OH,Evaluation and management,1083.3,1212.13,-128.83
+2024,OH,Procedures,468.85,521.87,-53.02
+2024,OH,Tests,270.31,378.14,-107.83
+2024,OH,Imaging,159.81,271.29,-111.48
+2024,OH,Equipment,463.02,608.95,-145.93
+2024,OH,Outpatient dialysis,139.93,191.17,-51.24
+2024,OH,FQHC and rural clinics,35.28,82.87,-47.59
+2024,OH,Ambulance,154.33,141.42,12.91
+2024,OH,Treatments,830.61,1114.81,-284.2
+2024,OK,Inpatient,3049.12,2878.8,170.32
+2024,OK,Outpatient,2814.18,2449.68,364.5
+2024,OK,Surgery centers,171.76,212.51,-40.75
+2024,OK,Skilled nursing,1132.08,874.14,257.94
+2024,OK,Inpatient rehab,585.64,366.68,218.96
+2024,OK,Long-term hospitals,206.4,73.12,133.28
+2024,OK,Home health,905.89,529.16,376.73
+2024,OK,Hospice,737.59,476.18,261.41
+2024,OK,Evaluation and management,1082.34,1212.13,-129.79
+2024,OK,Procedures,505.24,521.87,-16.63
+2024,OK,Tests,399.45,378.14,21.31
+2024,OK,Imaging,218.07,271.29,-53.22
+2024,OK,Equipment,973.59,608.95,364.64
+2024,OK,Outpatient dialysis,211.67,191.17,20.5
+2024,OK,FQHC and rural clinics,121.85,82.87,38.98
+2024,OK,Ambulance,167.29,141.42,25.87
+2024,OK,Treatments,908.65,1114.81,-206.16
+2024,OR,Inpatient,2222.63,2878.8,-656.17
+2024,OR,Outpatient,2419.72,2449.68,-29.96
+2024,OR,Surgery centers,247.52,212.51,35.01
+2024,OR,Skilled nursing,481.96,874.14,-392.18
+2024,OR,Inpatient rehab,83.61,366.68,-283.07
+2024,OR,Long-term hospitals,11.03,73.12,-62.09
+2024,OR,Home health,298.48,529.16,-230.68
+2024,OR,Hospice,347.59,476.18,-128.59
+2024,OR,Evaluation and management,742.92,1212.13,-469.21
+2024,OR,Procedures,407.87,521.87,-114.0
+2024,OR,Tests,223.03,378.14,-155.11
+2024,OR,Imaging,165.44,271.29,-105.85
+2024,OR,Equipment,511.67,608.95,-97.28
+2024,OR,Outpatient dialysis,137.5,191.17,-53.67
+2024,OR,FQHC and rural clinics,155.83,82.87,72.96
+2024,OR,Ambulance,140.7,141.42,-0.72
+2024,OR,Treatments,890.27,1114.81,-224.54
+2024,PA,Inpatient,2976.87,2878.8,98.07
+2024,PA,Outpatient,2704.59,2449.68,254.91
+2024,PA,Surgery centers,181.68,212.51,-30.83
+2024,PA,Skilled nursing,770.89,874.14,-103.25
+2024,PA,Inpatient rehab,453.53,366.68,86.85
+2024,PA,Long-term hospitals,62.65,73.12,-10.47
+2024,PA,Home health,444.4,529.16,-84.76
+2024,PA,Hospice,337.98,476.18,-138.2
+2024,PA,Evaluation and management,1220.5,1212.13,8.37
+2024,PA,Procedures,503.25,521.87,-18.62
+2024,PA,Tests,284.41,378.14,-93.73
+2024,PA,Imaging,220.67,271.29,-50.62
+2024,PA,Equipment,414.78,608.95,-194.17
+2024,PA,Outpatient dialysis,158.16,191.17,-33.01
+2024,PA,FQHC and rural clinics,26.89,82.87,-55.98
+2024,PA,Ambulance,137.58,141.42,-3.84
+2024,PA,Treatments,1101.29,1114.81,-13.52
+2024,RI,Inpatient,2785.07,2878.8,-93.73
+2024,RI,Outpatient,2726.96,2449.68,277.28
+2024,RI,Surgery centers,191.99,212.51,-20.52
+2024,RI,Skilled nursing,921.16,874.14,47.02
+2024,RI,Inpatient rehab,218.03,366.68,-148.65
+2024,RI,Long-term hospitals,11.55,73.12,-61.57
+2024,RI,Home health,586.08,529.16,56.92
+2024,RI,Hospice,461.98,476.18,-14.2
+2024,RI,Evaluation and management,1203.58,1212.13,-8.55
+2024,RI,Procedures,492.77,521.87,-29.1
+2024,RI,Tests,261.07,378.14,-117.07
+2024,RI,Imaging,256.25,271.29,-15.04
+2024,RI,Equipment,319.48,608.95,-289.47
+2024,RI,Outpatient dialysis,135.09,191.17,-56.08
+2024,RI,FQHC and rural clinics,33.22,82.87,-49.65
+2024,RI,Ambulance,198.46,141.42,57.04
+2024,RI,Treatments,723.66,1114.81,-391.15
+2024,SC,Inpatient,2589.09,2878.8,-289.71
+2024,SC,Outpatient,2335.18,2449.68,-114.5
+2024,SC,Surgery centers,224.45,212.51,11.94
+2024,SC,Skilled nursing,527.08,874.14,-347.06
+2024,SC,Inpatient rehab,548.41,366.68,181.73
+2024,SC,Long-term hospitals,60.52,73.12,-12.6
+2024,SC,Home health,495.33,529.16,-33.83
+2024,SC,Hospice,575.34,476.18,99.16
+2024,SC,Evaluation and management,1240.78,1212.13,28.65
+2024,SC,Procedures,560.47,521.87,38.6
+2024,SC,Tests,380.83,378.14,2.69
+2024,SC,Imaging,234.28,271.29,-37.01
+2024,SC,Equipment,518.02,608.95,-90.93
+2024,SC,Outpatient dialysis,165.68,191.17,-25.49
+2024,SC,FQHC and rural clinics,67.19,82.87,-15.68
+2024,SC,Ambulance,164.03,141.42,22.61
+2024,SC,Treatments,1328.25,1114.81,213.44
+2024,SD,Inpatient,2464.13,2878.8,-414.67
+2024,SD,Outpatient,3856.25,2449.68,1406.57
+2024,SD,Surgery centers,151.39,212.51,-61.12
+2024,SD,Skilled nursing,967.41,874.14,93.27
+2024,SD,Inpatient rehab,196.89,366.68,-169.79
+2024,SD,Long-term hospitals,42.58,73.12,-30.54
+2024,SD,Home health,151.11,529.16,-378.05
+2024,SD,Hospice,265.4,476.18,-210.78
+2024,SD,Evaluation and management,707.63,1212.13,-504.5
+2024,SD,Procedures,447.71,521.87,-74.16
+2024,SD,Tests,210.73,378.14,-167.41
+2024,SD,Imaging,176.12,271.29,-95.17
+2024,SD,Equipment,331.27,608.95,-277.68
+2024,SD,Outpatient dialysis,147.81,191.17,-43.36
+2024,SD,FQHC and rural clinics,154.86,82.87,71.99
+2024,SD,Ambulance,106.23,141.42,-35.19
+2024,SD,Treatments,749.78,1114.81,-365.03
+2024,TN,Inpatient,2755.07,2878.8,-123.73
+2024,TN,Outpatient,1999.85,2449.68,-449.83
+2024,TN,Surgery centers,267.44,212.51,54.93
+2024,TN,Skilled nursing,861.78,874.14,-12.36
+2024,TN,Inpatient rehab,416.69,366.68,50.01
+2024,TN,Long-term hospitals,72.07,73.12,-1.05
+2024,TN,Home health,592.68,529.16,63.52
+2024,TN,Hospice,472.57,476.18,-3.61
+2024,TN,Evaluation and management,1143,1212.13,-69.13
+2024,TN,Procedures,526.52,521.87,4.65
+2024,TN,Tests,439.66,378.14,61.52
+2024,TN,Imaging,241.57,271.29,-29.72
+2024,TN,Equipment,552.8,608.95,-56.15
+2024,TN,Outpatient dialysis,163.91,191.17,-27.26
+2024,TN,FQHC and rural clinics,87.03,82.87,4.16
+2024,TN,Ambulance,161,141.42,19.58
+2024,TN,Treatments,1378.07,1114.81,263.26
+2024,TX,Inpatient,2991.18,2878.8,112.38
+2024,TX,Outpatient,1991.39,2449.68,-458.29
+2024,TX,Surgery centers,262.26,212.51,49.75
+2024,TX,Skilled nursing,745.64,874.14,-128.5
+2024,TX,Inpatient rehab,844.05,366.68,477.37
+2024,TX,Long-term hospitals,123.72,73.12,50.6
+2024,TX,Home health,792.39,529.16,263.23
+2024,TX,Hospice,701.61,476.18,225.43
+2024,TX,Evaluation and management,1321.35,1212.13,109.22
+2024,TX,Procedures,576.95,521.87,55.08
+2024,TX,Tests,475.76,378.14,97.62
+2024,TX,Imaging,331.73,271.29,60.44
+2024,TX,Equipment,847.9,608.95,238.95
+2024,TX,Outpatient dialysis,245.44,191.17,54.27
+2024,TX,FQHC and rural clinics,55.09,82.87,-27.78
+2024,TX,Ambulance,151.11,141.42,9.69
+2024,TX,Treatments,1334.17,1114.81,219.36
+2024,UT,Inpatient,2310.21,2878.8,-568.59
+2024,UT,Outpatient,2715.69,2449.68,266.01
+2024,UT,Surgery centers,263.36,212.51,50.85
+2024,UT,Skilled nursing,706.05,874.14,-168.09
+2024,UT,Inpatient rehab,274.38,366.68,-92.3
+2024,UT,Long-term hospitals,32.98,73.12,-40.14
+2024,UT,Home health,582.64,529.16,53.48
+2024,UT,Hospice,699.27,476.18,223.09
+2024,UT,Evaluation and management,994.51,1212.13,-217.62
+2024,UT,Procedures,611.35,521.87,89.48
+2024,UT,Tests,331.74,378.14,-46.4
+2024,UT,Imaging,187.1,271.29,-84.19
+2024,UT,Equipment,740.73,608.95,131.78
+2024,UT,Outpatient dialysis,145.47,191.17,-45.7
+2024,UT,FQHC and rural clinics,40.45,82.87,-42.42
+2024,UT,Ambulance,87.39,141.42,-54.03
+2024,UT,Treatments,1228.89,1114.81,114.08
+2024,VA,Inpatient,2680.46,2878.8,-198.34
+2024,VA,Outpatient,2212.34,2449.68,-237.34
+2024,VA,Surgery centers,181.51,212.51,-31.0
+2024,VA,Skilled nursing,695.61,874.14,-178.53
+2024,VA,Inpatient rehab,318.26,366.68,-48.42
+2024,VA,Long-term hospitals,42.03,73.12,-31.09
+2024,VA,Home health,444.05,529.16,-85.11
+2024,VA,Hospice,418.07,476.18,-58.11
+2024,VA,Evaluation and management,1162.1,1212.13,-50.03
+2024,VA,Procedures,506.84,521.87,-15.03
+2024,VA,Tests,371.97,378.14,-6.17
+2024,VA,Imaging,247.31,271.29,-23.98
+2024,VA,Equipment,480.94,608.95,-128.01
+2024,VA,Outpatient dialysis,152.35,191.17,-38.82
+2024,VA,FQHC and rural clinics,53.59,82.87,-29.28
+2024,VA,Ambulance,120.37,141.42,-21.05
+2024,VA,Treatments,1211.95,1114.81,97.14
+2024,VT,Inpatient,2375.2,2878.8,-503.6
+2024,VT,Outpatient,2932.32,2449.68,482.64
+2024,VT,Surgery centers,42.91,212.51,-169.6
+2024,VT,Skilled nursing,776.61,874.14,-97.53
+2024,VT,Inpatient rehab,90.29,366.68,-276.39
+2024,VT,Long-term hospitals,4.64,73.12,-68.48
+2024,VT,Home health,438.41,529.16,-90.75
+2024,VT,Hospice,309.59,476.18,-166.59
+2024,VT,Evaluation and management,729.49,1212.13,-482.64
+2024,VT,Procedures,279.29,521.87,-242.58
+2024,VT,Tests,134.37,378.14,-243.77
+2024,VT,Imaging,110.03,271.29,-161.26
+2024,VT,Equipment,268.23,608.95,-340.72
+2024,VT,Outpatient dialysis,88.91,191.17,-102.26
+2024,VT,FQHC and rural clinics,277.79,82.87,194.92
+2024,VT,Ambulance,139.9,141.42,-1.52
+2024,VT,Treatments,447.41,1114.81,-667.4
+2024,WA,Inpatient,2372.25,2878.8,-506.55
+2024,WA,Outpatient,2532.23,2449.68,82.55
+2024,WA,Surgery centers,206.69,212.51,-5.82
+2024,WA,Skilled nursing,691.06,874.14,-183.08
+2024,WA,Inpatient rehab,88.79,366.68,-277.89
+2024,WA,Long-term hospitals,11.47,73.12,-61.65
+2024,WA,Home health,320.65,529.16,-208.51
+2024,WA,Hospice,305.19,476.18,-170.99
+2024,WA,Evaluation and management,836.58,1212.13,-375.55
+2024,WA,Procedures,409.38,521.87,-112.49
+2024,WA,Tests,246.19,378.14,-131.95
+2024,WA,Imaging,188.44,271.29,-82.85
+2024,WA,Equipment,466.07,608.95,-142.88
+2024,WA,Outpatient dialysis,149.19,191.17,-41.98
+2024,WA,FQHC and rural clinics,150.7,82.87,67.83
+2024,WA,Ambulance,131.67,141.42,-9.75
+2024,WA,Treatments,854.07,1114.81,-260.74
+2024,WI,Inpatient,2541.63,2878.8,-337.17
+2024,WI,Outpatient,3292.33,2449.68,842.65
+2024,WI,Surgery centers,129.38,212.51,-83.13
+2024,WI,Skilled nursing,669.94,874.14,-204.2
+2024,WI,Inpatient rehab,231.38,366.68,-135.3
+2024,WI,Long-term hospitals,29.39,73.12,-43.73
+2024,WI,Home health,275.07,529.16,-254.09
+2024,WI,Hospice,525.5,476.18,49.32
+2024,WI,Evaluation and management,815.17,1212.13,-396.96
+2024,WI,Procedures,383.84,521.87,-138.03
+2024,WI,Tests,210.06,378.14,-168.08
+2024,WI,Imaging,165.78,271.29,-105.51
+2024,WI,Equipment,376.37,608.95,-232.58
+2024,WI,Outpatient dialysis,157.56,191.17,-33.61
+2024,WI,FQHC and rural clinics,134.12,82.87,51.25
+2024,WI,Ambulance,117.91,141.42,-23.51
+2024,WI,Treatments,630.12,1114.81,-484.69
+2024,WV,Inpatient,3157.96,2878.8,279.16
+2024,WV,Outpatient,2975.36,2449.68,525.68
+2024,WV,Surgery centers,97.98,212.51,-114.53
+2024,WV,Skilled nursing,764.61,874.14,-109.53
+2024,WV,Inpatient rehab,497.04,366.68,130.36
+2024,WV,Long-term hospitals,125.37,73.12,52.25
+2024,WV,Home health,442.54,529.16,-86.62
+2024,WV,Hospice,385.87,476.18,-90.31
+2024,WV,Evaluation and management,906.56,1212.13,-305.57
+2024,WV,Procedures,384.42,521.87,-137.45
+2024,WV,Tests,258.64,378.14,-119.5
+2024,WV,Imaging,159.82,271.29,-111.47
+2024,WV,Equipment,548.1,608.95,-60.85
+2024,WV,Outpatient dialysis,133.85,191.17,-57.32
+2024,WV,FQHC and rural clinics,216.4,82.87,133.53
+2024,WV,Ambulance,203.43,141.42,62.01
+2024,WV,Treatments,577.17,1114.81,-537.64
+2024,WY,Inpatient,2298.62,2878.8,-580.18
+2024,WY,Outpatient,2959.93,2449.68,510.25
+2024,WY,Surgery centers,226.39,212.51,13.88
+2024,WY,Skilled nursing,759.74,874.14,-114.4
+2024,WY,Inpatient rehab,272.12,366.68,-94.56
+2024,WY,Long-term hospitals,26.09,73.12,-47.03
+2024,WY,Home health,214.59,529.16,-314.57
+2024,WY,Hospice,239.54,476.18,-236.64
+2024,WY,Evaluation and management,713.61,1212.13,-498.52
+2024,WY,Procedures,434.42,521.87,-87.45
+2024,WY,Tests,207.15,378.14,-170.99
+2024,WY,Imaging,189.3,271.29,-81.99
+2024,WY,Equipment,863.81,608.95,254.86
+2024,WY,Outpatient dialysis,98.93,191.17,-92.24
+2024,WY,FQHC and rural clinics,123.99,82.87,41.12
+2024,WY,Ambulance,120.94,141.42,-20.48
+2024,WY,Treatments,973.21,1114.81,-141.6

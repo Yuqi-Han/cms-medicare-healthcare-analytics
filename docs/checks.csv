@@ -1,0 +1,16 @@
+control,exceptions,owner,status
+Duplicate provider,0,Provider data,Pass
+CCN length,0,Provider data,Pass
+Invalid denominator,0,Provider data,Pass
+Missing label,0,Provider data,Pass
+Rating domain,0,Provider data,Pass
+Negative payment,0,Provider data,Pass
+Rating consistency,0,Provider data,Pass
+Unapproved field,0,Provider data,Pass
+Spreadsheet safety,0,Provider data,Pass
+Enrollment identity,0,Validation,Pass
+Per capita within one cent,0,Validation,Pass
+Standardized within one cent,0,Validation,Pass
+County key,0,Validation,Pass
+No provider fanout,0,Validation,Pass
+Projection excludes contacts,0,Validation,Pass
