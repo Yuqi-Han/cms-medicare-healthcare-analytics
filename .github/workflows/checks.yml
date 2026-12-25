@@ -1,0 +1,1750 @@
+name: Build Medicare public extracts
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/checks.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.event.before == 'c51d9233fdadfa2233062c59e58944449931830d'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare reviewed analytics code and documentation
+        shell: bash
+        run: |
+          mkdir -p sql
+          cat > BI.md <<'END_ETL_FILE'
+          # Desktop authoring kit
+
+          Use docs/bi.csv as Geo at area-year grain, docs/hospitals.csv as Hospitals at facility grain, and docs/counties.csv as a separate local-area fact. Import CCN and geography codes as text. Preserve nulls. Treat stars as a nullable number. Never join these facts by state alone. Use a separate calendar dimension for geographic trends and keep provider location distinct from residence.
+
+          **Power BI** — Paste PowerQuery.pq into a blank query named Geo. Use anonymous public access or select the local file. Load Hospitals separately, then add Measures.dax definitions individually. Apply RiskTheme.json. Use direct Geo area and year single-select slicers for the gap card. Plot actual and standardized payments over year. Display provider discharge volume and payment on a separate page. Divide published percentage-point values by 100 before applying percentage formatting.
+
+          **Tableau** — Connect to the two CSVs separately. Use Tableau.txt for the calculated fields. Place year and area in the geographic view. Keep area as an ordinary dimension filter after the fixed calculation so the US row remains available. Use the provider source for discharge-weighted payments and rated share. Keep missing stars in the denominator.
+
+          **Acceptance** — CT, 2024 yields a standardized payment of $13,006.35 and a gap of $453.09. The CT provider source has 25 facilities and $17,592.71 per discharge. The full provider set has 2,644 rated records of 3,044. Compare against docs/reconciliation.csv. This is an authoring kit without native desktop workbooks.
+          END_ETL_FILE
+          cat > METHODS.md <<'END_ETL_FILE'
+          # Measurement and release notes
+
+          ## Source contract
+
+          | Public CMS file | Vintage | Unit and selection |
+          |---|---|---|
+          | [Geographic Variation](https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-geographic-comparisons/medicare-geographic-variation-by-national-state-county) | 2014–2024 | National and state age cuts, all 2024 county-level rows and historical Connecticut areas |
+          | [Inpatient Hospitals by Provider](https://data.cms.gov/provider-summary-by-type-of-service/medicare-inpatient-hospitals/medicare-inpatient-hospitals-by-provider) | 2024 | One facility per published CCN in the inpatient prospective payment file |
+          | [Hospital General Information](https://data.cms.gov/provider-data/dataset/xubh-q36u) | Released November 12, 2026 | Directory fields including overall rating, ownership and emergency services |
+
+          The [source manifest](docs/sources.csv) records modification dates, raw row counts, selected rows, original URLs and file hashes. Directory ratings reflect their own measurement periods. They describe availability in a later snapshot, not performance measured in calendar 2024. No live refresh is implied. Address, ZIP, phone and individual records are outside the contract. The public extract retains facility names and identifiers for reproducible linkage.
+
+          ## Geography
+
+          Use the CMS national row directly. The peer distribution includes 50 states and DC. The file also contains PR, VI, Territory and ZZ state codes. They remain outside the peer distribution. National and peer coverage may therefore differ. Local analysis covers the 50 states with county-level records in this extract. Ignore unknown geographic buckets in median comparisons. Do not add the all-age group to its components.
+
+          All dollar figures are nominal. Published standardized payments adjust for payment differences and do not resolve case mix, access, morbidity or all policy differences. Report both metrics. Original Medicare payment rates use the population in the CMS file. The MA participation denominator uses beneficiaries with both Part A and Part B. Percentage fields are scaled from fractions by 100. ER visits and inpatient stays can repeat. Use the published readmission percentage without constructing a new denominator. Service gaps use the selected CMS standardized per-capita fields. Asterisks and unavailable values map to null. No suppressed value is inferred.
+
+          ## Comparisons
+
+          - Equal values share rank with gaps after ties. The US is excluded from ranks. Pearson correlations are descriptive and equally weight jurisdictions. No individual-level inference or causal effect follows.
+          - Year-over-year growth uses the prior year as denominator. Compound growth spans ten intervals. The standardized total change uses prior per-person dollars times population change plus current population times the change in per-person dollars. A residual preserves published rounding.
+          - Sensitivity analysis changes the minimum Original Medicare count for named areas. Unweighted area medians do not estimate the official state mean. Code breaks are not bridged.
+          - Use a left join on CCN with a state agreement check. Count unrated and unmatched hospitals separately. Preserve leading zeros. Changes of ownership or identifiers can affect linkage. Never sum hospital beneficiary counts to estimate unique people. Provider figures follow facility location. No member-level linkage across datasets occurs.
+          - Hospital payments per discharge use summed Medicare payments over summed discharges, with half-up rounding to cents. The browser lab calculates a separate unweighted mean from unrounded ratios. Submitted charges, total payments and Medicare payments are distinct.
+
+          ## Governance
+
+          Three raw hashes and a projection hash protect the reviewed release from silent updates. Table contracts check keys, denominators, consistency, contact fields and spreadsheet safety. Nine fault injections run on copies. These verify specific rules and do not characterize overall data accuracy. [Review issues](docs/incidents.csv) are portfolio notes, not CMS incidents. The public dashboard has no account, write endpoint, tracker or server-side form.
+          END_ETL_FILE
+          cat > Measures.dax <<'END_ETL_FILE'
+          Standard PC = IF(HASONEVALUE(Geo[year]) && HASONEVALUE(Geo[area]), SELECTEDVALUE(Geo[standard_pc]))
+          National PC = CALCULATE([Standard PC], REMOVEFILTERS(Geo[area]), Geo[area] = "US")
+          Gap USD = IF(NOT ISBLANK([Standard PC]), [Standard PC] - [National PC])
+          Medicare Per Discharge = DIVIDE(SUM(Hospitals[medicare]), SUM(Hospitals[discharges]))
+          Rating Coverage = DIVIDE(COUNT(Hospitals[stars]), COUNTROWS(Hospitals))
+          END_ETL_FILE
+          cat > PowerQuery.pq <<'END_ETL_FILE'
+          let
+           Source = Csv.Document(Web.Contents("https://yuqi-han.github.io/cms-medicare-healthcare-analytics/bi.csv"),[Delimiter=",",Encoding=65001]),
+           Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+           Typed = Table.TransformColumnTypes(Headers,List.Transform(Table.ColumnNames(Headers),each {_,if List.Contains({"area","age"},_) then type text else if _="year" then Int64.Type else type number}),"en-US")
+          in
+           Typed
+          END_ETL_FILE
+          cat > README.md <<'END_ETL_FILE'
+          # Medicare Cost, Utilization & Healthcare Quality Analytics
+
+          [Open Medicare Atlas](https://yuqi-han.github.io/cms-medicare-healthcare-analytics/) · [Excel workbook](https://yuqi-han.github.io/cms-medicare-healthcare-analytics/medicare.xlsx) · [Methods and sources](METHODS.md) · [Run locally](RUNBOOK.md) · [BI guide](BI.md)
+
+          **How much of Connecticut’s spending gap remains after standardization?** In 2024, actual payment per Original Medicare beneficiary exceeded the published national figure by **$1,981.18**. The difference was **$453.09** using standardized payments. Connecticut moved from fourth to twelfth among the 50 states and DC. Neither rank establishes efficiency or quality.
+
+          ![Connecticut spending, emergency visits and readmissions compared with national figures](overview.png)
+
+          ## A three-minute review
+
+          1. **Compare states** — Switch the benchmark from the US to a New England neighbor. Hold the year and age band fixed. [Annual figures](docs/bi.csv) follow beneficiary residence.
+          2. **Service mix** — Connecticut’s 2024 standardized outpatient payment was $453.74 above the US per beneficiary. The inpatient gap was $328.90. Other categories offset some of those differences. The selected services are not an exhaustive accounting bridge.
+          3. **Boundary change** — Connecticut moved from eight county rows in 2021 to nine named planning regions in 2022. Keep the two sets separate. Use [population sensitivity](docs/sensitivity.csv) to see how small-area inclusion changes an unweighted median.
+          4. **Payment lab** — Connecticut’s 25 inpatient facilities reported 74,575 discharges and $1,311,976,083 in Medicare payments. Dividing the totals gives $17,592.71 per discharge. Giving each hospital equal weight answers a different question.
+          5. **Linkage audit** — Of 3,044 inpatient facilities, 2,644 had an overall star rating in the later directory, 322 matched without a rating and 78 did not match. [Inspect the exceptions](docs/unlinked.csv) before comparing coverage.
+
+          ## Release checks
+
+          Python selects a minimal public extract from three pinned CMS sources. SQLite and R independently check state totals. DuckDB reads back Parquet, PostgreSQL repeats the rollup in a temporary table, and browser tests exercise 36 views and the downloads. Only the static reports are published on Pages. The optional API is local and read-only.
+
+          [Source contract](sources.json) · [SQL](sql) · [Release controls](docs/checks.csv) · [Regression fixtures](docs/probes.csv) · [Workflow](https://github.com/Yuqi-Han/cms-medicare-healthcare-analytics/actions)
+
+          Independent portfolio project by **Yuqi Han**. Public CMS aggregates and facility data only. No patient records, employer materials or CMS endorsement. The injected validation errors are test fixtures. The findings are descriptive and cannot support clinical decisions or hospital recommendations.
+          END_ETL_FILE
+          cat > RUNBOOK.md <<'END_ETL_FILE'
+          # Rebuild and review
+
+          Use Python 3.12 from this directory. Open docs/index.html directly for an offline walkthrough. Install dependencies in a fresh virtual environment. Do not run with Python assertions disabled.
+
+          ```sh
+          python -m pip install -r requirements.txt
+          python -m unittest
+          python pipeline.py
+          python verify.py
+          Rscript audit.R
+          ```
+
+          Base R is optional locally. CI requires it. The committed public.json.gz contains only the selected CMS columns. To verify the raw inputs, run python acquire.py with curl available or pass a local directory containing geo.csv, inpatient.csv and quality.csv. Hash changes stop the process. For a new vintage, review fields, frequency, geography, suppression and definitions on a separate branch before changing the manifest, summary or tests.
+
+          The builder writes work/medicare.db, 40 CSV reports, a workbook and an HTML file. The verifier compares SQLite rows, all workbook cells and the exact CSV and HTML bytes. Workbook ZIP metadata can change. Run python online.py from an unmodified release checkout to compare all deployed bytes.
+
+          ```sh
+          python -m pip install playwright duckdb==1.4.3 fastapi httpx uvicorn
+          python -m playwright install chromium
+          python smoke.py
+          python advanced.py
+          python -m uvicorn api:app --host 127.0.0.1
+          ```
+
+          GET /reports/checks and /hospitals/070002 use read-only SQLite. The optional API is local only. For PostgreSQL, set CATALOG_DEMO_PASSWORD to a temporary random alphanumeric value, then run docker compose up --build --exit-code-from verify. No port is published. Clean up with docker compose down -v for this demo only.
+
+          Pages publishes docs from main after Windows, Ubuntu, R and container checks pass. To recover, revert the failed change and let the same checks finish. Audit the current deployment against its own commit.
+          END_ETL_FILE
+          cat > RiskTheme.json <<'END_ETL_FILE'
+          {"name":"Medicare Atlas","dataColors":["#00736D","#BA522E","#223C56","#5475A6","#F1BC68","#704E82"],"background":"#FFFFFF","foreground":"#162D47","tableAccent":"#00736D"}
+          END_ETL_FILE
+          cat > Tableau.txt <<'END_ETL_FILE'
+          US benchmark
+          { FIXED [year] : MAX(IF [area] = 'US' THEN [standard_pc] END) }
+
+          Payment gap
+          AVG([standard_pc]) - MIN([US benchmark])
+
+          Medicare per discharge
+          SUM([medicare]) / SUM([discharges])
+
+          Rated share
+          COUNT([stars]) / COUNT([ccn])
+          END_ETL_FILE
+          cat > acquire.py <<'END_ETL_FILE'
+          """Reproduce the locked, minimal extracts. No local records or credentials required."""
+
+          from pathlib import Path
+          import json, csv, hashlib, gzip, io, sys, subprocess, tempfile
+
+          ROOT = Path(__file__).resolve().parent
+          SOURCE = json.loads((ROOT / "sources.json").read_text(encoding="utf8"))
+          SNAP = ROOT / "public.json.gz"
+
+
+          def digest(data):
+              return hashlib.sha256(data).hexdigest()
+
+
+          def extract(folder):
+              bundle = {}
+              for name, s in SOURCE.items():
+                  f = folder / (name + ".csv")
+                  if not f.exists():
+                      subprocess.run(
+                          [
+                              "curl",
+                              "-fLsS",
+                              "--retry",
+                              "3",
+                              "--max-time",
+                              "180",
+                              s["url"],
+                              "-o",
+                              str(f),
+                          ],
+                          check=True,
+                      )
+                  content = f.read_bytes()
+                  if digest(content) != s["sha256"]:
+                      raise ValueError(name + " source changed. Review new vintage first.")
+                  it = csv.reader(io.StringIO(content.decode("utf-8-sig")))
+                  headers = next(it)
+                  cols = [headers.index(k) for k in s["fields"]]
+                  rows = []
+                  for n, r in enumerate(it, 1):
+                      if len(r) != len(headers):
+                          raise ValueError(name + " schema")
+                      if (
+                          name == "geo"
+                          and r[1] == "County"
+                          and r[0] != "2024"
+                          and not r[3].startswith("09")
+                      ):
+                          continue
+                      rows.append([r[i] for i in cols])
+                  bundle[name] = {"rows": rows, "total": n}
+              return json.dumps(bundle, separators=(",", ":")).encode()
+
+
+          def read():
+              b = gzip.decompress(SNAP.read_bytes())
+              if digest(b) != (ROOT / "snapshot.txt").read_text().strip():
+                  raise ValueError("Snapshot mismatch")
+              return json.loads(b)
+
+
+          if __name__ == "__main__":
+              with tempfile.TemporaryDirectory() as tmp:
+                  data = extract(Path(sys.argv[1]) if len(sys.argv) > 1 else Path(tmp))
+                  if digest(data) != (ROOT / "snapshot.txt").read_text().strip():
+                      raise ValueError("Projection changed")
+                  SNAP.write_bytes(gzip.compress(data, mtime=0))
+                  print(digest(data))
+          END_ETL_FILE
+          cat > advanced.py <<'END_ETL_FILE'
+          """Independent rollups across three engines, with public-only API smoke checks."""
+
+          from api import app, query
+          from acquire import read
+          from pipeline import DB, SQL
+          import asyncio, os, sys, httpx, duckdb
+
+
+          async def routes():
+              async with httpx.AsyncClient(
+                  transport=httpx.ASGITransport(app=app), base_url="http://test"
+              ) as c:
+                  for k in "bi checks hospital_states ratings ranks incidents ct_regions".split():
+                      assert (await c.get("/reports/" + k)).json() == query("select * from " + k)
+                  assert (await c.post("/reports/bi")).status_code == 405
+                  assert (await c.get("/reports/private")).status_code == 404
+                  assert (await c.get("/hospitals/070002")).json()["state"] == "CT"
+                  assert (await c.get("/hospitals/unknown")).status_code == 404
+
+
+          if __name__ == "__main__":
+              asyncio.run(routes())
+              source = read()
+              stars = {
+                  (z[0], z[1]): int(z[5]) for z in source["quality"]["rows"] if z[5].isdigit()
+              }
+              records = [
+                  (r[0], r[2], int(r[7]), int(r[6]), stars.get((r[0], r[2])))
+                  for r in source["inpatient"]["rows"]
+              ]
+              schema = "hospitals(ccn varchar primary key,state varchar,discharges integer,medicare bigint,stars integer)"
+              expected = [tuple(r.values()) for r in query(SQL)]
+              file = DB.with_name("hospitals.parquet")
+              with duckdb.connect(config={"threads": 2}) as db:
+                  db.execute("create table " + schema)
+                  db.executemany("insert into hospitals values (?,?,?,?,?)", records)
+                  file.unlink(missing_ok=True)
+                  db.table("hospitals").write_parquet(str(file))
+                  assert (
+                      db.execute(
+                          SQL.replace("FROM hospitals", "FROM read_parquet(?)"), [str(file)]
+                      ).fetchall()
+                      == expected
+                  )
+              print("API, SQLite and Parquet matched", flush=True)
+              if "--postgres" in sys.argv:
+                  import psycopg
+
+                  with psycopg.connect(
+                      os.environ["CATALOG_DSN"],
+                      connect_timeout=15,
+                      options="-c statement_timeout=25000",
+                  ) as pg:
+                      pg.execute("create temp table " + schema)
+                      with pg.cursor().copy("copy hospitals from stdin") as c:
+                          for r in records:
+                              c.write_row(r)
+                      assert pg.execute(SQL).fetchall() == expected
+                  print("PostgreSQL matched")
+          END_ETL_FILE
+          cat > analytics.py <<'END_ETL_FILE'
+          """Keep residence, provider and rating cohorts separate. All values come from public aggregates."""
+
+          from acquire import SOURCE, ROOT, read
+          from collections import Counter, defaultdict
+          from statistics import mean, median, quantiles, correlation
+          from math import isfinite
+          from controls import audit
+
+          SERVICES = "Inpatient|Outpatient|Surgery centers|Skilled nursing|Inpatient rehab|Long-term hospitals|Home health|Hospice|Evaluation and management|Procedures|Tests|Imaging|Equipment|Outpatient dialysis|FQHC and rural clinics|Ambulance|Treatments".split(
+              "|"
+          )
+          FIELDS = "total_enrolled parts_ab original advantage ma_pct average_age dual_pct paid_total standard_total paid_pc standard_pc stays_1k days_1k readmit_pct er_1k".split()
+          NE = "CT MA ME NH RI VT".split()
+          YEARS = range(2014, 2025)
+
+
+          def number(s):
+              if s in ("*", "", "Not Available"):
+                  return None
+              v = float(s)
+              if not isfinite(v):
+                  raise ValueError("Nonfinite input")
+              return int(s) if s.isdigit() else v
+
+
+          def measure(k, s):
+              x = number(s)
+              return round(x * 100, 4) if x != None and k.endswith("_pct") else x
+
+
+          def pct(n, d):
+              return round(100 * n / d, 3) if d else None
+
+
+          def diff(a, b):
+              return round(a - b, 4)
+
+
+          def group(rows, key):
+              out = defaultdict(list)
+              for r in rows:
+                  out[r[key]].append(r)
+              return dict(sorted(out.items()))
+
+
+          def describe(xs):
+              xs = [x for x in xs if x is not None]
+              a, b, c = quantiles(xs, n=4, method="inclusive")
+              return dict(
+                  n=len(xs),
+                  minimum=min(xs),
+                  q1=round(a, 3),
+                  median=b,
+                  q3=round(c, 3),
+                  maximum=max(xs),
+              )
+
+
+          from decimal import Decimal, ROUND_HALF_UP
+
+
+          def dollars(n, d):
+              return float(
+                  (Decimal(n) / Decimal(d)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+              )
+
+
+          def hospital_group(rows):
+              n = len(rows)
+              ds = sum(r["discharges"] for r in rows)
+              paid = sum(r["medicare"] for r in rows)
+              rated = sum(r["stars"] != None for r in rows)
+              return dict(
+                  facilities=n,
+                  discharges=ds,
+                  medicare=paid,
+                  usd_per_discharge=dollars(paid, ds),
+                  rated=rated,
+                  rated_pct=pct(rated, n),
+              )
+
+
+          def study():
+              raw = read()
+              d = {
+                  "sources": [
+                      dict(
+                          dataset=k,
+                          modified=s["modified"],
+                          source_rows=raw[k]["total"],
+                          retained=len(raw[k]["rows"]),
+                          sha256=s["sha256"],
+                          page=s["source"],
+                          download=s["url"],
+                      )
+                      for k, s in SOURCE.items()
+                  ]
+              }
+              geo = raw["geo"]["rows"]
+              panel = []
+              counties = []
+              excluded = []
+              services = []
+              for r in geo:
+                  year = int(r[0])
+                  area = "US" if r[1] == "National" else r[2]
+                  age = r[4]
+                  vals = {k: measure(k, v) for k, v in zip(FIELDS, r[5:20], strict=True)}
+                  if r[1] == "County":
+                      state = area[:2]
+                      counties.append(
+                          dict(
+                              year=year,
+                              state=state,
+                              region=area,
+                              code=r[3],
+                              status=(
+                                  "Unknown area"
+                                  if "UNKNOWN" in area.upper()
+                                  else "Withheld" if vals["standard_pc"] == None else "Published"
+                              ),
+                              **{
+                                  k: vals[k]
+                                  for k in [
+                                      "original",
+                                      "paid_pc",
+                                      "standard_pc",
+                                      "stays_1k",
+                                      "er_1k",
+                                      "readmit_pct",
+                                      "ma_pct",
+                                  ]
+                              }
+                          )
+                      )
+                  elif area in ["Territory", "ZZ", "PR", "VI"]:
+                      excluded.append(
+                          dict(year=year, area=area, age=age, reason="Outside 50 states + DC")
+                      )
+                  else:
+                      panel.append(dict(year=year, area=area, age=age, **vals))
+                      if age == "All" and (year == 2024 or area in ["US", "CT"]):
+                          for k, s in zip(SERVICES, r[20:], strict=True):
+                              services.append(
+                                  dict(year=year, area=area, service=k, standard_pc=number(s))
+                              )
+              idx = {(r["year"], r["area"], r["age"]): r for r in panel}
+              assert len(idx) == len(panel) == 52 * 11 * 3
+              states = sorted({r["area"] for r in panel} - {"US"})
+              d.update(panel=panel, excluded=excluded, services=services)
+              base = [r for r in panel if r["age"] == "All"]
+              d["bi"] = base
+              d["age_bands"] = [r for r in panel if r["age"] != "All" and r["year"] == 2024]
+              d["new_england"] = [r for r in base if r["area"] in NE + ["US"]]
+              for (
+                  k
+              ) in "benchmarks ranks spreads movement growth service_gaps associations decomposition readmission activity".split():
+                  d[k] = []
+              for year in YEARS:
+                  us = idx[year, "US", "All"]
+                  cohort = [idx[year, s, "All"] for s in states]
+                  for k in [
+                      "paid_pc",
+                      "standard_pc",
+                      "er_1k",
+                      "stays_1k",
+                      "days_1k",
+                      "readmit_pct",
+                      "ma_pct",
+                      "dual_pct",
+                  ]:
+                      d["spreads"].append(
+                          dict(year=year, metric=k, **describe([r[k] for r in cohort]))
+                      )
+                      if k != "standard_pc":
+                          d["associations"].append(
+                              dict(
+                                  year=year,
+                                  metric=k,
+                                  pearson=round(
+                                      correlation(
+                                          [r[k] for r in cohort],
+                                          [r["standard_pc"] for r in cohort],
+                                      ),
+                                      5,
+                                  ),
+                                  units=len(cohort),
+                              )
+                          )
+                  for r in cohort:
+                      s = r["area"]
+                      gaps = {
+                          k: diff(r[k], us[k])
+                          for k in ["paid_pc", "standard_pc", "er_1k", "stays_1k", "readmit_pct"]
+                      }
+                      d["benchmarks"].append(
+                          dict(
+                              year=year,
+                              area=s,
+                              **gaps,
+                              standard_gap_pct=pct(gaps["standard_pc"], us["standard_pc"])
+                          )
+                      )
+                      ranks = {
+                          k: 1 + sum(a[k] > r[k] for a in cohort)
+                          for k in ["paid_pc", "standard_pc", "er_1k", "stays_1k", "readmit_pct"]
+                      }
+                      d["ranks"].append(
+                          dict(
+                              year=year,
+                              area=s,
+                              **ranks,
+                              rank_shift=ranks["standard_pc"] - ranks["paid_pc"]
+                          )
+                      )
+                      d["readmission"].append(
+                          dict(
+                              year=year,
+                              area=s,
+                              readmit_pct=r["readmit_pct"],
+                              national_pct=us["readmit_pct"],
+                              gap_pp=gaps["readmit_pct"],
+                          )
+                      )
+                      d["activity"].append(
+                          dict(
+                              year=year,
+                              area=s,
+                              er_1k=r["er_1k"],
+                              stays_1k=r["stays_1k"],
+                              days_1k=r["days_1k"],
+                              days_per_stay=round(r["days_1k"] / r["stays_1k"], 3),
+                          )
+                      )
+                      if year > 2014:
+                          prev = idx[year - 1, s, "All"]
+                          d["movement"].append(
+                              dict(
+                                  year=year,
+                                  area=s,
+                                  **{
+                                      k: pct(r[k] - prev[k], prev[k])
+                                      for k in [
+                                          "original",
+                                          "standard_total",
+                                          "standard_pc",
+                                          "er_1k",
+                                          "stays_1k",
+                                      ]
+                                  }
+                              )
+                          )
+                          vol = (r["original"] - prev["original"]) * prev["standard_pc"]
+                          unit = r["original"] * (r["standard_pc"] - prev["standard_pc"])
+                          delta = r["standard_total"] - prev["standard_total"]
+                          d["decomposition"].append(
+                              dict(
+                                  year=year,
+                                  area=s,
+                                  change_usd=delta,
+                                  volume_usd=round(vol, 2),
+                                  per_person_usd=round(unit, 2),
+                                  rounding_usd=round(delta - vol - unit, 2),
+                              )
+                          )
+                      if year == 2024:
+                          start = idx[2014, s, "All"]
+                          d["growth"].append(
+                              dict(
+                                  area=s,
+                                  **{
+                                      k: round(((r[k] / start[k]) ** 0.1 - 1) * 100, 3)
+                                      for k in [
+                                          "standard_pc",
+                                          "original",
+                                          "paid_pc",
+                                          "er_1k",
+                                          "stays_1k",
+                                      ]
+                                  }
+                              )
+                          )
+              us_services = {
+                  (r["year"], r["service"]): r["standard_pc"]
+                  for r in services
+                  if r["area"] == "US"
+              }
+              for r in services:
+                  if r["area"] == "US":
+                      continue
+                  ref = us_services[r["year"], r["service"]]
+                  d["service_gaps"].append(
+                      dict(
+                          **r,
+                          national_pc=ref,
+                          gap_usd=(
+                              diff(r["standard_pc"], ref) if r["standard_pc"] != None else None
+                          )
+                      )
+                  )
+              d["counties"] = [r for r in counties if r["year"] == 2024 and r["state"] in states]
+              d["ct_regions"] = [
+                  dict(**r, basis="Legacy counties" if r["year"] < 2022 else "Planning regions")
+                  for r in counties
+                  if r["state"] == "CT" and r["status"] != "Unknown area"
+              ]
+              d["boundaries"] = [
+                  dict(
+                      year=y,
+                      areas=len(rs),
+                      codes=" / ".join(r["code"] for r in rs),
+                      basis=rs[0]["basis"],
+                  )
+                  for y, rs in group(d["ct_regions"], "year").items()
+              ]
+              d["coverage"] = []
+              d["sensitivity"] = []
+              for s, rs in group(d["counties"], "state").items():
+                  valid = [r for r in rs if r["status"] == "Published"]
+                  d["coverage"].append(
+                      dict(
+                          state=s,
+                          areas=len(rs),
+                          available=len(valid),
+                          unknown=sum(x["status"] == "Unknown area" for x in rs),
+                          withheld=sum(x["status"] == "Withheld" for x in rs),
+                          readmit_available=sum(r["readmit_pct"] != None for r in valid),
+                      )
+                  )
+                  for floor in [0, 1000, 5000, 10000, 25000]:
+                      pool = [r for r in valid if r["original"] >= floor]
+                      d["sensitivity"].append(
+                          dict(
+                              state=s,
+                              floor=floor,
+                              included=len(pool),
+                              excluded=len(rs) - len(pool),
+                              median_pc=median(r["standard_pc"] for r in pool) if pool else None,
+                              published_state=idx[2024, s, "All"]["standard_pc"],
+                          )
+                      )
+              hospitals = []
+              q = {r[0]: r for r in raw["quality"]["rows"]}
+              assert len(q) == len(raw["quality"]["rows"])
+              for ccn, name, s, n, charges, allpay, pay, ds, days in raw["inpatient"]["rows"]:
+                  z = q.get(ccn)
+                  match = "No match" if not z else "State mismatch" if z[1] != s else "Matched"
+                  qual = z if match == "Matched" else None
+                  stars = number(qual[5]) if qual else None
+                  hospitals.append(
+                      dict(
+                          ccn=ccn,
+                          hospital=name,
+                          state=s,
+                          discharges=int(ds),
+                          covered_days=int(days),
+                          charges=int(charges),
+                          all_payments=int(allpay),
+                          medicare=int(pay),
+                          usd_per_discharge=dollars(int(pay), int(ds)),
+                          link=match,
+                          stars=stars,
+                          rating_status="Rated" if stars else "Unavailable" if qual else match,
+                          kind=qual[2] if qual else "Unlinked",
+                          ownership=qual[3] if qual else "Unlinked",
+                          emergency=qual[4] if qual else "Unlinked",
+                      )
+                  )
+              d["hospitals"] = hospitals
+              d["ct_hospitals"] = [r for r in hospitals if r["state"] == "CT"]
+              d["hospital_states"] = [
+                  dict(state=s, **hospital_group(rs))
+                  for s, rs in group(hospitals, "state").items()
+              ]
+              d["payment_mix"] = [
+                  dict(
+                      state=s,
+                      charges=sum(r["charges"] for r in rs),
+                      all_payments=sum(r["all_payments"] for r in rs),
+                      medicare=sum(r["medicare"] for r in rs),
+                      **describe([r["usd_per_discharge"] for r in rs])
+                  )
+                  for s, rs in group(hospitals, "state").items()
+              ]
+              d["linkage"] = [
+                  dict(outcome=k, **hospital_group(rs))
+                  for k, rs in group(hospitals, "rating_status").items()
+              ]
+              d["unlinked"] = [
+                  dict(ccn=r["ccn"], state=r["state"], reason=r["rating_status"])
+                  for r in hospitals
+                  if not r["stars"]
+              ]
+              for k in ["kind", "ownership", "emergency"]:
+                  d[k] = [
+                      dict(category=a, **hospital_group(rs))
+                      for a, rs in group(hospitals, k).items()
+                  ]
+              d["ratings"] = []
+              for s, rs in {"All IPPS": hospitals, **group(hospitals, "state")}.items():
+                  for stars in [1, 2, 3, 4, 5, None]:
+                      d["ratings"].append(
+                          dict(
+                              state=s,
+                              stars=str(stars or "Missing"),
+                              facilities=sum(r["stars"] == stars for r in rs),
+                              denominator=len(rs),
+                          )
+                      )
+              d["hospital_bands"] = []
+              for s, rs in group(hospitals, "state").items():
+                  for low, high in [(0, 500), (500, 1500), (1500, 3000), (3000, 1000000)]:
+                      sub = [r for r in rs if low <= r["discharges"] < high]
+                      if sub:
+                          d["hospital_bands"].append(
+                              dict(
+                                  state=s,
+                                  from_inclusive=low,
+                                  to_exclusive=high,
+                                  **hospital_group(sub)
+                              )
+                          )
+              d["suppression"] = [
+                  dict(
+                      field=f,
+                      rows=len(geo),
+                      suppressed=sum(r[i] == "*" for r in geo),
+                      blank=sum(not r[i] for r in geo),
+                  )
+                  for i, f in enumerate(SOURCE["geo"]["fields"])
+                  if i >= 5
+              ]
+              audit(d, raw)
+              return d
+          END_ETL_FILE
+          cat > api.py <<'END_ETL_FILE'
+          """Read-only GET endpoints for the local snapshot."""
+
+          import sqlite3
+          from contextlib import closing
+          from fastapi import FastAPI, HTTPException
+          from pipeline import DB
+
+          app = FastAPI(title="Medicare Atlas", version="1.0")
+
+
+          def query(sql, args=()):
+              with closing(sqlite3.connect(DB.as_uri() + "?mode=ro", uri=True)) as db:
+                  db.row_factory = sqlite3.Row
+                  return [dict(r) for r in db.execute(sql, args)]
+
+
+          @app.get("/reports/{name}")
+          def reports(name: str):
+              if (
+                  name
+                  not in "bi checks hospital_states ratings ranks incidents ct_regions".split()
+              ):
+                  raise HTTPException(404)
+              return query(f'select * from "{name}"')
+
+
+          @app.get("/hospitals/{ccn}")
+          def detail(ccn: str):
+              rows = query("select * from hospitals where ccn=?", (ccn,))
+              if not rows:
+                  raise HTTPException(404)
+              return rows[0]
+          END_ETL_FILE
+          cat > audit.R <<'END_ETL_FILE'
+          # Independent checks using base R. Preserve facility IDs as text.
+          read <- function(x) read.csv(file.path("docs", paste0(x, ".csv")), colClasses="character", na.strings="", check.names=FALSE)
+          b <- read("bi")
+          latest <- subset(b, year=="2024")
+          ct <- subset(latest, area=="CT")
+          us <- subset(latest, area=="US")
+          stopifnot(nrow(b)==572, nrow(latest)==52, nrow(ct)==1)
+          gap <- as.numeric(ct$standard_pc)-as.numeric(us$standard_pc)
+          stopifnot(abs(gap-453.09)<1e-6)
+          peers <- subset(latest,area!="US")
+          stopifnot(rank(-as.numeric(peers$standard_pc),ties.method="min")[peers$area=="CT"]==12)
+          h <- read("hospitals")
+          s <- read("reconciliation")
+          stopifnot(!anyDuplicated(h$ccn),sum(is.na(h$stars))==400,nrow(h)==3044)
+          for(i in seq_len(nrow(s))){
+           z <- h[h$state==s$state[i],]
+           stopifnot(nrow(z)==as.numeric(s$facilities[i]),sum(as.numeric(z$medicare))==as.numeric(s$medicare[i]),sum(as.numeric(z$discharges))==as.numeric(s$discharges[i]),sum(!is.na(z$stars))==as.numeric(s$rated[i]))
+          }
+          cat("R audit passed. CT standardized gap",gap,"USD. States plus DC",nrow(s),"\n")
+          END_ETL_FILE
+          cat > compose.yaml <<'END_ETL_FILE'
+          services:
+            pg:
+              image: postgres:16
+              environment:
+                POSTGRES_PASSWORD: ${CATALOG_DEMO_PASSWORD:?set a disposable alphanumeric demo password}
+              healthcheck:
+                test: ["CMD-SHELL","pg_isready -U postgres"]
+                interval: 3s
+                retries: 20
+            verify:
+              build: .
+              depends_on:
+                pg:
+                  condition: service_healthy
+              environment:
+                CATALOG_DSN: postgresql://postgres:${CATALOG_DEMO_PASSWORD}@pg/postgres
+              command: ["sh","-ec","python pipeline.py && python verify.py && python advanced.py --postgres"]
+          END_ETL_FILE
+          cat > controls.py <<'END_ETL_FILE'
+          """Publication checks. Injected faults stay in temporary copies."""
+
+          from acquire import SOURCE
+          import re
+          from collections import Counter
+
+
+          def rules(rows):
+              return {
+                  "Duplicate provider": len(rows) - len({r["ccn"] for r in rows}),
+                  "CCN length": sum(not re.fullmatch("[0-9]{6}", r["ccn"]) for r in rows),
+                  "Invalid denominator": sum(r["discharges"] <= 0 for r in rows),
+                  "Missing label": sum(not r["hospital"] for r in rows),
+                  "Rating domain": sum(r["stars"] not in (None, 1, 2, 3, 4, 5) for r in rows),
+                  "Negative payment": sum(r["medicare"] < 0 for r in rows),
+                  "Rating consistency": sum(
+                      (r["stars"] is None) != (r["rating_status"] != "Rated") for r in rows
+                  ),
+                  "Unapproved field": sum(
+                      set(r)
+                      != set(
+                          "ccn hospital state discharges covered_days charges all_payments medicare usd_per_discharge link stars rating_status kind ownership emergency".split()
+                      )
+                      for r in rows
+                  ),
+                  "Spreadsheet safety": sum(
+                      any(
+                          isinstance(v, str) and v.lstrip().startswith(("=", "+", "-", "@"))
+                          for v in r.values()
+                      )
+                      for r in rows
+                  ),
+              }
+
+
+          def audit(d, raw):
+              h = d["hospitals"]
+              clean = rules(h)
+              d["checks"] = []
+              for i, (k, v) in enumerate(clean.items()):
+                  d["checks"].append(
+                      dict(
+                          control=k,
+                          exceptions=v,
+                          owner="Provider data",
+                          status="Pass" if v == 0 else "Block",
+                      )
+                  )
+              d["probes"] = []
+              for name, edit in zip(
+                  clean,
+                  [
+                      None,
+                      dict(ccn="1234"),
+                      dict(discharges=0),
+                      dict(hospital=""),
+                      dict(stars=9),
+                      dict(medicare=-1),
+                      dict(stars=1, rating_status="Unavailable"),
+                      dict(phone="EXAMPLE"),
+                      dict(hospital="=1+1"),
+                  ],
+                  strict=True,
+              ):
+                  z = h[:]
+                  if edit:
+                      z[0] = dict(z[0], **edit)
+                  else:
+                      z.append(h[0])
+                  hits = rules(z)[name]
+                  z[:] = h
+                  retest = rules(z)[name]
+                  d["probes"].append(
+                      dict(
+                          control=name,
+                          injected=1,
+                          detected=hits,
+                          after_restore=retest,
+                          result="Pass" if hits == 1 and not retest else "Block",
+                      )
+                  )
+              a = d["panel"]
+              for k, v in [
+                  (
+                      "Enrollment identity",
+                      sum(r["parts_ab"] != r["original"] + r["advantage"] for r in a),
+                  ),
+                  (
+                      "Per capita within one cent",
+                      sum(abs(r["paid_total"] / r["original"] - r["paid_pc"]) > 0.01 for r in a),
+                  ),
+                  (
+                      "Standardized within one cent",
+                      sum(
+                          abs(r["standard_total"] / r["original"] - r["standard_pc"]) > 0.01
+                          for r in a
+                      ),
+                  ),
+                  ("County key", len(d["counties"]) - len({r["code"] for r in d["counties"]})),
+                  ("No provider fanout", abs(len(h) - raw["inpatient"]["total"])),
+                  (
+                      "Projection excludes contacts",
+                      sum(
+                          bool(re.search("address|phone|zip|street", f, re.I))
+                          for s in SOURCE.values()
+                          for f in s["fields"]
+                      ),
+                  ),
+              ]:
+                  d["checks"].append(
+                      dict(
+                          control=k,
+                          exceptions=v,
+                          owner="Validation",
+                          status="Pass" if not v else "Block",
+                      )
+                  )
+              d["incidents"] = [
+                  dict(
+                      case_id="DQ-01",
+                      issue="CT geography changed",
+                      count=1,
+                      owner="Geography",
+                      action="Partition trend at 2022",
+                      status="Mitigated",
+                  ),
+                  dict(
+                      case_id="DQ-02",
+                      issue="No same-state identifier match",
+                      count=sum(r["link"] != "Matched" for r in h),
+                      owner="Linkage",
+                      action="Keep unmatched records without stars",
+                      status="Review",
+                  ),
+                  dict(
+                      case_id="DQ-03",
+                      issue="Matched without stars",
+                      count=sum(r["rating_status"] == "Unavailable" for r in h),
+                      owner="Reporting",
+                      action="Show separate coverage denominator",
+                      status="Disclosed",
+                  ),
+                  dict(
+                      case_id="DQ-04",
+                      issue="Named county rows without spending",
+                      count=sum(r["status"] == "Withheld" for r in d["counties"]),
+                      owner="Privacy",
+                      action="Leave missing and omit from ranking",
+                      status="Disclosed",
+                  ),
+              ]
+              d["lineage"] = [
+                  dict(
+                      dataset=k,
+                      field=f,
+                      ordinal=i + 1,
+                      role="Public aggregate" if k == "geo" else "Public facility",
+                      destination={
+                          "geo": "Residence analytics",
+                          "quality": "Coverage and ratings",
+                          "inpatient": "Hospital economics",
+                      }[k],
+                  )
+                  for k, x in SOURCE.items()
+                  for i, f in enumerate(x["fields"])
+              ]
+              d["definitions"] = [
+                  dict(metric=k, meaning=m, aggregation=a)
+                  for k, m, a in [
+                      (
+                          "original",
+                          "Original Medicare population in this file",
+                          "Use CMS published geography",
+                      ),
+                      (
+                          "ma_pct",
+                          "MA participation among Part A and B enrollees, percent",
+                          "Use published rate",
+                      ),
+                      (
+                          "paid_pc",
+                          "Actual payment per Original Medicare beneficiary, USD",
+                          "Use published value",
+                      ),
+                      (
+                          "standard_pc",
+                          "Standardized payment per beneficiary, USD",
+                          "Keep distinct from actual payments",
+                      ),
+                      (
+                          "readmit_pct",
+                          "Reported acute hospital readmission percentage",
+                          "Never average across areas",
+                      ),
+                      (
+                          "stays_1k",
+                          "Covered inpatient stays per 1,000 beneficiaries",
+                          "Use published rate",
+                      ),
+                      (
+                          "er_1k",
+                          "Emergency room visits per 1,000 beneficiaries",
+                          "Visits can repeat",
+                      ),
+                      ("dual_pct", "Dual eligibility percentage", "Use published rate"),
+                      (
+                          "usd_per_discharge",
+                          "Medicare inpatient payments per discharge",
+                          "Sum payments divided by sum discharges",
+                      ),
+                      (
+                          "stars",
+                          "Hospital overall rating in later directory",
+                          "Counts by category with unavailable shown",
+                      ),
+                      (
+                          "rank_shift",
+                          "Standardized rank minus actual rank",
+                          "Positive moves down descending order",
+                      ),
+                      (
+                          "volume_usd",
+                          "Change in enrollment times prior standardized per capita",
+                          "Accounting identity only",
+                      ),
+                      (
+                          "per_person_usd",
+                          "Per capita change times current enrollment",
+                          "Accounting identity only",
+                      ),
+                  ]
+              ]
+              if any(r["status"] == "Block" for r in d["checks"]) or any(
+                  r["result"] == "Block" for r in d["probes"]
+              ):
+                  raise ValueError(d["checks"])
+          END_ETL_FILE
+          cat > online.py <<'END_ETL_FILE'
+          """Public GET checks only, with limited retries for Pages propagation."""
+
+          from concurrent.futures import ThreadPoolExecutor
+          from pathlib import Path
+          from urllib.request import urlopen
+          import time, os
+
+          BASE = "https://yuqi-han.github.io/cms-medicare-healthcare-analytics/"
+
+
+          def check(path):
+              for retry in range(6):
+                  try:
+                      with urlopen(
+                          BASE + path.name + "?release=" + os.getenv("GITHUB_SHA", "atlas9"),
+                          timeout=25,
+                      ) as r:
+                          if r.read() != path.read_bytes():
+                              raise ValueError(path.name)
+                      print("OK", path.name)
+                      return
+                  except (OSError, ValueError):
+                      if retry == 5:
+                          raise
+                      time.sleep(5)
+
+
+          if __name__ == "__main__":
+              with ThreadPoolExecutor(4) as pool:
+                  list(pool.map(check, Path("docs").iterdir()))
+          END_ETL_FILE
+          cat > pipeline.py <<'END_ETL_FILE'
+          from analytics import study
+          from acquire import ROOT
+          from pathlib import Path
+          import sqlite3, json, csv, xlsxwriter
+          from contextlib import closing
+
+          SITE = ROOT / "docs"
+          DB = ROOT / "work" / "medicare.db"
+          SQL = (ROOT / "sql/reconcile.sql").read_text()
+
+
+          def save(db, data):
+              for table, rows in data.items():
+                  if not rows:
+                      continue
+
+                  def dtype(key):
+                      values = {type(r[key]) for r in rows if r[key] != None}
+                      return "TEXT" if str in values else "REAL" if float in values else "INTEGER"
+
+                  columns = ",".join(f'"{k}" {dtype(k)}' for k in rows[0])
+                  for r in rows:
+                      assert list(r) == list(rows[0])
+                      assert not any(
+                          isinstance(v, str) and v.lstrip().startswith(("=", "+", "-", "@"))
+                          for v in r.values()
+                      )
+                  db.execute(f'create table "{table}" ({columns})')
+                  db.executemany(
+                      f'insert into "{table}" values (' + ",".join("?" for _ in rows[0]) + ")",
+                      [tuple(r.values()) for r in rows],
+                  )
+              db.execute("CREATE UNIQUE INDEX facility ON hospitals(ccn)")
+              db.execute("CREATE UNIQUE INDEX residence ON panel(year,area,age)")
+              assert (
+                  db.execute(SQL).fetchall()
+                  == db.execute(
+                      "select state,facilities,discharges,medicare,rated from hospital_states order by state"
+                  ).fetchall()
+              )
+              assert (
+                  db.execute((ROOT / "sql/variation.sql").read_text()).fetchall()
+                  == db.execute(
+                      "select year,area,paid_pc,standard_pc from ranks order by year,area"
+                  ).fetchall()
+              )
+              cursor = db.execute(SQL)
+              data["reconciliation"] = [
+                  dict(zip([d[0] for d in cursor.description], r)) for r in cursor
+              ]
+              db.commit()
+
+
+          def render(data, path):
+              path.mkdir(exist_ok=True)
+              with xlsxwriter.Workbook(
+                  path / "medicare.xlsx", {"strings_to_formulas": False, "strings_to_urls": False}
+              ) as book:
+                  fmt = book.add_format(
+                      {
+                          "bold": True,
+                          "font_size": 14,
+                          "font_color": "white",
+                          "bg_color": "#163552",
+                          "valign": "vcenter",
+                      }
+                  )
+                  idx = book.add_worksheet("Index")
+                  idx.set_column(0, 1, 28)
+                  idx.write_row(0, 0, ["Medicare Atlas", "Rows"], fmt)
+                  for i, (k, rows) in enumerate(data.items(), 1):
+                      with (path / (k + ".csv")).open("w", encoding="utf8", newline="") as f:
+                          if not rows:
+                              f.write("status\n")
+                              continue
+                          writer = csv.DictWriter(
+                              f, fieldnames=list(rows[0]), lineterminator="\n"
+                          )
+                          writer.writeheader()
+                          writer.writerows(rows)
+                      if not rows:
+                          idx.write(i, 0, k)
+                          idx.write(i, 1, 0)
+                          s = book.add_worksheet(k)
+                          s.write(0, 0, "No findings")
+                          continue
+                      idx.write_url(i, 0, "internal:" + k + "!A1", string=k)
+                      idx.write(i, 1, len(rows))
+                      s = book.add_worksheet(k)
+                      s.merge_range(
+                          0, 0, 0, len(rows[0]) - 1, "CMS PUBLIC    /    " + k.upper(), fmt
+                      )
+                      s.set_row(0, 32)
+                      s.freeze_panes(3, 1)
+                      s.add_table(
+                          2,
+                          0,
+                          len(rows) + 2,
+                          len(rows[0]) - 1,
+                          {
+                              "columns": [{"header": a} for a in rows[0]],
+                              "style": "Table Style Medium 2",
+                          },
+                      )
+                      for j, a in enumerate(rows[0]):
+                          s.set_column(
+                              j,
+                              j,
+                              min(64, max([18, len(a) + 3] + [len(str(r[a])) + 2 for r in rows])),
+                          )
+                      for j, r in enumerate(rows, 3):
+                          s.write_row(j, 0, list(r.values()))
+              text = (
+                  (ROOT / "template.html")
+                  .read_text(encoding="utf8")
+                  .replace(
+                      "__DATA__", json.dumps(data, separators=(",", ":")).replace("<", "\\u003c")
+                  )
+              )
+              (path / "index.html").write_bytes(text.encode())
+
+
+          def build():
+              data = study()
+              DB.parent.mkdir(exist_ok=True)
+              new = DB.with_suffix(".new")
+              new.unlink(missing_ok=True)
+              with closing(sqlite3.connect(new)) as db:
+                  save(db, data)
+              render(data, SITE)
+              new.replace(DB)
+              print(len(data), "reports verified")
+
+
+          if __name__ == "__main__":
+              build()
+          END_ETL_FILE
+          cat > requirements.txt <<'END_ETL_FILE'
+          openpyxl==3.1.5
+          XlsxWriter>=3.2.5,<4
+          END_ETL_FILE
+          cat > smoke.py <<'END_ETL_FILE'
+          """Exercise every view, local interactions and download bytes."""
+
+          from playwright.sync_api import sync_playwright
+          import os, sys, csv
+          from pipeline import SITE
+          from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+          from threading import Thread
+          from functools import partial
+
+          server = ThreadingHTTPServer(
+              ("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(SITE))
+          )
+          Thread(target=server.serve_forever, daemon=True).start()
+          url = f"http://127.0.0.1:{server.server_port}/"
+          with sync_playwright() as p:
+              b = p.chromium.launch(executable_path=os.getenv("CHROME_BIN") or None)
+              t = b.new_page()
+              errors = []
+              t.on("pageerror", lambda err: errors.append(str(err)))
+              t.set_default_timeout(9000)
+              t.goto(url)
+              assert not errors, errors
+              for w in [1440, 390]:
+                  t.set_viewport_size(dict(width=w, height=1020))
+                  assert t.locator("nav button").count() == 36
+                  for i in range(36):
+                      t.locator("nav button").nth(i).click()
+                      assert not errors and t.locator("article").count(), (i, errors)
+                      assert t.evaluate("document.body.scrollWidth<=innerWidth"), (w, i)
+                      if i == 0:
+                          assert "453.09" in t.inner_text("#view")
+                          if w == 1440 and "--capture" in sys.argv:
+                              t.screenshot(path="overview.png")
+                      if i == 1:
+                          t.select_option("#right", "MA")
+                          t.select_option("#yr", "2019")
+                          t.select_option("#age", "<65")
+                          assert "2019" in t.inner_text("#resultLab")
+                      if i == 2:
+                          t.select_option("#trend", "ME")
+                          t.select_option("#measure", "er_1k")
+                          assert "11 results" in t.inner_text("#count")
+                      if i == 21:
+                          t.select_option("#floor", "25000")
+                          assert "4 results" in t.inner_text("#count"), t.inner_text("#count")
+                      if i == 22:
+                          t.select_option("#filter", "CT")
+                          with t.expect_download() as info:
+                              t.click("#export")
+                          with info.value.path().open(encoding="utf8") as f:
+                              rs = list(csv.DictReader(f))
+                              assert len(rs) == 25 and all(r["state"] == "CT" for r in rs)
+                          t.fill("#q", "070002")
+                          t.locator("td button").first.click()
+                          assert "070002" in t.inner_text("#details")
+                          t.keyboard.press("Escape")
+                      if i == 24:
+                          assert "17,592.71" in t.inner_text("#resultLab")
+                          t.select_option("#floor", "5000")
+                      if i == 29:
+                          t.select_option("#filter", "No match")
+                          assert "78 results" in t.inner_text("#count")
+              links = t.locator("a[download]")
+              assert links.count() == 41
+              for a in links.all():
+                  name = a.get_attribute("href")
+                  resp = t.request.get(url + name)
+                  assert resp.ok and resp.body() == (SITE / name).read_bytes()
+              for i in [0, 1, 15, 29, 40]:
+                  with t.expect_download() as info:
+                      links.nth(i).click()
+                  d = info.value
+                  assert d.path().read_bytes() == (SITE / d.suggested_filename).read_bytes()
+              assert not errors, errors
+              b.close()
+          END_ETL_FILE
+          cat > snapshot.txt <<'END_ETL_FILE'
+          89244fb5c086faaa4ffa23bbd0600b391fd1752952c6e20c013a83ec659ccb63
+          END_ETL_FILE
+          cat > sources.json <<'END_ETL_FILE'
+          {
+            "geo": {
+              "url": "https://data.cms.gov/sites/default/files/2026-04/cc600d1e-d475-4b0e-80dc-1f64c01ca68c/2014-2024%20Original%20Medicare%20Geographic%20Variation%20Public%20Use%20File.csv",
+              "source": "https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-geographic-comparisons/medicare-geographic-variation-by-national-state-county",
+              "modified": "2026-05-15",
+              "sha256": "10c8304012da34da3ecfe4caf4548927095f693383814d0e79ce6711b6806fad",
+              "fields": [
+                "YEAR",
+                "BENE_GEO_LVL",
+                "BENE_GEO_DESC",
+                "BENE_GEO_CD",
+                "BENE_AGE_LVL",
+                "BENES_TOTAL_CNT",
+                "BENES_WTH_PTAPTB_CNT",
+                "BENES_OM_CNT",
+                "BENES_MA_CNT",
+                "MA_PRTCPTN_RATE",
+                "BENE_AVG_AGE",
+                "BENE_DUAL_PCT",
+                "TOT_MDCR_PYMT_AMT",
+                "TOT_MDCR_STDZD_PYMT_AMT",
+                "TOT_MDCR_PYMT_PC",
+                "TOT_MDCR_STDZD_PYMT_PC",
+                "IP_CVRD_STAYS_PER_1000_BENES",
+                "IP_CVRD_DAYS_PER_1000_BENES",
+                "ACUTE_HOSP_READMSN_PCT",
+                "ER_VISITS_PER_1000_BENES",
+                "IP_MDCR_STDZD_PYMT_PC",
+                "OP_MDCR_STDZD_PYMT_PC",
+                "ASC_MDCR_STDZD_PYMT_PC",
+                "SNF_MDCR_STDZD_PYMT_PC",
+                "IRF_MDCR_STDZD_PYMT_PC",
+                "LTCH_MDCR_STDZD_PYMT_PC",
+                "HH_MDCR_STDZD_PYMT_PC",
+                "HOSPC_MDCR_STDZD_PYMT_PC",
+                "EM_MDCR_STDZD_PYMT_PC",
+                "PRCDRS_MDCR_STDZD_PYMT_PC",
+                "TESTS_MDCR_STDZD_PYMT_PC",
+                "IMGNG_MDCR_STDZD_PYMT_PC",
+                "DME_MDCR_STDZD_PYMT_PC",
+                "OP_DLYS_MDCR_STDZD_PYMT_PC",
+                "FQHC_RHC_MDCR_STDZD_PYMT_PC",
+                "AMBLNC_MDCR_STDZD_PYMT_PC",
+                "TRTMNTS_MDCR_STDZD_PYMT_PC"
+              ]
+            },
+            "inpatient": {
+              "url": "https://data.cms.gov/sites/default/files/2026-04/d9525c59-002b-45b3-af22-c81061a62dcd/mup_inp_ry26_p04_v10_dy24_prv.csv",
+              "source": "https://data.cms.gov/provider-summary-by-type-of-service/medicare-inpatient-hospitals/medicare-inpatient-hospitals-by-provider",
+              "modified": "2026-04-23",
+              "sha256": "c8c556451429e3517efa4dd2c7cc9b707b2344af42ff96c284221ad1062dc705",
+              "fields": [
+                "Rndrng_Prvdr_CCN",
+                "Rndrng_Prvdr_Org_Name",
+                "Rndrng_Prvdr_State_Abrvtn",
+                "Tot_Benes",
+                "Tot_Submtd_Cvrd_Chrg",
+                "Tot_Pymt_Amt",
+                "Tot_Mdcr_Pymt_Amt",
+                "Tot_Dschrgs",
+                "Tot_Cvrd_Days"
+              ]
+            },
+            "quality": {
+              "url": "https://data.cms.gov/provider-data/sites/default/files/resources/d3bf87c5505155f549d603688414f3c6_1793059553/Hospital_General_Information_2.csv",
+              "source": "https://data.cms.gov/provider-data/dataset/xubh-q36u",
+              "modified": "2026-10-26",
+              "sha256": "ff2a82a7149975fb86348e7f901aa3bcd9f3701e8b0ecd0ab34702df193ff559",
+              "fields": [
+                "Facility ID",
+                "State",
+                "Hospital Type",
+                "Hospital Ownership",
+                "Emergency Services",
+                "Hospital overall rating",
+                "Hospital overall rating footnote"
+              ]
+            }
+          }
+          END_ETL_FILE
+          cat > template.html <<'END_ETL_FILE'
+          <!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Medicare Atlas · Spending and care</title>
+          <style>
+          *{box-sizing:border-box}body{margin:0;background:#f1f4f8;color:#152c49;font:15px/1.5 system-ui,sans-serif}header,.row,.controls,.trail{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}header{background:#172437;color:white;padding:16px 4%}header b{display:flex;align-items:center;gap:13px;font-size:19px}header a{color:#9eead8}a,button{color:#075b80;font-weight:650;text-decoration:none}button,select,input,.file{padding:9px 13px;border:1px solid #cedbe6;border-radius:8px;background:white;font:inherit;color:inherit;max-width:100%}button{cursor:pointer;font-weight:600}button:hover,.file:hover{background:#def4ef}button:disabled{opacity:.45;cursor:default}main{display:grid;grid-template-columns:218px minmax(0,1fr)}nav{max-height:100vh;overflow:auto;position:sticky;top:0;background:white;padding:20px 10px}nav button{display:flex;gap:13px;width:100%;font-size:14px;text-align:left;border:0;padding:9px 12px;color:#415975}nav span{color:#71839a;font-size:12px}nav button.on,.primary{background:#005e69;color:white}.on span{color:#a0f4db}.primary:hover{background:#19415a}section{padding:26px 4%;min-width:0;max-width:1600px;width:100%;margin:auto;margin-top:0}article{background:white;border:1px solid #dfe7f0;border-radius:15px;padding:21px;margin:0 0 16px;min-width:0}small,.label{letter-spacing:1.35px;text-transform:uppercase;font-size:11px;font-weight:750;color:#536a83}nav small{display:block;margin:14px 12px 6px}h1,h2,h3,p{margin:0 0 10px}h1{font-size:clamp(25px,3vw,36px);letter-spacing:-1px}h2{font-size:19px}p,footer{color:#556b83}footer{font-size:13px;margin-top:24px}.tiles,.pair,.files{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}.pair{grid-template-columns:1.4fr 1fr}.pair article{margin:0}.tiles button{text-align:left;padding:18px;border-radius:14px;border-color:#dde6ef}.tiles strong{display:block;font-size:31px;letter-spacing:-1px}.tiles em{font:13px system-ui;color:#5d7388}.hero{background:#143650;color:white;border:0;display:flex;flex-direction:column;justify-content:space-between;gap:8px}.hero p,.hero small{color:#c6e2ea}.hero button{background:#9fefda;color:#10364c;border:0}.pill{font-size:12px;color:#14695f;background:#dcf5ee;padding:5px 10px;border-radius:20px;font-weight:650}.warn{color:#974115;background:#ffedde}.bars{display:grid;grid-template-columns:minmax(80px,auto) 1fr auto;align-items:center;gap:13px;font-size:13px}.meter{background:#edf2f7;border-radius:8px}.meter div{height:11px;border-radius:8px;background:#397baa}.meter .green{background:#109584}.meter .orange{background:#ec9164}.controls,.trail{justify-content:flex-start;margin:12px 0}.scroll{overflow:auto;max-height:535px}table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}td,th{padding:10px;text-align:left;border-bottom:1px solid #e1e8f0}th{position:sticky;top:0;background:#eaf0f8;text-transform:capitalize}td button{border:0;padding:0;color:#066789;text-decoration:underline}tr:hover{background:#f6fbfd}.files{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))}.file small{display:block}dialog{border:0;border-radius:16px;width:min(850px,95%);color:inherit}dialog::backdrop{background:#0a243990}label{font-size:13px}input,select{display:block}#sub{margin-bottom:20px}svg{max-width:100%}
+          @media(max-width:970px){main{display:block}nav{position:static;display:flex;overflow:auto;padding:7px}nav small{display:none}nav button{width:auto;white-space:nowrap}.pair{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}}
+          @media(max-width:560px){article,.tiles button{padding:12px}.tiles,.pair{gap:8px}.tiles strong{font-size:26px}header b{font-size:16px}.bars{gap:7px;font-size:12px}section{padding-top:15px}.controls button{font-size:13px}small{letter-spacing:.65px}}
+          header{padding:14px 3%;background:#102e38}header b{letter-spacing:-.5px}header b svg{margin-right:8px}body{background:#f4f5f0;color:#15333e}nav button.on{background:#116759}nav{background:#fcfcf9}section{min-width:0}article{border-color:#dfe6df;box-shadow:0 2px 8px #19473806;min-width:0}h1{letter-spacing:-1px}h2{letter-spacing:-.4px}.hero{background:#103942;color:#fff}.hero h2,.hero b{color:#fff}.hero p{color:#daebe9}.hero button{color:#12363d;background:#e9ca85}.hero strong{font:42px Georgia;display:block;color:#ffe7a8} .chart{width:100%;height:auto;display:block}.chart text{font-size:13px;fill:#52666b}.legend{font-size:13px;color:#52666b}.legend b{color:#087969}.legend span{color:#a14b26}.line{display:grid;grid-template-columns:minmax(60px,1fr) 2fr 78px;gap:10px;align-items:center;font-size:13px;margin:10px 0}.line b{text-align:right}.line i{display:block;height:9px;border-radius:4px;background:#147968}.line div{background:#e8efec;border-radius:4px}.accent{color:#11685b}.track{margin-top:12px}.tiles button{background:white}.tiles strong{font-size:clamp(21px,2.3vw,33px)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}.cards a{background:#ecf5f1;color:#10594c;padding:14px;border-radius:8px;text-decoration:none;font-weight:bold;overflow-wrap:anywhere}.cards small{display:block;font-size:10px;margin-top:6px}.cards a:hover{background:#daede3}.cards .primary{background:#10484b;color:white}input,select{max-width:100%}label{max-width:100%}td button{color:#11685b;border:0;background:#e8f3ed}td{font-variant-numeric:tabular-nums}.controls{justify-content:flex-start}.pair{grid-template-columns:1.45fr 1fr}.badge{font-size:11px;font-weight:bold;background:#daeae3;color:#165f53;border-radius:20px;padding:5px 11px}article h2{margin:3px 0 10px}#count{font-size:13px}dialog{max-width:min(94vw,780px)}.metric{font-size:28px;color:#135c55}.hint{font-size:13px;color:#50666b}summary{cursor:pointer}button{cursor:pointer} @media(max-width:970px){.pair{grid-template-columns:1fr}.tiles strong{font-size:23px}nav{top:auto}header b{font-size:17px}}@media(max-width:520px){h1{font-size:27px}header{padding:12px}.line{font-size:12px}.chart text{font-size:16px}.hero strong{font-size:33px}}
+          </style>
+          <header><b><svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><path d="M1 25L10 5L21 25Z" fill="#73d4bc"/><path d="M14 25L24 9L31 25Z" fill="#f7d88b"/></svg>Medicare Atlas</b><a href="https://github.com/Yuqi-Han/cms-medicare-healthcare-analytics">GitHub ↗</a></header>
+          <main><nav aria-label="Views"></nav><section><div class="row"><small>CMS PUBLIC DATA &nbsp; / &nbsp; 09</small><span class="badge">Read only · 2014–2024</span></div><h1></h1><p id="sub"></p><div id="view"></div><footer>Yuqi Han · Independent analysis of CMS public data · No CMS endorsement · Descriptive comparisons only</footer></section></main>
+          <dialog><div class="row"><h2>Facility record</h2><button onclick="modal.close()">Close ×</button></div><div id="details"></div></dialog>
+          <script>
+          const D=__DATA__,$=s=>document.querySelector(s),v=$('#view'),modal=$('dialog')
+          const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+          const fmt=(x,p=2)=>x==null?'—':x.toLocaleString('en-US',{maximumFractionDigits:p}),money=x=>x==null?'—':(x<0?'−$':'$')+fmt(Math.abs(x)),amount=x=>x>0?'+'+money(x):money(x)
+          function cell(k,x){
+           if(x==null)return '—'
+           if(k==='ccn')return btn(esc(x),"detail('"+x+"')")
+           if(k==='status'||k==='result')return '<span class="badge">'+esc(x)+'</span>'
+           if(k==='download'||k==='page')return '<a href="'+esc(x)+'">CMS ↗</a>'
+           return typeof x==='number'?fmt(x,5):esc(x)
+          }
+          function detail(key){
+           let r=D.hospitals.find(r=>r.ccn===key)
+           $('#details').innerHTML='<p>2024 inpatient file · 2026 directory snapshot. Facility ID '+esc(key)+'</p>'+table(Object.entries(r).map(([field,value])=>({field,value})))
+           modal.showModal()
+          }
+          function btn(label,action,cls=''){return '<button class="'+cls+'" onclick="'+action+'">'+label+'</button>'}
+          function jump(label,i){return btn(label,'go('+i+')')}
+          function table(rows,cols){
+           if(!rows.length)return '<p>No records in this selection.</p>'
+           const keys=cols||Object.keys(rows[0]);return '<div class="scroll"><table><thead><tr>'+keys.map(k=>'<th>'+k.replaceAll('_',' ')+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+keys.map(k=>'<td>'+cell(k,r[k])+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+          }
+          function download(rows){
+           const csv=[Object.keys(rows[0]),...rows.map(Object.values)].map(r=>r.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\r\n')
+           const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='selection.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+          }
+          function grid(rows,filter,cols){
+           const panel=$('#panel');panel.innerHTML='<div class="controls"><label>Search<input type="search" id="q"></label>'+(filter?'<label>'+filter+'<select id="filter"><option value="">All</option>'+[...new Set(rows.map(r=>r[filter]))].sort().map(x=>'<option>'+esc(x)+'</option>').join('')+'</select></label>':'')+'<button id="export">Export matches ↓</button></div><div class="row"><p id="count"></p><div><button id="prev">← Back</button> <button id="next">Next →</button></div></div><div id="result"></div>';
+           let at=0;function update(){
+           const found=rows.filter(r=>Object.values(r).join(' ').toLowerCase().includes($('#q').value.toLowerCase().trim())&&(!filter||!$('#filter').value||String(r[filter])===$('#filter').value));
+           $('#result').innerHTML=table(found.slice(at,at+30),cols);$('#count').textContent=found.length+' results · page '+(1+at/30);$('#prev').disabled=!at;$('#next').disabled=at+30>=found.length;$('#export').disabled=!found.length;$('#export').onclick=()=>download(found)
+           }
+           panel.oninput=()=>{at=0;update()};$('#prev').onclick=()=>{at-=30;update()};$('#next').onclick=()=>{at+=30;update()};update()
+          }
+          const tiles=items=>'<div class="tiles">'+items.map(([k,x,n,i])=>jump('<small>'+k+'</small><strong>'+x+'</strong><em>'+n+'</em>',i)).join('')+'</div>';
+          const pages=[
+          ['Overview','Where does Connecticut stand?','Compare actual and standardized Original Medicare payments per beneficiary. The benchmark is the published national value.'],
+          ['Compare states','Choose your benchmark','Compare two areas in the same year and age band. Dollar differences are nominal. Percentage differences for rates are in points.'],
+          ['National trend','Eleven years of payments','Use the metric selector to compare annual values with the national series.','bi','area'],
+          ['New England','Six states and the US','Figures follow beneficiary residence. The national value includes geographies outside the state peer group.','new_england','year'],
+          ['State ranks','Does standardization change the order?','Descending ranks across 50 states and DC. A positive shift moves a state down the list. Higher spending is not a quality rating.','ranks','year'],
+          ['Enrollment','Who is in the denominator?','Original Medicare and Medicare Advantage counts sum to the Part A and B population in this extract. Payment metrics describe Original Medicare.','panel','age'],
+          ['Age bands','Age and utilization in 2024','Age bands are separate cuts. Do not sum rates or combine these rows with the all-age total.','age_bands','area'],
+          ['Spending gaps','Differences from the US','Values are area minus US. Standard gap % divides the standardized per-person difference by the national figure.','benchmarks','area'],
+          ['Service mix','Which services differ most?','Selected standardized dollars per person. Blank values stay unknown. The categories need not reconcile to the total.','service_gaps','area'],
+          ['Annual movement','Year-over-year movement','Each column shows percent change from the previous calendar year. No inflation adjustment.','movement','area'],
+          ['Long-run change','Compound annual change','Annualized percentage change between 2014 and 2024 over ten intervals.','growth','area'],
+          ['Volume bridge','Why did total payments change?','Change in standardized payments equals the enrollment effect plus the per-person effect and rounding. The interaction is included in the per-person effect.','decomposition','area'],
+          ['Inpatient use','Covered stays and days','Both stays and days are per 1,000 people. Days per stay is a ratio of the two published rates.','activity','year'],
+          ['Emergency use','Visits per 1,000 people','A person may visit more than once. These are visit rates, not probabilities.','bi','year'],
+          ['Readmissions','Acute hospital readmissions','Compare published percentages. Differences are percentage points. Case mix and access may differ.','readmission','year'],
+          ['Distribution','State-level spread','Inclusive quartiles give each state and DC equal weight. The median differs from the national beneficiary measure.','spreads','metric'],
+          ['Associations','Do utilization and payments move together?','Unweighted Pearson correlation with standardized payment across 51 areas. Area-level association cannot explain individual outcomes.','associations','metric'],
+          ['CT regions','Connecticut planning regions','The 2024 chart uses nine named regions. Review the geography break before interpreting historical records.','ct_regions','year'],
+          ['Boundary change','When the reporting units changed','The 2022 file uses planning regions in place of the earlier counties. No crosswalk or continuous county trend is assumed.','boundaries','basis'],
+          ['County explorer','Local area records','2024 county-level rows. Unknown areas and suppressed values remain labeled. DC has no separate county series here.','counties','state'],
+          ['Coverage','Where are measures available?','Count published standardized payments separately from readmission coverage. Unknown-area rows are excluded from comparisons.','coverage','state'],
+          ['Sensitivity lab','Does the population floor matter?','Compare unweighted medians of named local areas at different enrollment thresholds. The official state value remains fixed.'],
+          ['Facility search','2024 inpatient hospital records','Choose a CCN to inspect a facility. Stars come from a later directory and may be unavailable. Charges, payments and Medicare amounts differ.','hospitals','state'],
+          ['CT hospitals','Connecticut hospitals','2024 inpatient payment and volume by facility. The 2026 directory provides context only.','ct_hospitals','rating_status'],
+          ['Payment lab','Average hospital or average discharge?','Compare an equal-hospital mean with total Medicare payments divided by total discharges. The minimum volume changes this sample only.'],
+          ['Payment mix','From submitted charges to payments','Amounts in dollars. Quartiles describe provider-level Medicare payment per discharge without volume weights.','payment_mix','state'],
+          ['Volume bands','Discharge volume and payment','Lower bound inclusive, upper bound exclusive. Dollars per discharge use sums. Groups differ in service mix.','hospital_bands','state'],
+          ['Ownership','Hospital ownership','2026 directory categories for hospitals that appeared in the 2024 inpatient file. Unlinked rows have no assigned ownership.','ownership','category'],
+          ['Rating coverage','How many hospitals have a rating?','Hospital overall ratings from the November 2026 directory. The denominator includes every 2024 inpatient facility in the selected group.','ratings','state'],
+          ['Linkage audit','Missing ratings have different causes','Match on six-character CCN and state. Keep unmatched facilities and distinguish matched records without stars.','unlinked','reason'],
+          ['Suppression','Suppressed cells are not zeros','Counts cover the retained geography extract including all age cuts, the CT history and 2024 local records. An asterisk is kept as missing.','suppression'],
+          ['Validation','Data release controls','Source and transformed-table checks. A failure blocks the build. Separate synthetic fault tests exercise the validation code.','checks','owner'],
+          ['Issue register','Reporting decisions','Analyst review notes for the public snapshot. These records do not represent CMS tickets.','incidents','status'],
+          ['Lineage','Trace a field to its source','The input contract selects public aggregate and facility fields. Street addresses, ZIP codes and telephone numbers are excluded.','lineage','dataset'],
+          ['Definitions','Metric definitions and SQL totals','Use published residence rates directly. Provider payments follow hospital location. Reconciliation uses facility totals only.','definitions'],
+          ['Downloads','Reports and source files','Choose the full workbook or a single CSV. Export matches on a table downloads the current selection.']
+          ]
+          const us=D.bi.find(r=>r.year===2024&&r.area==='US'),ct=D.bi.find(r=>r.year===2024&&r.area==='CT'),areas=D.ranks.filter(r=>r.year===2024).map(r=>r.area)
+          const box=(name,html,cls='')=>'<article class="'+cls+'"><h2>'+name+'</h2>'+html+'</article>',panel='<article id="panel"></article>'
+          function opts(id,title,values,choice){return '<label>'+title+'<select id="'+id+'">'+values.map(x=>'<option '+(x==choice?'selected':'')+'>'+esc(x)+'</option>').join('')+'</select></label>'}
+          function bars(rows,k,x){
+           const top=Math.max(1,...rows.map(r=>Math.abs(r[x])))
+           return rows.map(r=>'<div class="line"><span>'+esc(r[k])+'</span><div><i style="width:'+Math.abs(r[x])/top*100+'%;background:'+(r[x]<0?'#b35534':'#147968')+'"></i></div><b>'+fmt(r[x])+'</b></div>').join('')
+          }
+          function chart(a,b,k){
+           const sets=[a,b].map(area=>D.bi.filter(r=>r.area===area))
+           const all=sets.flat().map(r=>r[k]),lo=Math.min(...all),hi=Math.max(...all),pad=(hi-lo)*.13||1
+           const x=i=>80+42*i,y=n=>195-165*(n-lo+pad)/(hi-lo+2*pad)
+           return '<div class="legend"><b>● '+a+'</b> &nbsp; <span>◆ '+b+'</span> &nbsp; · '+k.replaceAll('_',' ')+'</div><svg viewBox="0 0 528 232" class="chart" role="img" aria-label="Trend from 2014 to 2024">'+[0,.25,.5,.75,1].map(q=>'<path d="M75 '+(195-q*165)+'H510" stroke="#dae1de"/><text x="68" text-anchor="end" y="'+(200-q*165)+'">'+fmt(lo-pad+q*(hi-lo+2*pad),1)+'</text>').join('')+sets[0].map((r,i)=>i%2?'':'<text x="'+x(i)+'" y="220" text-anchor="middle">'+r.year+'</text>').join('')+sets.map((rs,j)=>'<g fill="'+(j?'#b35534':'#087969')+'"><polyline fill="none" stroke="'+(j?'#b35534':'#087969')+'" stroke-width="3" '+(j?'stroke-dasharray="6 4"':'')+' points="'+rs.map((r,i)=>x(i)+','+y(r[k])).join(' ')+'"/>'+rs.map((r,i)=>'<circle cx="'+x(i)+'" cy="'+y(r[k])+'" r="4"><title>'+r.area+' '+r.year+' · '+fmt(r[k])+'</title></circle>').join('')+'</g>').join('')+'</svg>'
+          }
+          function overview(){
+           const r=D.ranks.find(r=>r.area==='CT'&&r.year===2024)
+           v.innerHTML=tiles([['CT actual',money(ct.paid_pc),'US '+money(us.paid_pc),7],['CT standardized',money(ct.standard_pc),'US '+money(us.standard_pc),8],['ER visits / 1,000',fmt(ct.er_1k,1),'US '+fmt(us.er_1k,1),13],['Readmission rate',fmt(ct.readmit_pct)+'%','US '+fmt(us.readmit_pct)+'%',14]])+
+           '<div class="pair">'+box('Standardized spending per person',chart('CT','US','standard_pc')+jump('Compare another state →',1))+box('How much of the gap remains?','<p>Connecticut’s actual payment exceeds the US figure by '+money(ct.paid_pc-us.paid_pc)+' per person. After standardization, the gap is</p><strong>'+amount(ct.standard_pc-us.standard_pc)+'</strong><p>Connecticut moves from #'+r.paid_pc+' to #'+r.standard_pc+' among 51 areas. The difference alone cannot establish efficiency or care quality.</p>'+jump('Explore rankings →',4),'hero')+'</div>'+
+           box('2024 · Connecticut and its neighbors',table(D.new_england.filter(r=>r.year===2024),['area','original','paid_pc','standard_pc','stays_1k','er_1k','readmit_pct']))+
+           '<div class="trail">'+jump('Inspect CT regions',17)+jump('Review rating coverage',29)+jump('Download data',35)+'</div>'
+          }
+          function lab(i){
+           const first=i===1,local=i===21
+           const metrics=['standard_pc','paid_pc','er_1k','stays_1k','readmit_pct','ma_pct','dual_pct']
+           v.innerHTML=box('Scenario','<div class="controls">'+opts('left','Area',areas.filter(x=>!local||x!=='DC'),'CT')+(first?opts('right','Benchmark',['US',...areas],'US')+opts('yr','Year',[...new Set(D.bi.map(r=>r.year))],2024)+opts('age','Age band',['All','<65','>=65'],'All'):opts('floor',local?'Min. enrollment':'Min. discharges',local?[0,1000,5000,10000,25000]:[0,100,500,1000,2000,5000],0))+'</div>')+'<div id="resultLab"></div>'+panel
+           function draw(){
+           const a=$('#left').value,b=first?$('#right').value:'',f=first?0:+$('#floor').value
+           let rows,content
+           if(first){
+           const get=s=>D.panel.find(r=>r.area===s&&r.year==$('#yr').value&&r.age===$('#age').value)
+           const x=get(a),y=get(b)
+           rows=metrics.map(k=>({metric:k,area:a,value:x[k],benchmark:b,reference:y[k],difference:+(x[k]-y[k]).toFixed(4)}))
+           content=box('Standardized payment gap · '+$('#yr').value+' · '+esc($('#age').value),'<strong class="metric">'+amount(x.standard_pc-y.standard_pc)+'</strong><p>'+a+' '+money(x.standard_pc)+' &nbsp; / &nbsp; '+b+' '+money(y.standard_pc)+'</p>')
+           }else if(local){
+           const s=D.sensitivity.find(r=>r.state===a&&r.floor===f)
+           rows=D.counties.filter(r=>r.state===a&&r.status==='Published'&&r.original>=f)
+           content=tiles([['Median',money(s.median_pc),'Included areas',19],['State',money(s.published_state),'Published',7],['Included',rows.length,'Named areas',19],['Excluded',s.excluded,'All reasons',20]])
+           }else{
+           rows=D.hospitals.filter(r=>r.state===a&&r.discharges>=f)
+           const sum=k=>rows.reduce((n,r)=>n+r[k],0)
+           content=rows.length?tiles([['Facilities',rows.length,'In this selection',22],['Discharges',fmt(sum('discharges')),'Selected facilities',26],['Equal hospital',money(rows.reduce((s,r)=>s+r.medicare/r.discharges,0)/rows.length),'Simple mean',25],['Per discharge',money(sum('medicare')/sum('discharges')),'Weighted',25]]):box('No qualifying hospitals','Lower the discharge floor.')
+           }
+           $('#resultLab').innerHTML=content;grid(rows)
+           }
+           document.querySelectorAll('article select').forEach(el=>el.onchange=draw);draw()
+          }
+          function go(i){
+           const [title,name,sub,key,filter]=pages[i]
+           document.querySelectorAll('nav button').forEach((b,j)=>b.className=i===j?'on':'')
+           $('h1').textContent=name;$('#sub').textContent=sub;v.innerHTML=''
+           if(i===0)overview()
+           else if([1,21,24].includes(i))lab(i)
+           else if(i===35)v.innerHTML=box('Complete snapshots','<div class="cards"><a class="primary" download href="medicare.xlsx">Excel workbook ↓<small>All reports</small></a>'+Object.entries(D).map(([k,r])=>'<a download href="'+k+'.csv">'+k+'.csv ↓<small>'+r.length+' rows</small></a>').join('')+'</div>')+box('Official sources',table(D.sources))
+           else{
+           let lead='',rows=D[key]
+           if(i===2)lead=box('All ages','<div class="controls">'+opts('trend','Area',areas,'CT')+opts('measure','Metric',['standard_pc','paid_pc','er_1k','stays_1k','readmit_pct','ma_pct'],'standard_pc')+'</div><div id="line"></div>')
+           if(i===4)lead=box('2024 · highest standardized payments',bars(rows.filter(r=>r.year===2024).sort((a,b)=>a.standard_pc-b.standard_pc).slice(0,7).map(r=>D.bi.find(x=>x.year===2024&&x.area===r.area)),'area','standard_pc'))
+           if(i===8)lead=box('CT minus US · largest absolute differences in 2024, USD',bars(rows.filter(r=>r.year===2024&&r.area==='CT'&&r.gap_usd!=null).sort((a,b)=>Math.abs(b.gap_usd)-Math.abs(a.gap_usd)).slice(0,7),'service','gap_usd'))
+           if(i===13)rows=rows.map(({area,year,er_1k,original})=>({area,year,er_1k,original}))
+           if(i===17)lead=box('Standardized dollars per beneficiary',bars(rows.filter(r=>r.year===2024).sort((a,b)=>b.standard_pc-a.standard_pc),'region','standard_pc'))
+           if(i===28)lead=box('All IPPS · number of hospitals',bars(rows.filter(r=>r.state==='All IPPS'),'stars','facilities'))
+           if(i===29)lead=box('Rating availability',table(D.linkage))
+           if(i===31)lead=box('Injected exceptions · separate test copies',table(D.probes))
+           if(i===33)lead=box('Pinned extracts',table(D.sources,['dataset','modified','source_rows','retained','page']))
+           if(i===34)lead=box('Provider payments by hospital location',table(D.reconciliation))
+           v.innerHTML=lead+panel;grid(rows,filter)
+           if(i===2){const redraw=()=>{$('#line').innerHTML=chart($('#trend').value,'US',$('#measure').value);$('#filter').value=$('#trend').value;$('#filter').dispatchEvent(new Event('input',{bubbles:true}))};$('#trend').onchange=redraw;$('#measure').onchange=redraw;redraw()}
+           }
+           window.scrollTo(0,0)
+          }
+          pages.forEach(([name],i)=>{const group={0:'Briefing',5:'Payments',12:'Utilization',17:'Local areas',22:'Hospital lens',30:'Data trust'}[i];$('nav').insertAdjacentHTML('beforeend',(group?'<small>'+group+'</small>':'')+jump('<span>'+String(i+1).padStart(2,'0')+'</span>'+name,i))});go(0)
+          </script></html>
+          END_ETL_FILE
+          cat > test_atlas.py <<'END_ETL_FILE'
+          import unittest, sqlite3
+          from acquire import read
+          from analytics import study, number
+          from controls import rules
+          from pipeline import save
+
+          S = read()
+          D = study()
+          with sqlite3.connect(":memory:") as db:
+              save(db, D)
+          geo = {(r[0], r[1], r[2], r[4]): r for r in S["geo"]["rows"]}
+          inpatient = {r[0]: r for r in S["inpatient"]["rows"]}
+          directory = {r[0]: r for r in S["quality"]["rows"]}
+
+
+          class Reconciliation(unittest.TestCase):
+              def test_scope(self):
+                  self.assertEqual(
+                      [len(D[k]) for k in ["panel", "bi", "hospitals", "counties"]],
+                      [1716, 572, 3044, 3193],
+                  )
+
+              def test_missing(self):
+                  for k in ["*", "", "Not Available"]:
+                      self.assertIsNone(number(k))
+                  self.assertEqual(number("0"), 0)
+                  for k in ["NaN", "inf", "mistyped"]:
+                      self.assertRaises(ValueError, number, k)
+
+              def test_controls(self):
+                  self.assertTrue(all(x["status"] == "Pass" for x in D["checks"]))
+                  self.assertEqual(len(D["probes"]), 9)
+                  self.assertTrue(
+                      all(x["detected"] == 1 and not x["after_restore"] for x in D["probes"])
+                  )
+
+              def test_injection(self):
+                  h = D["hospitals"][:1]
+                  self.assertEqual(rules(h * 2)["Duplicate provider"], 1)
+                  self.assertEqual(rules([dict(h[0], hospital="=1+1")])["Spreadsheet safety"], 1)
+
+              def test_benchmark(self):
+                  ct = next(r for r in D["benchmarks"] if r["year"] == 2024 and r["area"] == "CT")
+                  self.assertEqual((ct["paid_pc"], ct["standard_pc"]), (1981.18, 453.09))
+
+              def test_linkage(self):
+                  self.assertEqual(
+                      {r["outcome"]: r["facilities"] for r in D["linkage"]},
+                      {"Rated": 2644, "Unavailable": 322, "No match": 78},
+                  )
+
+              def test_denominator(self):
+                  c = D["ct_hospitals"]
+                  self.assertEqual(sum(r["discharges"] for r in c), 74575)
+                  self.assertEqual(sum(r["medicare"] for r in c), 1311976083)
+
+              def test_boundary(self):
+                  a = {r["year"]: r for r in D["boundaries"]}
+                  self.assertEqual((a[2021]["areas"], a[2022]["areas"]), (8, 9))
+                  self.assertTrue(
+                      set(a[2021]["codes"].split(" / ")).isdisjoint(a[2022]["codes"].split(" / "))
+                  )
+
+              def test_bridge(self):
+                  for r in D["decomposition"]:
+                      self.assertAlmostEqual(
+                          r["change_usd"],
+                          r["volume_usd"] + r["per_person_usd"] + r["rounding_usd"],
+                          2,
+                      )
+
+              def test_threshold(self):
+                  for r in D["sensitivity"]:
+                      self.assertEqual(
+                          r["included"],
+                          sum(
+                              x["state"] == r["state"]
+                              and x["status"] == "Published"
+                              and x["original"] >= r["floor"]
+                              for x in D["counties"]
+                          ),
+                      )
+
+              def test_dimension(self):
+                  self.assertEqual(len({(x["area"], x["year"]) for x in D["bi"]}), 572)
+
+              def test_published_rates(self):
+                  for r in D["ratings"]:
+                      self.assertEqual(
+                          sum(x["facilities"] for x in D["ratings"] if x["state"] == r["state"]),
+                          r["denominator"],
+                      )
+
+
+          def validate(self, k, r):
+              if k == "hospitals":
+                  a = inpatient[r["ccn"]]
+                  self.assertEqual(
+                      (a[1], a[2], int(a[6]), int(a[7])),
+                      (r["hospital"], r["state"], r["medicare"], r["discharges"]),
+                  )
+                  q = directory.get(a[0])
+                  self.assertEqual(r["stars"], number(q[5]) if q and q[1] == a[2] else None)
+                  self.assertEqual(
+                      round(r["usd_per_discharge"] * 100),
+                      (200 * int(a[6]) + int(a[7])) // (2 * int(a[7])),
+                  )
+              elif k == "panel":
+                  area = r["area"]
+                  a = geo[
+                      str(r["year"]),
+                      "National" if area == "US" else "State",
+                      "National" if area == "US" else area,
+                      r["age"],
+                  ]
+                  self.assertEqual(int(a[7]), r["original"])
+                  self.assertEqual(float(a[15]), r["standard_pc"])
+                  self.assertAlmostEqual(float(a[18]) * 100, r["readmit_pct"])
+              else:
+                  a = geo["2024", "County", r["region"], "All"]
+                  self.assertEqual(a[3], r["code"])
+                  self.assertEqual(None if a[15] == "*" else float(a[15]), r["standard_pc"])
+
+
+          for k in ["panel", "hospitals", "counties"]:
+              for i, r in enumerate(D[k]):
+                  setattr(
+                      Reconciliation, f"test_{k}_{i}", lambda self, k=k, r=r: validate(self, k, r)
+                  )
+          END_ETL_FILE
+          cat > verify.py <<'END_ETL_FILE'
+          """Reconstruct data independently and compare database, workbook and static files."""
+
+          from pipeline import DB, SITE, study, save, render, closing, sqlite3, Path
+          import tempfile, sys
+          from openpyxl import load_workbook
+
+
+          def cells(path):
+              book = load_workbook(path, read_only=True)
+              try:
+                  return {s.title: list(s.values) for s in book}
+              finally:
+                  book.close()
+
+
+          def verify(site):
+              data = study()
+              with closing(sqlite3.connect(":memory:")) as db:
+                  save(db, data)
+              with closing(sqlite3.connect(DB.as_uri() + "?mode=ro", uri=True)) as conn:
+                  assert conn.execute("pragma integrity_check").fetchone() == ("ok",)
+                  for k, rows in data.items():
+                      if rows and k != "reconciliation":
+                          assert conn.execute(
+                              'select * from "' + k + '" order by rowid'
+                          ).fetchall() == [tuple(r.values()) for r in rows], k
+              with tempfile.TemporaryDirectory() as tmp:
+                  folder = Path(tmp)
+                  render(data, folder)
+                  assert {f.name for f in site.iterdir()} == {f.name for f in folder.iterdir()}
+                  for f in folder.iterdir():
+                      if f.suffix == ".xlsx":
+                          assert cells(f) == cells(site / f.name)
+                      else:
+                          assert f.read_bytes() == (site / f.name).read_bytes(), f.name
+              print("Verified SQLite, workbook cells, CSV and dashboard.")
+
+
+          if __name__ == "__main__":
+              verify(Path(sys.argv[1]) if len(sys.argv) > 1 else SITE)
+          END_ETL_FILE
+          cat > sql/reconcile.sql <<'END_ETL_FILE'
+          SELECT state, COUNT(*) AS facilities, SUM(discharges) AS discharges,
+                 SUM(medicare) AS medicare, COUNT(stars) AS rated
+          FROM hospitals
+          GROUP BY state ORDER BY state
+          END_ETL_FILE
+          cat > sql/variation.sql <<'END_ETL_FILE'
+          WITH ranked AS (
+           SELECT year,area,paid_pc,standard_pc,
+           RANK() OVER (PARTITION BY year ORDER BY paid_pc DESC) AS actual_rank,
+           RANK() OVER (PARTITION BY year ORDER BY standard_pc DESC) AS standard_rank
+           FROM bi WHERE area <> 'US'
+          )
+          SELECT year,area,actual_rank,standard_rank FROM ranked ORDER BY year,area
+          END_ETL_FILE
+          cat > Dockerfile <<'END_ETL_FILE'
+          FROM python:3.12-slim
+          WORKDIR /app
+          COPY requirements.txt .
+          RUN pip install --no-cache-dir -r requirements.txt duckdb==1.4.3 fastapi httpx "psycopg[binary]"
+          COPY *.py *.json *.txt public.json.gz template.html ./
+          COPY sql ./sql
+          CMD ["sh","-ec","python pipeline.py && python verify.py && python advanced.py"]
+          END_ETL_FILE
+          cat > .dockerignore <<'END_ETL_FILE'
+          work
+          .git
+          docs
+          __pycache__
+          .venv
+          .env
+          END_ETL_FILE
+          cat > .gitignore <<'END_ETL_FILE'
+          work/
+          __pycache__/
+          *.db
+          .venv/
+          END_ETL_FILE
+          cat > .gitattributes <<'END_ETL_FILE'
+          * text=auto eol=lf
+          *.xlsx binary
+          *.png binary
+          *.gz binary
+          END_ETL_FILE
+      - name: Verify the study and capture the dashboard
+        run: |
+          python -m pip install -r requirements.txt
+          python acquire.py
+          python -m unittest
+          python pipeline.py
+          python verify.py
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python smoke.py --capture
+      - name: Publish tested project files
+        run: |
+          git add BI.md METHODS.md Measures.dax PowerQuery.pq README.md RUNBOOK.md RiskTheme.json Tableau.txt acquire.py advanced.py analytics.py api.py audit.R compose.yaml controls.py online.py pipeline.py requirements.txt smoke.py snapshot.txt sources.json template.html test_atlas.py verify.py sql/reconcile.sql sql/variation.sql Dockerfile .dockerignore .gitignore .gitattributes docs overview.png public.json.gz
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Publish Medicare Atlas, public CMS extracts and reconciliation evidence"
+          git push origin HEAD:main
