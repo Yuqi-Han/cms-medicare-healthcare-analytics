@@ -22,8 +22,8 @@ with sync_playwright() as p:
     assert not errors, errors
     for w in [1440, 390]:
         t.set_viewport_size(dict(width=w, height=1020))
-        assert t.locator("nav button").count() == 36
-        for i in range(36):
+        assert t.locator("nav button").count() == 42
+        for i in range(42):
             t.locator("nav button").nth(i).click()
             assert not errors and t.locator("article").count(), (i, errors)
             assert t.evaluate("document.body.scrollWidth<=innerWidth"), (w, i)
@@ -40,6 +40,22 @@ with sync_playwright() as p:
                 t.select_option("#trend", "ME")
                 t.select_option("#measure", "er_1k")
                 assert "11 results" in t.inner_text("#count")
+            if i in (4,17):
+                t.select_option("#filter","2019")
+                assert "2019" in t.inner_text("#figure") and "2019" in t.inner_text("#result")
+            if i == 8:
+                t.select_option("#filter","CT")
+                t.select_option("#period","2024")
+                assert "14.57" in t.inner_text("#figure")
+                t.select_option("#filter","MA")
+                assert t.is_disabled("#period") and "MA" in t.inner_text("#figure")
+                t.fill("#q","no-such-data")
+                assert t.is_disabled("#export")
+            if i == 28:
+                t.select_option("#filter","CT")
+                assert "CT" in t.inner_text("#figure")
+            if i == 36:
+                assert "53.32" in t.inner_text("#figure")
             if i == 21:
                 t.select_option("#floor", "25000")
                 assert "4 results" in t.inner_text("#count"), t.inner_text("#count")
@@ -60,8 +76,9 @@ with sync_playwright() as p:
             if i == 29:
                 t.select_option("#filter", "No match")
                 assert "78 results" in t.inner_text("#count")
+    t.locator("nav button").nth(35).click()
     links = t.locator("a[download]")
-    assert links.count() == 41
+    assert links.count() == 53
     for a in links.all():
         name = a.get_attribute("href")
         resp = t.request.get(url + name)

@@ -6,4 +6,20 @@ Use docs/bi.csv as Geo at area-year grain, docs/hospitals.csv as Hospitals at fa
 
 **Tableau** — Connect to the two CSVs separately. Use Tableau.txt for the calculated fields. Place year and area in the geographic view. Keep area as an ordinary dimension filter after the fixed calculation so the US row remains available. Use the provider source for discharge-weighted payments and rated share. Keep missing stars in the denominator.
 
-**Acceptance** — CT, 2024 yields a standardized payment of $13,006.35 and a gap of $453.09. The CT provider source has 25 facilities and $17,592.71 per discharge. The full provider set has 2,644 rated records of 3,044. Compare against docs/reconciliation.csv. This is an authoring kit without native desktop workbooks.
+**Acceptance** — CT, 2024 yields a standardized payment of $13,006.35 and a gap of $453.09. The CT provider source has 25 facilities and $17,592.71 per discharge. The full provider set has 2,644 rated records of 3,044. Compare against docs/reconciliation.csv. 
+
+## V2 portable previews
+
+[Tableau workbook](docs/Medicare.twbx) · [Power BI project](docs/Medicare-PowerBI.zip)
+
+Open the TWBX in Tableau Desktop. If a file connection needs repair, extract the archive and point each text connection at its matching Data/ViewN.csv. For Power BI, extract the whole ZIP and open Medicare.pbip in a project-capable Desktop installation. The report references its sibling semantic model. Power Query embeds five short tables, each with a unique category. Retain all folders when moving the project. Save a PBIX locally only after visual validation.
+
+Both packages present a CT annual standardized gap series, 2024 service gaps, regional ER rates, rating coverage by volume and linkage counts. The last two use the later directory. They are fixed extracts rebuilt by desktop.py. For interactive modeling use the full CSV instructions above. Opening in Desktop is pending. Structural checks cover ZIP integrity, XML and JSON parsing. They cannot certify vendor compatibility.
+
+| View | Expected check |
+|---|---|
+| Annual gap | 11 years, 2024 +453.09 USD |
+| Service gaps | 17 categories, outpatient +453.74 USD |
+| ER visits per 1,000 | CT 696.2298 |
+| Volume | Below 500 discharges 53.316%, allow 0.01 pp |
+| Linkage | 2,644 rated, 322 unavailable, 78 unmatched |

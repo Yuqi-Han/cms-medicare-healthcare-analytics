@@ -1,4 +1,8 @@
-# Medicare Cost, Utilization & Healthcare Quality Analytics
+# Medicare Healthcare Analytics & Data Quality Platform
+
+**Medicare Atlas V2** · [Executive brief and three cases](BRIEF.md) · [Tableau preview](docs/Medicare.twbx) · [Power BI project](docs/Medicare-PowerBI.zip) · [Release manifest](docs/release_manifest.json)
+
+Start with **Rating exposure**. Facilities with stars account for 86.86% of hospitals but 98.69% of discharges. Compare smaller hospitals before using a rated-only sample. Then inspect **Service mix** and **Age sensitivity** for Connecticut. Desktop previews require local validation.
 
 [Open Medicare Atlas](https://yuqi-han.github.io/cms-medicare-healthcare-analytics/) · [Excel workbook](https://yuqi-han.github.io/cms-medicare-healthcare-analytics/medicare.xlsx) · [Methods and sources](METHODS.md) · [Run locally](RUNBOOK.md) · [BI guide](BI.md)
 
@@ -16,8 +20,17 @@
 
 ## Release checks
 
-Python selects a minimal public extract from three pinned CMS sources. SQLite and R independently check state totals. DuckDB reads back Parquet, PostgreSQL repeats the rollup in a temporary table, and browser tests exercise 36 views and the downloads. Only the static reports are published on Pages. The optional API is local and read-only.
+Python selects a minimal public extract from three pinned CMS sources. SQLite and R independently check state totals. DuckDB reads back Parquet, PostgreSQL repeats the rollup in a temporary table, and browser tests exercise 42 views and the downloads. Only the static reports are published on Pages. The optional API is local and read-only.
 
 [Source contract](sources.json) · [SQL](sql) · [Release controls](docs/checks.csv) · [Regression fixtures](docs/probes.csv) · [Workflow](https://github.com/Yuqi-Han/cms-medicare-healthcare-analytics/actions)
 
 Independent portfolio project by **Yuqi Han**. Public CMS aggregates and facility data only. No patient records, employer materials or CMS endorsement. The injected validation errors are test fixtures. The findings are descriptive and cannot support clinical decisions or hospital recommendations.
+
+## Reproduce the evidence
+
+Pinned CMS projection → Python field validation → SQLite dimensional views → independent R checks → Excel, desktop previews and static browser views. CI also compares provider totals in DuckDB and PostgreSQL before Pages deployment.
+
+- [Analytical SQL](sql/atlas.sql) covers state benchmarks, moving means, growth, age weights, provider denominators and spending changes.
+- [Field-level suppression](docs/missingness.csv) and the [KPI catalog](docs/catalog.csv) explain what enters the reports.
+- [Review queue](docs/actions.csv) records unresolved limitations, closure tests and role assignments.
+- [Release checks](assurance.py) compare the pinned source with derived outputs. A passing build can still contain disclosed missing ratings and unmatched facilities.

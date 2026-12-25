@@ -4,15 +4,24 @@
 @media(max-width:970px){main{display:block}nav{position:static;display:flex;overflow:auto;padding:7px}nav small{display:none}nav button{width:auto;white-space:nowrap}.pair{grid-template-columns:1fr}.tiles{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){article,.tiles button{padding:12px}.tiles,.pair{gap:8px}.tiles strong{font-size:26px}header b{font-size:16px}.bars{gap:7px;font-size:12px}section{padding-top:15px}.controls button{font-size:13px}small{letter-spacing:.65px}}
 header{padding:14px 3%;background:#102e38}header b{letter-spacing:-.5px}header b svg{margin-right:8px}body{background:#f4f5f0;color:#15333e}nav button.on{background:#116759}nav{background:#fcfcf9}section{min-width:0}article{border-color:#dfe6df;box-shadow:0 2px 8px #19473806;min-width:0}h1{letter-spacing:-1px}h2{letter-spacing:-.4px}.hero{background:#103942;color:#fff}.hero h2,.hero b{color:#fff}.hero p{color:#daebe9}.hero button{color:#12363d;background:#e9ca85}.hero strong{font:42px Georgia;display:block;color:#ffe7a8} .chart{width:100%;height:auto;display:block}.chart text{font-size:13px;fill:#52666b}.legend{font-size:13px;color:#52666b}.legend b{color:#087969}.legend span{color:#a14b26}.line{display:grid;grid-template-columns:minmax(60px,1fr) 2fr 78px;gap:10px;align-items:center;font-size:13px;margin:10px 0}.line b{text-align:right}.line i{display:block;height:9px;border-radius:4px;background:#147968}.line div{background:#e8efec;border-radius:4px}.accent{color:#11685b}.track{margin-top:12px}.tiles button{background:white}.tiles strong{font-size:clamp(21px,2.3vw,33px)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}.cards a{background:#ecf5f1;color:#10594c;padding:14px;border-radius:8px;text-decoration:none;font-weight:bold;overflow-wrap:anywhere}.cards small{display:block;font-size:10px;margin-top:6px}.cards a:hover{background:#daede3}.cards .primary{background:#10484b;color:white}input,select{max-width:100%}label{max-width:100%}td button{color:#11685b;border:0;background:#e8f3ed}td{font-variant-numeric:tabular-nums}.controls{justify-content:flex-start}.pair{grid-template-columns:1.45fr 1fr}.badge{font-size:11px;font-weight:bold;background:#daeae3;color:#165f53;border-radius:20px;padding:5px 11px}article h2{margin:3px 0 10px}#count{font-size:13px}dialog{max-width:min(94vw,780px)}.metric{font-size:28px;color:#135c55}.hint{font-size:13px;color:#50666b}summary{cursor:pointer}button{cursor:pointer} @media(max-width:970px){.pair{grid-template-columns:1fr}.tiles strong{font-size:23px}nav{top:auto}header b{font-size:17px}}@media(max-width:520px){h1{font-size:27px}header{padding:12px}.line{font-size:12px}.chart text{font-size:16px}.hero strong{font-size:33px}}
+
+.note{border-left:4px solid #188573;background:#edf6ef;padding:12px}
+#figure h2{margin-top:20px}#figure .line span{overflow-wrap:anywhere;white-space:normal}
+#figure .line{grid-template-columns:minmax(90px,32%) 1fr 75px;height:auto;min-height:28px}
+#figure .line b{font-variant-numeric:tabular-nums}
+@media print{nav,header,button:not(.tiles button),.controls{display:none!important}main{display:block}.scroll{overflow:visible}article{break-inside:avoid}table{font-size:9px}}
+@media(min-width:1050px){.tiles{grid-template-columns:repeat(3,1fr)}}
 </style>
-<header><b><svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><path d="M1 25L10 5L21 25Z" fill="#73d4bc"/><path d="M14 25L24 9L31 25Z" fill="#f7d88b"/></svg>Medicare Atlas</b><a href="https://github.com/Yuqi-Han/cms-medicare-healthcare-analytics">GitHub ↗</a></header>
+<header><b><svg width="32" height="30" viewBox="0 0 32 30" aria-hidden="true"><path d="M1 25L10 5L21 25Z" fill="#73d4bc"/><path d="M14 25L24 9L31 25Z" fill="#f7d88b"/></svg>Medicare Atlas · V2</b><a href="https://github.com/Yuqi-Han/cms-medicare-healthcare-analytics">GitHub ↗</a></header>
 <main><nav aria-label="Views"></nav><section><div class="row"><small>CMS PUBLIC DATA &nbsp; / &nbsp; 09</small><span class="badge">Read only · 2014–2024</span></div><h1></h1><p id="sub"></p><div id="view"></div><footer>Yuqi Han · Independent analysis of CMS public data · No CMS endorsement · Descriptive comparisons only</footer></section></main>
 <dialog><div class="row"><h2>Facility record</h2><button onclick="modal.close()">Close ×</button></div><div id="details"></div></dialog>
 <script>
 const D=__DATA__,$=s=>document.querySelector(s),v=$('#view'),modal=$('dialog')
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const fmt=(x,p=2)=>x==null?'—':x.toLocaleString('en-US',{maximumFractionDigits:p}),money=x=>x==null?'—':(x<0?'−$':'$')+fmt(Math.abs(x)),amount=x=>x>0?'+'+money(x):money(x)
+const labels={paid_pc:'Actual USD / person',standard_pc:'Standardized USD / person',er_1k:'ER visits / 1,000',readmit_pct:'Readmissions (%)',ma_pct:'MA share (%)',stays_1k:'Stays / 1,000',original:'Original Medicare',volume_pct:'Rated discharges (%)',facility_pct:'Rated hospitals (%)',payment_pct:'Rated spending (%)'}
 function cell(k,x){
+ if(k==='year')return esc(x)
  if(x==null)return '—'
  if(k==='ccn')return btn(esc(x),"detail('"+x+"')")
  if(k==='status'||k==='result')return '<span class="badge">'+esc(x)+'</span>'
@@ -28,23 +37,23 @@ function btn(label,action,cls=''){return '<button class="'+cls+'" onclick="'+act
 function jump(label,i){return btn(label,'go('+i+')')}
 function table(rows,cols){
  if(!rows.length)return '<p>No records in this selection.</p>'
- const keys=cols||Object.keys(rows[0]);return '<div class="scroll"><table><thead><tr>'+keys.map(k=>'<th>'+k.replaceAll('_',' ')+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+keys.map(k=>'<td>'+cell(k,r[k])+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
+ const keys=cols||Object.keys(rows[0]);return '<div class="scroll"><table><thead><tr>'+keys.map(k=>'<th>'+(labels[k]||k.replaceAll('_',' '))+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+keys.map(k=>'<td>'+cell(k,r[k])+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'
 }
 function download(rows){
  const csv=[Object.keys(rows[0]),...rows.map(Object.values)].map(r=>r.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\r\n')
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='selection.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
-function grid(rows,filter,cols){
+function grid(rows,filter,cols,onRows){
  const panel=$('#panel');panel.innerHTML='<div class="controls"><label>Search<input type="search" id="q"></label>'+(filter?'<label>'+filter+'<select id="filter"><option value="">All</option>'+[...new Set(rows.map(r=>r[filter]))].sort().map(x=>'<option>'+esc(x)+'</option>').join('')+'</select></label>':'')+'<button id="export">Export matches ↓</button></div><div class="row"><p id="count"></p><div><button id="prev">← Back</button> <button id="next">Next →</button></div></div><div id="result"></div>';
  let at=0;function update(){
  const found=rows.filter(r=>Object.values(r).join(' ').toLowerCase().includes($('#q').value.toLowerCase().trim())&&(!filter||!$('#filter').value||String(r[filter])===$('#filter').value));
- $('#result').innerHTML=table(found.slice(at,at+30),cols);$('#count').textContent=found.length+' results · page '+(1+at/30);$('#prev').disabled=!at;$('#next').disabled=at+30>=found.length;$('#export').disabled=!found.length;$('#export').onclick=()=>download(found)
+ if(onRows)onRows([...found]); $('#result').innerHTML=table(found.slice(at,at+30),cols);$('#count').textContent=found.length+' results · page '+(1+at/30);$('#prev').disabled=!at;$('#next').disabled=at+30>=found.length;$('#export').disabled=!found.length;$('#export').onclick=()=>download(found)
  }
  panel.oninput=()=>{at=0;update()};$('#prev').onclick=()=>{at-=30;update()};$('#next').onclick=()=>{at+=30;update()};update()
 }
 const tiles=items=>'<div class="tiles">'+items.map(([k,x,n,i])=>jump('<small>'+k+'</small><strong>'+x+'</strong><em>'+n+'</em>',i)).join('')+'</div>';
 const pages=[
-['Overview','Where does Connecticut stand?','Compare actual and standardized Original Medicare payments per beneficiary. The benchmark is the published national value.'],
+['Overview','Where does Connecticut stand?','2024 snapshot · Compare actual and standardized Original Medicare payments per beneficiary. The benchmark is the published national value.'],
 ['Compare states','Choose your benchmark','Compare two areas in the same year and age band. Dollar differences are nominal. Percentage differences for rates are in points.'],
 ['National trend','Eleven years of payments','Use the metric selector to compare annual values with the national series.','bi','area'],
 ['New England','Six states and the US','Figures follow beneficiary residence. The national value includes geographies outside the state peer group.','new_england','year'],
@@ -61,7 +70,7 @@ const pages=[
 ['Readmissions','Acute hospital readmissions','Compare published percentages. Differences are percentage points. Case mix and access may differ.','readmission','year'],
 ['Distribution','State-level spread','Inclusive quartiles give each state and DC equal weight. The median differs from the national beneficiary measure.','spreads','metric'],
 ['Associations','Do utilization and payments move together?','Unweighted Pearson correlation with standardized payment across 51 areas. Area-level association cannot explain individual outcomes.','associations','metric'],
-['CT regions','Connecticut planning regions','The 2024 chart uses nine named regions. Review the geography break before interpreting historical records.','ct_regions','year'],
+['CT regions','Connecticut planning regions','Counties through 2021 and planning regions from 2022. Review the geography break before interpreting historical records.','ct_regions','year'],
 ['Boundary change','When the reporting units changed','The 2022 file uses planning regions in place of the earlier counties. No crosswalk or continuous county trend is assumed.','boundaries','basis'],
 ['County explorer','Local area records','2024 county-level rows. Unknown areas and suppressed values remain labeled. DC has no separate county series here.','counties','state'],
 ['Coverage','Where are measures available?','Count published standardized payments separately from readmission coverage. Unknown-area rows are excluded from comparisons.','coverage','state'],
@@ -76,10 +85,16 @@ const pages=[
 ['Linkage audit','Missing ratings have different causes','Match on six-character CCN and state. Keep unmatched facilities and distinguish matched records without stars.','unlinked','reason'],
 ['Suppression','Suppressed cells are not zeros','Counts cover the retained geography extract including all age cuts, the CT history and 2024 local records. An asterisk is kept as missing.','suppression'],
 ['Validation','Data release controls','Source and transformed-table checks. A failure blocks the build. Separate synthetic fault tests exercise the validation code.','checks','owner'],
-['Issue register','Reporting decisions','Analyst review notes for the public snapshot. These records do not represent CMS tickets.','incidents','status'],
+['Issue register','Reporting decisions','Analyst review notes for the public snapshot. These records do not represent CMS tickets.','actions','status'],
 ['Lineage','Trace a field to its source','The input contract selects public aggregate and facility fields. Street addresses, ZIP codes and telephone numbers are excluded.','lineage','dataset'],
 ['Definitions','Metric definitions and SQL totals','Use published residence rates directly. Provider payments follow hospital location. Reconciliation uses facility totals only.','definitions'],
-['Downloads','Reports and source files','Choose the full workbook or a single CSV. Export matches on a table downloads the current selection.']
+['Downloads','Reports and source files','Choose the full workbook or a single CSV. Export matches on a table downloads the current selection.'],
+['Rating exposure','Whose care is represented?','2024 IPPS discharges linked to November 2026 directory ratings. Compare one segment at a time. Missing stars do not imply poor care.','exposure'],
+['Age sensitivity','Does age mix explain the gap?','Apply US Original Medicare weights for under 65 and 65+ to state standardized amounts. This is a sensitivity check, not full risk adjustment.','adjusted'],
+['Matched peers','Five peers for Connecticut','Smallest sum of absolute differences in Medicare Advantage and dual eligibility shares, in percentage points. Descriptive comparisons only.','peers'],
+['Field review','Suppression register','Asterisks preserved as field-level reasons. No suppressed value is reconstructed.','missingness','year'],
+['KPI catalog','Trace the calculation','Review the reporting grain, business owner role and calculation.','catalog','owner'],
+['SQL trends','Rolling state benchmarks','Trailing mean uses available years up to three. The first year has no growth baseline. Each point is one state or DC.','portfolio','year']
 ]
 const us=D.bi.find(r=>r.year===2024&&r.area==='US'),ct=D.bi.find(r=>r.year===2024&&r.area==='CT'),areas=D.ranks.filter(r=>r.year===2024).map(r=>r.area)
 const box=(name,html,cls='')=>'<article class="'+cls+'"><h2>'+name+'</h2>'+html+'</article>',panel='<article id="panel"></article>'
@@ -92,12 +107,14 @@ function chart(a,b,k){
  const sets=[a,b].map(area=>D.bi.filter(r=>r.area===area))
  const all=sets.flat().map(r=>r[k]),lo=Math.min(...all),hi=Math.max(...all),pad=(hi-lo)*.13||1
  const x=i=>80+42*i,y=n=>195-165*(n-lo+pad)/(hi-lo+2*pad)
- return '<div class="legend"><b>● '+a+'</b> &nbsp; <span>◆ '+b+'</span> &nbsp; · '+k.replaceAll('_',' ')+'</div><svg viewBox="0 0 528 232" class="chart" role="img" aria-label="Trend from 2014 to 2024">'+[0,.25,.5,.75,1].map(q=>'<path d="M75 '+(195-q*165)+'H510" stroke="#dae1de"/><text x="68" text-anchor="end" y="'+(200-q*165)+'">'+fmt(lo-pad+q*(hi-lo+2*pad),1)+'</text>').join('')+sets[0].map((r,i)=>i%2?'':'<text x="'+x(i)+'" y="220" text-anchor="middle">'+r.year+'</text>').join('')+sets.map((rs,j)=>'<g fill="'+(j?'#b35534':'#087969')+'"><polyline fill="none" stroke="'+(j?'#b35534':'#087969')+'" stroke-width="3" '+(j?'stroke-dasharray="6 4"':'')+' points="'+rs.map((r,i)=>x(i)+','+y(r[k])).join(' ')+'"/>'+rs.map((r,i)=>'<circle cx="'+x(i)+'" cy="'+y(r[k])+'" r="4"><title>'+r.area+' '+r.year+' · '+fmt(r[k])+'</title></circle>').join('')+'</g>').join('')+'</svg>'
+ return '<div class="legend"><b>● '+a+'</b> &nbsp; <span>◆ '+b+'</span> &nbsp; · '+(labels[k]||k.replaceAll('_',' '))+'</div><svg viewBox="0 0 528 232" class="chart" role="img" aria-label="Trend from 2014 to 2024">'+[0,.25,.5,.75,1].map(q=>'<path d="M75 '+(195-q*165)+'H510" stroke="#dae1de"/><text x="68" text-anchor="end" y="'+(200-q*165)+'">'+fmt(lo-pad+q*(hi-lo+2*pad),1)+'</text>').join('')+sets[0].map((r,i)=>i%2?'':'<text x="'+x(i)+'" y="220" text-anchor="middle">'+r.year+'</text>').join('')+sets.map((rs,j)=>'<g fill="'+(j?'#b35534':'#087969')+'"><polyline fill="none" stroke="'+(j?'#b35534':'#087969')+'" stroke-width="3" '+(j?'stroke-dasharray="6 4"':'')+' points="'+rs.map((r,i)=>x(i)+','+y(r[k])).join(' ')+'"/>'+rs.map((r,i)=>'<circle cx="'+x(i)+'" cy="'+y(r[k])+'" r="4"><title>'+r.area+' '+r.year+' · '+fmt(r[k])+'</title></circle>').join('')+'</g>').join('')+'</svg>'
 }
+let picked='CT',period=2024
 function overview(){
  const r=D.ranks.find(r=>r.area==='CT'&&r.year===2024)
- v.innerHTML=tiles([['CT actual',money(ct.paid_pc),'US '+money(us.paid_pc),7],['CT standardized',money(ct.standard_pc),'US '+money(us.standard_pc),8],['ER visits / 1,000',fmt(ct.er_1k,1),'US '+fmt(us.er_1k,1),13],['Readmission rate',fmt(ct.readmit_pct)+'%','US '+fmt(us.readmit_pct)+'%',14]])+
+ v.innerHTML=tiles([['Original Medicare',fmt(ct.original),'CT · 2024',5],['National gap',amount(ct.standard_pc-us.standard_pc),'Standardized USD',8],['CT actual',money(ct.paid_pc),'US '+money(us.paid_pc),7],['CT standardized',money(ct.standard_pc),'US '+money(us.standard_pc),8],['ER visits / 1,000',fmt(ct.er_1k,1),'US '+fmt(us.er_1k,1),13],['Readmission rate',fmt(ct.readmit_pct)+'%','US '+fmt(us.readmit_pct)+'%',14]])+
  '<div class="pair">'+box('Standardized spending per person',chart('CT','US','standard_pc')+jump('Compare another state →',1))+box('How much of the gap remains?','<p>Connecticut’s actual payment exceeds the US figure by '+money(ct.paid_pc-us.paid_pc)+' per person. After standardization, the gap is</p><strong>'+amount(ct.standard_pc-us.standard_pc)+'</strong><p>Connecticut moves from #'+r.paid_pc+' to #'+r.standard_pc+' among 51 areas. The difference alone cannot establish efficiency or care quality.</p>'+jump('Explore rankings →',4),'hero')+'</div>'+
+ box('Which hospitals have a rating?','<p>Of 3,044 facilities in 2024, 86.86% have stars in the November 2026 directory. They account for 98.69% of discharges. Restricting comparisons to rated hospitals disproportionately excludes smaller facilities.</p><div class="trail">'+jump('Explore coverage →',36)+jump('Check age mix',37)+jump('Find CT peers',38)+'</div>')+
  box('2024 · Connecticut and its neighbors',table(D.new_england.filter(r=>r.year===2024),['area','original','paid_pc','standard_pc','stays_1k','er_1k','readmit_pct']))+
  '<div class="trail">'+jump('Inspect CT regions',17)+jump('Review rating coverage',29)+jump('Download data',35)+'</div>'
 }
@@ -126,29 +143,88 @@ function lab(i){
  }
  document.querySelectorAll('article select').forEach(el=>el.onchange=draw);draw()
 }
+function waterfall(rows,bridge){
+ let base=0
+ const data=rows.map(r=>[r.service,r.gap_usd]).concat([['Unallocated',bridge.unallocated]])
+ const spans=data.map(([name,value])=>{const start=base;base+=value;return {name,value,start,end:base}})
+ spans.push({name:'Published gap',value:bridge.published_gap,start:0,end:bridge.published_gap})
+ const low=Math.min(0,...spans.map(x=>x.end)),high=Math.max(0,...spans.map(x=>x.end))
+ const pos=v=>(v-low)*100/(high-low||1)
+ return spans.map(r=>'<div class="line"><span>'+esc(r.name)+'</span><div style="position:relative"><i style="position:absolute;top:0;bottom:0;left:'+pos(Math.min(r.start,r.end))+'%;width:'+Math.max(.3,Math.abs(pos(r.end)-pos(r.start)))+'%;background:'+(r.value<0?'#b35534':'#147968')+'"></i></div><b>'+amount(r.value)+'</b></div>').join('')
+}
+function scatter(rows){
+ if(!rows.length)return ''
+ const scale=(k,z)=>{const v=rows.map(r=>r[k]),lo=Math.min(...v);return x=>(x-lo)*z/(Math.max(...v)-lo||1)}
+ const x=scale('er_1k',480),y=scale('standard_pc',190)
+ const bounds=k=>[Math.min(...rows.map(r=>r[k])),Math.max(...rows.map(r=>r[k]))].map(n=>fmt(n)).join(' – ')
+ return '<p>Vertical · standardized USD per person ('+bounds('standard_pc')+')</p><svg class="chart" viewBox="0 0 540 230" role="img" aria-label="ER visits versus standardized spending"><path d="M20 10V215H530" fill="none" stroke="#79918f"/>'+rows.map(r=>'<g transform="translate('+(32+x(r.er_1k))+','+(202-y(r.standard_pc))+')"><title>'+r.area+' · '+fmt(r.er_1k)+' · '+money(r.standard_pc)+'</title><circle r="5" fill="'+(r.area==='CT'?'#c34b24':'#087969')+'" opacity=".8"/>'+(r.area==='CT'?'<text x="8" y="4">CT</text>':'')+'</g>').join('')+'</svg><p>Horizontal · ER visits per 1,000 ('+bounds('er_1k')+')</p>'
+}
+function explore(i,rows){
+ const spec={
+ 2:[['trend','Area','area','CT'],['measure','Metric',null,'standard_pc']],
+ 4:[['filter','Year','year',2024]],
+ 8:[['filter','State','area','CT'],['period','Year','year',2024]],
+ 17:[['filter','Year','year',2024]],
+ 28:[['filter','State','state','All IPPS']],
+ 36:[['filter','Segment','segment','volume_band']],
+ 37:[['filter','State','area','CT']],
+ 41:[['filter','Year','year',2024]],
+ 38:[['filter','Year','year',2024]]
+ }[i]
+ v.innerHTML='<article><div class="controls">'+spec.map(([id,label,key,val])=>opts(id,label,key?[...new Set(rows.map(r=>r[key]))].sort():['standard_pc','paid_pc','er_1k','stays_1k','readmit_pct','ma_pct'],key==='year'?period:key==='area'?picked:val)).join('')+btn('Reset','picked=&quot;CT&quot;;period=2024;go('+i+')')+'</div><div id="figure" aria-live="polite"></div></article>'+panel
+ function draw(){
+ if(i===8){
+ const ct=$('#filter').value==='CT'
+ $('#period').disabled=!ct
+ if(!ct)$('#period').value=2024
+ }
+ for(const [id,label,key] of spec){
+ if(key==='area'&&$('#'+id).value!=='US')picked=$('#'+id).value
+ if(key==='year'&&!$('#'+id).disabled)period=Number($('#'+id).value)
+ }
+ const matches=rows.filter(r=>spec.every(([id,label,key])=>!key||String(r[key])===$('#'+id).value))
+ const caption=spec.map(([id])=>$('#'+id).value).join(' · ')
+ grid(matches,null,null,rs=>{
+ let html=''
+ if(!rs.length)html='<p>No matching records. Clear the search to restore the chart.</p>'
+ else if(i===2)html=rs.length===11?chart($('#trend').value,'US',$('#measure').value):bars(rs,'year',$('#measure').value)
+ else if(i===41)html=scatter(rs)
+ else if(i===4)html='<p>Highest standardized payments · USD per beneficiary</p>'+bars(rs.sort((a,b)=>a.standard_pc-b.standard_pc).slice(0,7).map(r=>D.bi.find(x=>x.year===r.year&&x.area===r.area)),'area','standard_pc')
+ else if(i===8){
+ const bridge=D.bridge.find(r=>r.area===rs[0].area&&r.year===rs[0].year)
+ html='<p>Standardized USD per person vs US · amber indicates lower spending. Only CT has historical services in this extract.</p>'
+ if(rs.length===17&&bridge.unallocated!=null)html+='<p class="note">Selected categories <b>'+amount(bridge.selected_sum)+'</b> &nbsp; / &nbsp; Unallocated <b>'+amount(bridge.unallocated)+'</b> &nbsp; / &nbsp; Published gap <b>'+amount(bridge.published_gap)+'</b></p>'
+ else html+='<p>Partial selection or suppressed values. No residual calculated.</p>'
+ html+=rs.length===17&&bridge.unallocated!=null?waterfall(rs,bridge):bars(rs.filter(r=>r.gap_usd!=null).sort((a,b)=>b.gap_usd-a.gap_usd),'service','gap_usd')
+ }
+ else if(i===17)html='<p>'+rs[0].basis+' · USD per person</p>'+bars(rs.filter(r=>r.standard_pc!=null),'region','standard_pc')
+ else if(i===28)html='<p>2024 facilities by later star rating</p>'+bars(rs,'stars','facilities')
+ else if(i===36)html='<p>Share of facilities with ratings (%) · compare discharge and payment coverage in the table.</p>'+bars(rs,'cohort','facility_pct')
+ else if(i===37)html='<p>Two-band adjusted gap vs US · dollars per beneficiary</p>'+bars(rs,'year','adjusted_gap')
+ else html='<p>CT minus peer · standardized dollars per beneficiary</p>'+bars(rs,'peer','ct_gap')
+ $('#figure').innerHTML='<h2>'+esc(caption)+'</h2>'+html
+ })
+ }
+ spec.forEach(([id])=>$('#'+id).onchange=draw);draw()
+}
 function go(i){
  const [title,name,sub,key,filter]=pages[i]
  document.querySelectorAll('nav button').forEach((b,j)=>b.className=i===j?'on':'')
  $('h1').textContent=name;$('#sub').textContent=sub;v.innerHTML=''
  if(i===0)overview()
+ else if([2,4,8,17,28,36,37,38,41].includes(i))explore(i,D[key])
  else if([1,21,24].includes(i))lab(i)
- else if(i===35)v.innerHTML=box('Complete snapshots','<div class="cards"><a class="primary" download href="medicare.xlsx">Excel workbook ↓<small>All reports</small></a>'+Object.entries(D).map(([k,r])=>'<a download href="'+k+'.csv">'+k+'.csv ↓<small>'+r.length+' rows</small></a>').join('')+'</div>')+box('Official sources',table(D.sources))
+ else if(i===35)v.innerHTML=box('Desktop previews','<p>Five fixed public-data views each. Desktop validation pending. Extract Power BI first and open Medicare.pbip.</p><div class="cards"><a download href="Medicare.twbx">Tableau ↓</a><a download href="Medicare-PowerBI.zip">Power BI project ↓</a><a download href="release_manifest.json">Release manifest ↓</a></div>')+box('Complete snapshots','<div class="cards"><a class="primary" download href="medicare.xlsx">Excel workbook ↓<small>All reports</small></a>'+Object.entries(D).map(([k,r])=>'<a download href="'+k+'.csv">'+k+'.csv ↓<small>'+r.length+' rows</small></a>').join('')+'</div>')+box('Official sources',table(D.sources))
  else{
  let lead='',rows=D[key]
- if(i===2)lead=box('All ages','<div class="controls">'+opts('trend','Area',areas,'CT')+opts('measure','Metric',['standard_pc','paid_pc','er_1k','stays_1k','readmit_pct','ma_pct'],'standard_pc')+'</div><div id="line"></div>')
- if(i===4)lead=box('2024 · highest standardized payments',bars(rows.filter(r=>r.year===2024).sort((a,b)=>a.standard_pc-b.standard_pc).slice(0,7).map(r=>D.bi.find(x=>x.year===2024&&x.area===r.area)),'area','standard_pc'))
- if(i===8)lead=box('CT minus US · largest absolute differences in 2024, USD',bars(rows.filter(r=>r.year===2024&&r.area==='CT'&&r.gap_usd!=null).sort((a,b)=>Math.abs(b.gap_usd)-Math.abs(a.gap_usd)).slice(0,7),'service','gap_usd'))
  if(i===13)rows=rows.map(({area,year,er_1k,original})=>({area,year,er_1k,original}))
- if(i===17)lead=box('Standardized dollars per beneficiary',bars(rows.filter(r=>r.year===2024).sort((a,b)=>b.standard_pc-a.standard_pc),'region','standard_pc'))
- if(i===28)lead=box('All IPPS · number of hospitals',bars(rows.filter(r=>r.state==='All IPPS'),'stars','facilities'))
- if(i===29)lead=box('Rating availability',table(D.linkage))
+ if(i===29)lead=box('Fixed reference · all IPPS facilities',table(D.linkage))
  if(i===31)lead=box('Injected exceptions · separate test copies',table(D.probes))
  if(i===33)lead=box('Pinned extracts',table(D.sources,['dataset','modified','source_rows','retained','page']))
  if(i===34)lead=box('Provider payments by hospital location',table(D.reconciliation))
  v.innerHTML=lead+panel;grid(rows,filter)
- if(i===2){const redraw=()=>{$('#line').innerHTML=chart($('#trend').value,'US',$('#measure').value);$('#filter').value=$('#trend').value;$('#filter').dispatchEvent(new Event('input',{bubbles:true}))};$('#trend').onchange=redraw;$('#measure').onchange=redraw;redraw()}
  }
  window.scrollTo(0,0)
 }
-pages.forEach(([name],i)=>{const group={0:'Briefing',5:'Payments',12:'Utilization',17:'Local areas',22:'Hospital lens',30:'Data trust'}[i];$('nav').insertAdjacentHTML('beforeend',(group?'<small>'+group+'</small>':'')+jump('<span>'+String(i+1).padStart(2,'0')+'</span>'+name,i))});go(0)
+pages.forEach(([name],i)=>{const group={0:'Briefing',5:'Payments',12:'Utilization',17:'Local areas',22:'Hospital lens',30:'Data trust',35:'Files',36:'Research'}[i];$('nav').insertAdjacentHTML('beforeend',(group?'<small>'+group+'</small>':'')+jump('<span>'+String(i+1).padStart(2,'0')+'</span>'+name,i))});go(0)
 </script></html>

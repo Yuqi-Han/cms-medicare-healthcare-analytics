@@ -1,0 +1,5 @@
+case_id,issue,count,owner,action,status,priority,evidence,closure_test,review_by
+DQ-01,CT geography changed,1,Geography,Partition trend at 2022,Mitigated,Monitor,boundaries,No shared geography trend across break,Before each release
+DQ-02,No same-state identifier match,78,Linkage,Keep unmatched records without stars,Review,Review,rating_review,Recheck CCN and state against approved directory,Before each release
+DQ-03,Matched without stars,322,Reporting,Show separate coverage denominator,Disclosed,Monitor,exposure,Preserve denominator and unrated group,Before each release
+DQ-04,Named county rows without spending,2,Privacy,Leave missing and omit from ranking,Disclosed,Monitor,missingness,No values inferred for suppressed cells,Before each release

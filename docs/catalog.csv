@@ -1,0 +1,9 @@
+metric,source,grain,owner,unit,rule,report
+standard_pc,geo,Residence year age,Finance,USD,Published standardized total / Original count,panel
+paid_pc,geo,Residence year age,Finance,USD,Published actual total / Original count,panel
+adjusted_gap,geo,State year,Analytics,USD,National age weights minus published US benchmark,adjusted
+readmit_pct,geo,Residence year age,Quality,Percent,Published rate times 100,panel
+er_1k,geo,Residence year age,Analytics,Visits per 1000,Retain published rate,panel
+volume_pct,inpatient and quality,Hospital cohort,Steward,Percent,Rated discharges / discharges,exposure
+payment_pct,inpatient and quality,Hospital cohort,Steward,Percent,Rated dollars / Medicare dollars,exposure
+ccn,inpatient and quality,Facility,Steward,Text,Six characters and same state,rating_review

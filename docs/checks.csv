@@ -14,3 +14,21 @@ Standardized within one cent,0,Validation,Pass
 County key,0,Validation,Pass
 No provider fanout,0,Validation,Pass
 Projection excludes contacts,0,Validation,Pass
+Source field order,0,Release analyst,Pass
+Projection widths,0,Release analyst,Pass
+Geography numeric domain,0,Release analyst,Pass
+Provider key equality,0,Release analyst,Pass
+Directory uniqueness,0,Release analyst,Pass
+Provider row count,0,Release analyst,Pass
+Dollars to source,0,Release analyst,Pass
+Discharges to source,0,Release analyst,Pass
+State agreement,0,Release analyst,Pass
+No rating on failed join,0,Release analyst,Pass
+Panel source values,0,Release analyst,Pass
+Age denominator,0,Release analyst,Pass
+Calendar completeness,0,Release analyst,Pass
+Unrated baseline,0,Release analyst,Pass
+Coverage bounds,0,Release analyst,Pass
+Suppression trace,0,Release analyst,Pass
+No silent service inference,0,Release analyst,Pass
+CT regression,0,Release analyst,Pass

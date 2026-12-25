@@ -12,7 +12,7 @@ Rscript audit.R
 
 Base R is optional locally. CI requires it. The committed public.json.gz contains only the selected CMS columns. To verify the raw inputs, run python acquire.py with curl available or pass a local directory containing geo.csv, inpatient.csv and quality.csv. Hash changes stop the process. For a new vintage, review fields, frequency, geography, suppression and definitions on a separate branch before changing the manifest, summary or tests.
 
-The builder writes work/medicare.db, 40 CSV reports, a workbook and an HTML file. The verifier compares SQLite rows, all workbook cells and the exact CSV and HTML bytes. Workbook ZIP metadata can change. Run python online.py from an unmodified release checkout to compare all deployed bytes.
+The builder writes work/medicare.db, 49 CSV reports, a workbook and an HTML file. The verifier compares SQLite rows, all workbook cells and the exact CSV and HTML bytes. Workbook ZIP metadata can change. Run python online.py from an unmodified release checkout to compare all deployed bytes.
 
 ```sh
 python -m pip install playwright duckdb==1.4.3 fastapi httpx uvicorn
