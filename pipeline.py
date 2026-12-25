@@ -124,7 +124,7 @@ def render(data, path):
     from desktop import build as desktop_build
     desktop_build(path,data)
     import hashlib
-    files={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(path.iterdir()) if f.suffix in (".csv",".twbx",".zip",".html")}
+    files={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(path.iterdir(),key=lambda f:f.name) if f.suffix in (".csv",".twbx",".zip",".html")}
     manifest=dict(version="2.0",sources=data["sources"],checks=len(data["checks"]),sha256=files)
     (path/"release_manifest.json").write_bytes(json.dumps(manifest,indent=2).encode())
 
