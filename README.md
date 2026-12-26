@@ -1,5 +1,7 @@
 # Medicare Healthcare Analytics & Data Quality Platform
 
+[Yuqi Han](https://github.com/Yuqi-Han) · **09 / Public data** · Public CMS aggregates · [Read-only demo](https://yuqi-han.github.io/cms-medicare-healthcare-analytics/)
+
 **Medicare Atlas V2** · [Executive brief and three cases](BRIEF.md) · [Tableau preview](docs/Medicare.twbx) · [Power BI project](docs/Medicare-PowerBI.zip) · [Release manifest](docs/release_manifest.json)
 
 Start with **Rating exposure**. Facilities with stars account for 86.86% of hospitals but 98.69% of discharges. Compare smaller hospitals before using a rated-only sample. Then inspect **Service mix** and **Age sensitivity** for Connecticut. Desktop previews require local validation.
@@ -8,7 +10,30 @@ Start with **Rating exposure**. Facilities with stars account for 86.86% of hosp
 
 **How much of Connecticut’s spending gap remains after standardization?** In 2024, actual payment per Original Medicare beneficiary exceeded the published national figure by **$1,981.18**. The difference was **$453.09** using standardized payments. Connecticut moved from fourth to twelfth among the 50 states and DC. Neither rank establishes efficiency or quality.
 
+## Dashboard walkthrough
+
+Compare **Spending gaps** with **Rating exposure**. A rating covers a facility. Weighting by discharges answers a different question about patient volume.
+
+[![Medicare walkthrough, with numbered steps and captions](https://raw.githubusercontent.com/Yuqi-Han/Yuqi-Han/main/assets/p9.gif)](https://yuqi-han.github.io/cms-medicare-healthcare-analytics/)
+
+<details>
+<summary>Static preview</summary>
+
 ![Connecticut spending, emergency visits and readmissions compared with national figures](overview.png)
+
+</details>
+
+### Decision flow
+
+```mermaid
+flowchart TD
+    A["CMS spending files"] --> C["Align year and population"]
+    B["National benchmark"] --> C
+    C --> D["Compare payment gaps"]
+    D --> E["Actual payments"]
+    D --> F["Standardized payments"]
+```
+
 
 ## A three-minute review
 
@@ -34,3 +59,9 @@ Pinned CMS projection → Python field validation → SQLite dimensional views �
 - [Field-level suppression](docs/missingness.csv) and the [KPI catalog](docs/catalog.csv) explain what enters the reports.
 - [Review queue](docs/actions.csv) records unresolved limitations, closure tests and role assignments.
 - [Release checks](assurance.py) compare the pinned source with derived outputs. A passing build can still contain disclosed missing ratings and unmatched facilities.
+
+---
+
+**Related studies** · [Claims analytics](https://github.com/Yuqi-Han/healthcare-claims-analytics) · [Responsible AI](https://github.com/Yuqi-Han/healthcare-responsible-ai-analytics) · [FHIR intake](https://github.com/Yuqi-Han/fhir-prior-authorization)
+
+[Back to Yuqi Han’s portfolio](https://github.com/Yuqi-Han)
